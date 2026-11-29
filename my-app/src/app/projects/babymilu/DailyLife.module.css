@@ -41,109 +41,26 @@
 
 .sequence {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 6rem);
-  align-items: stretch;
-}
-
-.stageColumn {
-  min-width: 0;
-}
-
-.stage {
-  position: sticky;
-  top: 6rem;
+  align-items: center;
 }
 
 .figure {
-  margin: 0;
+  width: min(100%, 21rem);
+  justify-self: center;
 }
 
-.visual {
-  position: relative;
+.player {
+  aspect-ratio: 9 / 16;
+  background: #242424;
+}
+
+.player iframe {
+  display: block;
   width: 100%;
-  height: min(57vh, 35rem);
-  min-height: 18rem;
-  overflow: hidden;
-  background: var(--milu-blush, #fbf2f4);
-}
-
-.visual::before {
-  content: "";
-  position: absolute;
-  width: 80%;
-  aspect-ratio: 1;
-  left: -28%;
-  bottom: -28%;
-  border: 1px solid rgb(201 83 124 / 12%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 255 255 / 75%), transparent 70%);
-  pointer-events: none;
-}
-
-.moment {
-  position: absolute;
-  z-index: 3;
-  top: 1.25rem;
-  left: 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--milu-muted, #74666c);
-  font-size: 0.75rem;
-  letter-spacing: 0.025em;
-}
-
-.imageLayer {
-  position: absolute;
-  inset: 16% -5% 3% 26%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 350ms ease;
-}
-
-.imageLayer[data-active="true"] {
-  opacity: 1;
-}
-
-.image {
-  object-fit: contain;
-  object-position: right bottom;
-}
-
-.imageLayer[data-scene="1"] {
-  inset: 15% -5% 4% 22%;
-}
-
-.companion {
-  position: absolute;
-  z-index: 2;
-  width: 72%;
-  aspect-ratio: 1152 / 984;
-  left: -10%;
-  bottom: 5%;
-  pointer-events: none;
-  filter: drop-shadow(0 0.75rem 0.55rem rgb(69 44 54 / 10%));
-}
-
-.faceScreen {
-  position: absolute;
-  left: 36%;
-  top: 15.25%;
-  width: 27%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #fffaf8;
-}
-
-.faceImage {
-  object-fit: contain;
-  transform: translateY(3%) scale(1.16);
-}
-
-.plushBody {
-  object-fit: contain;
+  height: 100%;
+  border: 0;
 }
 
 .figure figcaption {
@@ -153,11 +70,19 @@
   line-height: 1.5;
 }
 
+.figure a {
+  display: block;
+  width: fit-content;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
-  margin-top: 1rem;
+  margin: 0 0 2rem;
   border-bottom: 1px solid var(--milu-border, #dfd0d6);
 }
 
@@ -193,44 +118,6 @@
   outline-offset: 4px;
 }
 
-.stage .motionControl {
-  min-height: 2.75rem;
-  margin-top: 0.375rem;
-  padding: 0.625rem 0;
-  border: 0;
-  background: transparent;
-  color: var(--milu-muted, #74666c);
-  font: inherit;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-}
-
-.stage .motionControl:hover {
-  color: var(--milu-ink, #33272c);
-}
-
-.stage .motionControl:focus-visible {
-  outline: 2px solid var(--milu-pink, #c9537c);
-  outline-offset: 4px;
-}
-
-.scenes {
-  min-width: 0;
-}
-
-.scene {
-  display: flex;
-  align-items: center;
-  min-height: 70vh;
-  padding: 3rem 0;
-  scroll-margin-block: 6rem;
-}
-
 .sceneCopy {
   max-width: 28rem;
 }
@@ -242,7 +129,7 @@
   line-height: 1.5;
 }
 
-.scene h3 {
+.sceneCopy h3 {
   margin: 0 0 1.25rem;
   font-size: clamp(1.75rem, 2.7vw, 2.5rem);
   font-weight: 500;
@@ -257,45 +144,11 @@
     gap: 1.75rem;
   }
 
-  .stage {
-    position: static;
-  }
-
-  .visual {
-    height: min(48vh, 27rem);
-    min-height: 14rem;
-  }
-
-  .companion {
-    width: min(72%, 26rem);
-    bottom: 4%;
-  }
-
   .controls {
     gap: 0.25rem clamp(0.75rem, 4vw, 1.5rem);
   }
 
-  .scene {
-    display: none;
-    min-height: 0;
-    padding: 0;
-  }
-
-  .scene[data-active="true"] {
-    display: block;
-  }
-
   .sceneCopy {
     max-width: 38rem;
-  }
-
-  .sceneLabel {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .imageLayer {
-    transition: none;
   }
 }
