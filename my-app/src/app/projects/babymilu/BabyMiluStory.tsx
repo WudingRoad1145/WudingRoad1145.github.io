@@ -319,12 +319,53 @@ export default function BabyMiluStory() {
               thought. That rough little object made a possibility feel real.
             </p>
             <p>
-              We filmed character-alarm ideas with the same prototype. The
-              TikToks took off. Our Discord grew. We found our first backers.
+              We filmed character-alarm ideas with the same prototype,
+              cringed at our own TikToks, and posted them anyway. The videos
+              took off. Our Discord grew. We found our first backers.
             </p>
             <p className={s.pullLine}>Suddenly, people were waiting for it.</p>
+            <aside className={s.tiktokPosts} aria-labelledby="tiktok-posts-title">
+              <h3 id="tiktok-posts-title">A few posts from along the way</h3>
+              <ul>
+                <li>
+                  <a
+                    href="https://www.tiktok.com/@lucie_luv_/video/7585373108782026015"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    A wake-up call, and a launch countdown <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.tiktok.com/@lucie_luv_/video/7582430279105645854"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Pretending to work while waiting for preorders <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.tiktok.com/@lucie_luv_/video/7576488345035984158"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    A little too much personality <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              </ul>
+              <a
+                className={s.tiktokProfile}
+                href="https://www.tiktok.com/@lucie_luv_"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                More on TikTok · @lucie_luv_ <span aria-hidden="true">↗</span>
+              </a>
+            </aside>
             <div className={s.marginNote}>
-              The animation was simulated What we were testing was the
+              The prototype animation was simulated. What we were testing was the
               invitation: would you want this character in your life?
             </div>
           </div>

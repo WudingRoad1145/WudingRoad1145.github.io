@@ -211,6 +211,42 @@
   color: var(--milu-muted);
   max-width: 420px;
 }
+.tiktokPosts {
+  max-width: 490px;
+  margin-top: 28px;
+  padding: 22px 0;
+  border-top: 1px solid var(--milu-border);
+  border-bottom: 1px solid var(--milu-border);
+}
+.tiktokPosts h3 {
+  font-size: 1rem;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+.tiktokPosts ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 16px;
+}
+.tiktokPosts li + li {
+  margin-top: 6px;
+}
+.tiktokPosts a {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: #bba5b1;
+  text-underline-offset: 4px;
+}
+.tiktokPosts a:hover {
+  text-decoration-color: currentColor;
+}
+.tiktokPosts .tiktokProfile {
+  font-size: 0.8125rem;
+  color: var(--milu-muted);
+}
 .intent {
   text-align: center;
   max-width: 850px;
