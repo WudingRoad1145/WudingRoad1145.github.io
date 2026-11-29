@@ -197,12 +197,6 @@
 .prose p {
   max-width: 490px;
 }
-.prose .pullLine {
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--milu-ink);
-  margin-top: 30px;
-}
 .marginNote {
   border-left: 2px solid var(--milu-pink);
   padding-left: 18px;
@@ -211,22 +205,9 @@
   color: var(--milu-muted);
   max-width: 420px;
 }
-.intent {
-  text-align: center;
-  max-width: 850px;
-  padding: 50px 30px 85px;
-  margin: auto;
-}
-.intent p {
-  font-size: clamp(2rem, 3.5vw, 3.2rem);
-  line-height: 1.25;
-  letter-spacing: -0.045em;
-  margin: 24px 0;
-}
-.intent > span:last-child {
-  font-size: 0.9375rem;
-  color: var(--milu-muted);
-}
+
+
+
 .learning {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -788,15 +769,9 @@
   .origin .prose {
     width: 100%;
   }
-  .intent {
-    padding: 20px 24px 65px;
-  }
-  .intent p {
-    font-size: 2rem;
-  }
-  .intent > span:last-child {
-    font-size: 0.875rem;
-  }
+
+
+
   .learning {
     grid-template-columns: 1fr;
     gap: 35px;

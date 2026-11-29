@@ -10,7 +10,7 @@ import s from "./story.module.css";
 const asset = (name: string) => `/babymilu/${name}`;
 const chapters = [
   ["beginning", "The beginning"],
-  ["daily-life", "Everyday life"],
+  ["daily-life", "Finding our people"],
   ["making", "Making it real"],
   ["factory", "The factory"],
   ["promise", "The promise"],
@@ -318,25 +318,13 @@ export default function BabyMiluStory() {
               Then we took it to Japantown and stopped people to ask what they
               thought. That rough little object made a possibility feel real.
             </p>
-            <p>
-              We filmed character-alarm ideas with the same prototype. The
-              TikToks took off. Our Discord grew. We found our first backers.
-            </p>
-            <p className={s.pullLine}>Suddenly, people were waiting for it.</p>
             <div className={s.marginNote}>
-              The animation was simulated What we were testing was the
+              The prototype animation was simulated. What we were testing was the
               invitation: would you want this character in your life?
             </div>
           </div>
         </section>
 
-        <section className={s.intent}>
-          <span className={s.eyebrow}>The question we kept coming back to</span>
-          <p>How could AI become a welcome part of someone’s day?</p>
-          <span>
-            We were building for women aged 20–40, a community we belonged to
-          </span>
-        </section>
         <DailyLife />
 
         <section className={`${s.section} ${s.learning}`}>
