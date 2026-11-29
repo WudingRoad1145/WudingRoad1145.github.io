@@ -10,7 +10,7 @@ import s from "./story.module.css";
 const asset = (name: string) => `/babymilu/${name}`;
 const chapters = [
   ["beginning", "The beginning"],
-  ["daily-life", "Everyday life"],
+  ["daily-life", "Finding our people"],
   ["making", "Making it real"],
   ["factory", "The factory"],
   ["promise", "The promise"],
@@ -318,52 +318,6 @@ export default function BabyMiluStory() {
               Then we took it to Japantown and stopped people to ask what they
               thought. That rough little object made a possibility feel real.
             </p>
-            <p>
-              We filmed character-alarm ideas with the same prototype,
-              cringed at our own TikToks, and posted them anyway. The videos
-              took off. Our Discord grew. We found our first backers.
-            </p>
-            <p className={s.pullLine}>Suddenly, people were waiting for it.</p>
-            <aside className={s.tiktokPosts} aria-labelledby="tiktok-posts-title">
-              <h3 id="tiktok-posts-title">A few posts from along the way</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://www.tiktok.com/@lucie_luv_/video/7585373108782026015"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    A wake-up call, and a launch countdown <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.tiktok.com/@lucie_luv_/video/7582430279105645854"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Pretending to work while waiting for preorders <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.tiktok.com/@lucie_luv_/video/7576488345035984158"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    A little too much personality <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              </ul>
-              <a
-                className={s.tiktokProfile}
-                href="https://www.tiktok.com/@lucie_luv_"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                More on TikTok · @lucie_luv_ <span aria-hidden="true">↗</span>
-              </a>
-            </aside>
             <div className={s.marginNote}>
               The prototype animation was simulated. What we were testing was the
               invitation: would you want this character in your life?
@@ -371,13 +325,6 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section className={s.intent}>
-          <span className={s.eyebrow}>The question we kept coming back to</span>
-          <p>How could AI become a welcome part of someone’s day?</p>
-          <span>
-            We were building for women aged 20–40, a community we belonged to
-          </span>
-        </section>
         <DailyLife />
 
         <section className={`${s.section} ${s.learning}`}>

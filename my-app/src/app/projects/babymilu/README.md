@@ -31,8 +31,8 @@ Selected web assets live in `public/babymilu/`. Images were resized and encoded 
 | --- | --- | --- |
 | `logo.svg`, `sneakers-pro-medium.ttf` | BabyMilu website wordmark and Sneakers Pro Medium font | Existing brand assets. |
 | `hero.webp` | Website `companion-plushies.webp` | Studio photograph of two plush designs; shoot date is unrecorded. |
-| `plush-body.webp`, `day-plush-body.webp` | Archived marketing site `v3/No_Face.png` | Original transparent white/gray plush body with an open face aperture. Used in the daily-life sequence with original character artwork. The former custom illustrated hero face has been removed. |
-| `day-morning.webp`, `day-night.webp` | Website `morning-alarm.webp`, `late-night-companion.webp` | Staged use-case photographs. These illustrate early explorations, rather than documenting participant tests. |
+| `plush-body.webp`, `day-plush-body.webp` | Archived marketing site `v3/No_Face.png` | Original transparent white/gray plush body with an open face aperture. Retained in the archive; no longer displayed in the daily-life chapter. The former custom illustrated hero face has been removed. |
+| `day-morning.webp`, `day-night.webp` | Website `morning-alarm.webp`, `late-night-companion.webp` | Staged use-case photographs, retained in the archive but removed from the daily-life chapter at Yan’s request. They do not document participant tests. |
 | `day-outside.webp` | Website `companion-bag.webp` | Product photograph of the plush with a backpack. |
 | `day-face-morning.webp`, `day-face-morning-still.webp` | Website character library `gojo.webp` | Original smiling character animation and its first frame. |
 | `day-face-day.webp`, `day-face-day-still.webp` | Archived site `v3/faces/character-5-sylus.webp` | Original speaking character animation and its first frame. |
@@ -54,9 +54,22 @@ The provenance table records source filenames and evidence qualifications. Detai
 
 The original animated BabyMilu homepage is preserved in marketing-site history at commit `78234eb4a2c74b04bec82d39aec507a95c5fef64` (April 27, 2026). It used full-screen scroll snapping, a fixed plush overlay, changing character faces, sticky background video, and an outfit carousel. The homepage was replaced by the later collage design on April 29.
 
-This portfolio adapts the persistent plush and changing expressions into a natural-scroll reading sequence. The stage caption, **Early use-case explorations**, distinguishes the visual scenarios from documented product outcomes. Morning, daytime, and evening have direct button controls; desktop scrolling follows the paragraph being read. Arrow keys, Home, and End operate the controls. On mobile, the controls select one scene and its associated paragraph.
+The `#daily-life` chapter now follows the origin interviews with the personal story of filming TikToks, growing Discord, and finding the first backers. It ends with the responsibility that followed: learning the stack and building something people could actually live with. The selected clips illustrate personality, encouragement, and companionship; they are not dated evidence of which posts brought the original backers.
 
-With reduced motion enabled, the daily-life scene loads static first frames, removes crossfades, and navigates without smooth scrolling. The evening face is static for all visitors. The custom illustrated hero face has been removed; the opening now uses the original marketing film and original plush artwork.
+Three manually selected TikTok players replace the composite photographs and plush overlays. The first post is `7576488345035984158`, explicitly selected by Yan; the other two are `7591348829903916319` and `7531096081304784158`, from `@lucie_luv_`. Only one iframe is mounted at a time. There is no autoplay, automatic switching, or scroll-driven animation in this chapter. Arrow keys, Home, and End select clips; direct post links and a profile link remain available when an embed cannot load. On narrow screens, the story and selectors precede the player in a single column.
+
+## Narrative source: eight meaningful moments
+
+These beats come from Yan’s original first-person account in the portfolio research conversation, rather than being inferred from photographs. Preserve them as the through-line: a playful possibility became a promise she felt responsible for keeping.
+
+1. Taking apart a Kuromi plush, fitting a GoPro inside to simulate an emotional Tamagotchi, and interviewing passersby in Japantown.
+2. Filming potential-use-case TikToks despite the awkwardness, growing Discord, and finding the first backers—especially around character alarms and accountability.
+3. Starting the product stack from zero, learning firmware and supply chain, repeatedly visiting Shenzhen, earning vendors’ trust, and reaching a manufacturable solution after five prototypes.
+4. Printing, assembling, testing, and shipping 100 beta units within two months while personally helping users with Wi-Fi and learning from calls and Discord messages.
+5. Staying in the Dongguan workshop during the move into DVT and production, working through the carrying-loop issue, testing considerations, and vendor coordination.
+6. Seeing a finished unit assembled and placed in its packaging, and feeling that their baby was ready to see the world. The photographed unit is not claimed to be the exact first one.
+7. Learning more about the market at conventions, pivoting toward software, and insisting on shipping because a promise is a promise.
+8. Open-sourcing the work and wanting the whole journey to be recorded.
 
 Original franchise-character artwork appears as part of the historical BabyMilu marketing asset library. The portfolio's authorship claims concern product, interaction, hardware, and system design.
 
@@ -66,7 +79,7 @@ The published [BabyMilu Design System](https://www.figma.com/design/ZRg0xeGk0mnD
 
 Exact implementation values come from the app's `constants/Colors.ts` and bundled fonts: primary `#555992`, input text `#5C5D72`, cream `#FFF1E1`, Poltawski Nowy and Open Sans. Figma's structured API was quota-limited, so these are not represented as an exported token set. The portfolio's editorial shell retains the older web wordmark, Sneakers Pro lettering, and pink `#DA659D`.
 
-The daily-life stage offers a Pause/Play control for repeating faces. Reduced-motion preferences always select still frames and omit animation controls. The archive dialog supports Escape and restores focus to the opening artifact.
+The archive dialog supports Escape and restores focus to the opening artifact. TikTok playback is visitor-controlled; the film opening has its own pause and reduced-motion behavior.
 
 ## V3 film opening and original artwork
 
@@ -85,7 +98,7 @@ The [requested Website v3 canvas](https://www.figma.com/design/zpqkQTMVaesnnxu3R
 
 The three scenes are tied to ordinary document scrolling, with direct scene buttons and a skip-to-story link. Only the selected video plays, films pause offscreen, and the pause preference persists across scenes. Reduced motion renders still images and disables animated scrolling. Films are silent; no soundtrack starts automatically. The train and garden scenes illustrate the historical product invitation and are not documentary footage or claimed user research.
 
-The original daily-life sequence and documentary chapters remain. The factory chapter uses a darker background as a visual transition into the making process. Existing dates, evidence qualifications, and Tammy Chen’s app-design credit are preserved.
+The documentary chapters remain; the daily-life chapter is now the TikTok and first-backers story described above. The factory chapter uses a darker background as a visual transition into the making process. Existing dates, evidence qualifications, and Tammy Chen’s app-design credit are preserved.
 
 ## Team and supporter credits
 
