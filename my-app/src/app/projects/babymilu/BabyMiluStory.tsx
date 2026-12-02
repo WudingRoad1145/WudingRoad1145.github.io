@@ -235,16 +235,16 @@ export default function BabyMiluStory() {
               between them.
             </p>
             <p className={d.hand}>
-              the wish, honestly: a little company that leaves people a little better ♡
+              the wish, honestly: a little company that leaves people a little better
             </p>
             <p className={d.nameNote}>
               Milu echoes Japanese <i>miru</i>, “to see,” and Latin <i>mirari</i>, “to wonder at.”
             </p>
           </div>
-          <Photo file="hero.webp" alt="Two finished BabyMilu plush designs, one white and one blue" caption="Milu, after many unfinished versions." eager />
+          <Photo file="hero.webp" alt="Two finished BabyMilu plush designs, one white and one blue" caption="Milu’s photoshoot day! After so many awkward little prototypes." eager />
           <dl className={d.meta}>
             <div><dt>My role</dt><dd>Cofounder & CTO · Interaction, firmware, hardware, and manufacturing.</dd></div>
-            <div><dt>Made together</dt><dd>With our engineering and factory partners. App design by Tammy Chen.</dd></div>
+            <div><dt>Made together</dt><dd>With the Milu team and our factory partners.</dd></div>
             <div><dt>Made it into the world</dt><dd>100 hand-built beta units. Eventually shipped to a few hundred people across 40 states.</dd></div>
           </dl>
         </header>
@@ -267,7 +267,7 @@ export default function BabyMiluStory() {
         <section id="zero" className={d.section}>
           <div className={d.sectionHeading}>
             <div><span className={d.label}>Designing for production</span><h2>The shape changed<br />when making got real</h2></div>
-            <p>I had never developed firmware. I started from zero, carried a huge backpack through Shenzhen, and learned from vendors and mechanical collaborators. Five prototypes later, the questions were much more concrete.</p>
+            <p>I had never developed production hardware. I started from zero, carried a huge backpack through Shenzhen, and learned from vendors and mechanical collaborators. Five prototypes later, the questions were much more concrete.</p>
           </div>
           <div className={d.decisions}>
             <div>
