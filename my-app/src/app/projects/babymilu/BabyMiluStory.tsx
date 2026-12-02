@@ -7,6 +7,7 @@ import CadViewer from "./CadViewer";
 import MoodBoard from "./MoodBoard";
 import CinemaOpening from "./CinemaOpening";
 import BuildFilms, { Clip } from "./BuildFilms";
+import PlayOnDemandClip from "./PlayOnDemandClip";
 import s from "./story.module.css";
 import d from "./edit.module.css";
 
@@ -293,11 +294,23 @@ export default function BabyMiluStory() {
         </section>
 
         <section id="beta" className={d.section}>
-          <div className={d.sectionHeading}>
-            <div><span className={d.label}>Learning to make many</span><h2>A hundred units,<br />through my own hands</h2></div>
-            <div><p>Every week brought a new batch: print the parts, assemble the boards, connect sensors, then test each device with our voice server and app. We shipped a hundred beta units in about two months.</p><p>I was turning screws while supporting people through calls and Discord. Building, shipping, listening, and changing the next batch became one continuous job.</p></div>
+          <div className={d.betaFilm}>
+            <PlayOnDemandClip name="beta-assembly-timelapse" title="A weekend making beta Milus" caption="One long assembly session, sped up · 17 seconds." alt="Assembling BabyMilu beta units at a worktable, with blue plushes waiting beside the parts" />
+            <div>
+              <span className={d.label}>Learning to make many</span>
+              <h2>A hundred units,<br />through my own hands</h2>
+              <p>Every week brought a new batch: print the parts, assemble the boards, connect sensors, then test each device with our voice server and app. We shipped a hundred beta units in about two months.</p>
+              <p>I was turning screws while supporting people through calls and Discord. Building, shipping, listening, and changing the next batch became one continuous job.</p>
+              <p className={d.hand}>one Milu at a time.</p>
+            </div>
           </div>
-          <div className={d.build}><BuildFilms /></div>
+          <Evidence title="More from the beta workbench">
+            <div className={d.betaClips}>
+              <PlayOnDemandClip name="beta-assembly-closeup" title="Working on the electronic core" caption="Working on the electronic core · 8 seconds." alt="Hands working on the electronics inside a BabyMilu enclosure" />
+              <PlayOnDemandClip name="beta-workbench" title="Parts, plushes, and a very full table" caption="Parts, plushes, and a very full table · 6 seconds." alt="Blue plushes, printed enclosures, tools, and partly assembled BabyMilus on the worktable" />
+            </div>
+            <div className={d.build}><BuildFilms /></div>
+          </Evidence>
           <div id="listening" className={d.quiet}>
             <div><span className={d.label}>What came back from people’s homes</span><h3>Getting to know someone shouldn’t be homework</h3><p>Asking people to log every little part of their day was too taxing. With Magic Camera and Cosmic Draw, sharing context became a game: talking about what you like and don’t, as you would with a friend.</p><p>Someone else needed Milu to stay quiet at work. We made reminders a choice—in the app, through the plush, or both.</p></div>
             <Photo file="magic-camera.webp" alt="A Magic Camera post showing a photograph shared with Milu" caption="Magic Camera · App design by Tammy Chen." />

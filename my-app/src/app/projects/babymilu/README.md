@@ -4,6 +4,18 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 ## December 1: manufacturing-led portfolio edit
 
+### Beta assembly videos
+
+Added Yan’s three supplied films beside the hand-built beta story. The 17-second sped-up session is on the main reading path; the 8-second electronic-core close-up and 6-second worktable clip are in “More from the beta workbench,” alongside the existing chaptered build film. The 100-minute original is not included.
+
+- `4e03c9943a51bb36a483afa733626c9e.MOV` → `public/babymilu/build/beta-assembly-timelapse.mp4` (about 2.2 MB).
+- `IMG_1435.MOV` → `beta-assembly-closeup.mp4` (about 1.2 MB).
+- `IMG_1436.MOV` → `beta-workbench.mp4` (about 1.2 MB).
+- Browser copies use portrait 720×1280 H.264/AAC MP4, with fast-start metadata and JPEG posters. The two iPhone HDR clips were converted to SDR BT.709 with AVFoundation before compression. Original files remain untouched.
+- `PlayOnDemandClip` renders only a poster and accessible Play button initially. The video element and source are mounted after that button is activated; opening the gallery alone does not load the two new videos. Native controls support pause, seeking, and fullscreen. Closing the disclosure unmounts its players.
+
+Validation: TypeScript and the isolated production build pass (image-optimization warnings only). Browser checks confirmed each new film decodes and plays, no beta video sources exist before activation, and closing the gallery removes its players. Mobile layout has no horizontal overflow.
+
 Current branch: `codex/babymilu-manufacturing-story`. Local preview: `http://127.0.0.1:3014/projects/babymilu`.
 
 The original “How could AI become a welcome part of someone’s day?” title and full introduction were restored at Yan’s request, including the shipping paragraph, handwritten wish, and name note. The tighter chapters below remain unchanged. The length measurements below were recorded before restoring that longer introduction.
