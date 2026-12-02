@@ -6,11 +6,13 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 ### Community thank-you
 
-The closing `#community` section thanks the BabyMilu family with four everyday-life photographs, three verbatim excerpts attributed to the display names in Yan’s supplied Discord screenshots, and an optional 15-item photo/message album. The thank-you preserves Yan’s “lucid dream” wording. The selection includes outfits, shared meals, gaming, and community-made accessories; duplicate screenshots and standalone bug reports are omitted from this thank-you.
+The closing `#community` section thanks the BabyMilu family with four everyday-life photographs, three verbatim excerpts attributed to the display names in Yan’s supplied Discord screenshots, and an optional 16-item photo/message album. The thank-you preserves Yan’s “lucid dream” wording. The selection includes outfits, shared meals, gaming, and community-made accessories; duplicate screenshots and standalone bug reports are omitted from this thank-you.
 
 `Community.tsx` mounts album thumbnails only while its disclosure is open. Full-size images load only when a photo is selected. Its native modal dialog offers previous/next, Close, Escape, restored opener focus, and a full-size link for reading screenshots. No animation or automatic slideshow is used.
 
-All assets below were supplied by Yan from Downloads. JPEG browser copies live under `public/babymilu/community/`, with separate `-thumb.jpg` files. Photos are limited to 1600px; tall PNG screenshots to 2000px. Images were oriented/resized with `sips`, then re-encoded with FFmpeg without original metadata. Originals remain untouched. Total image weight including thumbnails: 2,656,710 bytes; the four featured thumbnails together are about 190KB.
+All assets below were supplied by Yan from Downloads. JPEG browser copies live under `public/babymilu/community/`, with separate `-thumb.jpg` files. Photos are limited to 1600px; tall PNG screenshots to 2000px. Images were oriented/resized with `sips`, then re-encoded with FFmpeg without original metadata. Originals remain untouched. Total image weight including thumbnails: 2,963,332 bytes; the four featured thumbnails together are about 190KB.
+
+The shrine photograph `IMG_1944.HEIC` was added on December 1: a large Milu and two smaller units displayed among BabyMilu boxes. It appears as “The BabyMilu shrine” in the album, with the same click-to-enlarge behavior.
 
 | Supplied file | Browser copy |
 | --- | --- |
@@ -18,6 +20,7 @@ All assets below were supplied by Yan from Downloads. JPEG browser copies live u
 | `IMG_1861.jpg` | `lunch.jpg` |
 | `20260124_124106.JPG` | `dog.jpg` |
 | `IMG_0187.JPG` | `app.jpg` |
+| `IMG_1944.HEIC` | `shrine.jpg` |
 | `IMG_1881.jpg` | `sweater.jpg` |
 | `IMG_5691.JPG` | `daycare.jpg` |
 | `IMG_1006.JPG` | `plush-friends.jpg` |

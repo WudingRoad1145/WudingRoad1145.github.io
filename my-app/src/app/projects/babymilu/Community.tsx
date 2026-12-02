@@ -9,6 +9,7 @@ const moments = [
   ["lunch", "Milu joining a meal at a café window", "A little lunch date"],
   ["dog", "A dog sitting with a blue Milu at its paws", "Meeting the family"],
   ["app", "A blue Milu beside the companion app", "Getting to know each other"],
+  ["shrine", "A large blue-and-white Milu above two smaller Milus, displayed among purple BabyMilu boxes", "The BabyMilu shrine"],
   ["sweater", "Milu wearing a little brown knitted sweater", "A sweater of his own"],
   ["daycare", "Milu on a BabyMilu Daycare Club shirt", "The daycare club"],
   ["plush-friends", "Milu tucked into bed beside another plush", "In good company"],
