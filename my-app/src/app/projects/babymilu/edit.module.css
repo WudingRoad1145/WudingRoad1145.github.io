@@ -13,6 +13,7 @@
 .opening { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px 60px; align-items: center; padding-top: 48px; }
 .opening > .photo img { height: 390px; object-fit: contain; }
 .page .hand { font-family: PersonalHand, cursive; color: #9e456c; font-size: 27px; line-height: 1.4; margin-top: 22px; }
+.page .nameNote { font-size: 14px; color: var(--milu-muted); margin-top: 20px; }
 .meta { display: grid; grid-template-columns: repeat(3, 1fr); grid-column: 1/-1; gap: 32px; margin: 8px 0 0; padding-top: 26px; border-top: 1px solid var(--milu-border); }
 .meta dt { font-size: 14px; color: var(--milu-muted); margin-bottom: 6px; }
 .meta dd { margin: 0; font-size: 15px; line-height: 1.6; }

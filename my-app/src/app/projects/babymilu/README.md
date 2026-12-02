@@ -6,6 +6,8 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 Current branch: `codex/babymilu-manufacturing-story`. Local preview: `http://127.0.0.1:3014/projects/babymilu`.
 
+The original “How could AI become a welcome part of someone’s day?” title and full introduction were restored at Yan’s request, including the shipping paragraph, handwritten wish, and name note. The tighter chapters below remain unchanged. The length measurements below were recorded before restoring that longer introduction.
+
 This revision snapshots the concurrent `claude/babymilu-case-study` mockup from the checkout serving port 3013, then tightens it in a separate checkout so that ongoing work is not overwritten. The earlier revision notes below remain as asset provenance and history, rather than the current page specification.
 
 The main reading path is now four chapters: **The bet → Designing for production → Learning to make many → What stays with me**. Manufacturing is the largest chapter. The enclosure/mold decision and cramped first structure lead into hand-building the beta, the overnight factory revision, screw/drop/button/safety questions, the carrying-loop CAD model, production, and the first boxed unit. Test questions describe the work; they make no certification claim or invented quantitative test result.

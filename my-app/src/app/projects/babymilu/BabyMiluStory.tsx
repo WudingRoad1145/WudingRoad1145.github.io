@@ -222,9 +222,24 @@ export default function BabyMiluStory() {
         <header className={d.opening}>
           <div>
             <span className={d.label}>BabyMilu · 2025–2026</span>
-            <h1>Learning to make<br /><em>something real</em></h1>
-            <p>A plush companion with a screen for a face, a familiar voice, and an app. From a GoPro inside a Kuromi to a production run in Dongguan, BabyMilu taught me the most when I had to make it.</p>
-            <p className={d.hand}>one little character, a lot to learn.</p>
+            <h1>How could AI become a <em>welcome</em> part of someone’s day?</h1>
+            <p>
+              BabyMilu was a plush companion with a little screen for a face and
+              a familiar voice, paired with an app. I cofounded it and led the
+              interaction, firmware, hardware, and manufacturing: from a GoPro
+              stuffed inside a Kuromi to a factory floor in Dongguan.
+            </p>
+            <p>
+              We shipped to 40 states. Then the people living with Milu and the
+              market taught us two different things, and I had to choose
+              between them.
+            </p>
+            <p className={d.hand}>
+              the wish, honestly: a little company that leaves people a little better ♡
+            </p>
+            <p className={d.nameNote}>
+              Milu echoes Japanese <i>miru</i>, “to see,” and Latin <i>mirari</i>, “to wonder at.”
+            </p>
           </div>
           <Photo file="hero.webp" alt="Two finished BabyMilu plush designs, one white and one blue" caption="Milu, after many unfinished versions." eager />
           <dl className={d.meta}>
