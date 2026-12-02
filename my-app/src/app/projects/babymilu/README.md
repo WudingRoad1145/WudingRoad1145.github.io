@@ -2,6 +2,108 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 1: manufacturing-led portfolio edit
+
+Current branch: `codex/babymilu-manufacturing-story`. Local preview: `http://127.0.0.1:3014/projects/babymilu`.
+
+This revision snapshots the concurrent `claude/babymilu-case-study` mockup from the checkout serving port 3013, then tightens it in a separate checkout so that ongoing work is not overwritten. The earlier revision notes below remain as asset provenance and history, rather than the current page specification.
+
+The main reading path is now four chapters: **The bet → Designing for production → Learning to make many → What stays with me**. Manufacturing is the largest chapter. The enclosure/mold decision and cramped first structure lead into hand-building the beta, the overnight factory revision, screw/drop/button/safety questions, the carrying-loop CAD model, production, and the first boxed unit. Test questions describe the work; they make no certification claim or invented quantitative test result.
+
+- Removed the ordinary-day sequence entirely from the rendered page.
+- Condensed eight personal moments into a continuous story, with one ending instead of several separate conclusions.
+- Kept Magic Camera/Cosmic Draw and the quiet-at-work lesson. Did not restore the removed delivery-choice illustration or factory selfie.
+- Kept the privacy edits to the footage and deleted cofounder images.
+- Kept selected design decisions, manufacturing footage, and CAD on the main path. Extra prototypes, factory footage, the material board, and marketing-site history open on demand. Closed disclosures unmount their contents, including videos.
+- `edit.module.css` scopes the compact editorial layout to this page. Mobile uses stacked evidence, contained media, and a four-link chapter navigation.
+- Reference: [Panic’s The Story of Playdate](https://panic.com/blog/the-story-of-playdate/) for explaining physical constraints, iteration, and factory collaboration. [Fuseproject’s SNOO case study](https://fuseproject.com/case-studies/snoo-smart-bassinet/) is a visual-hierarchy reference only; manufacturing, rather than polished product imagery, drives this story.
+
+Validation: TypeScript and the Next.js production build pass. Lint reports image-optimization warnings, with no errors. Browser review covers desktop (1280 px) and mobile (390 px), chapter navigation, build-video seeking, disclosure expansion, and lazy CAD loading. At 1280 px, the default page measures about 7,861 px and 1,225 visible words, versus 25,170 px and 2,755 words in the initial mockup (69% less scrolling, 56% fewer words). The manufacturing/beta chapter takes about 4,000 px of that reading path. Optional expanded material is excluded from those default-page measurements.
+
+## November 29 case-study revision (branch `claude/babymilu-case-study`)
+
+The page was restructured from a chronological record into a case study for the Stanford MS Design application. Two layers run through it:
+
+- **Eight numbered moments (01–08)** in Yan's order: GoPro inside Kuromi; posting despite the cringe; learning everything from zero; hand-building 100 beta units; living in the Dongguan factory; the first finished unit in its box; shipping through the pivot; open-sourcing the journey.
+- **Unnumbered reflections** around them: the opening question and at-a-glance card, "Every version asked one question" (prototype lineage), "One continuous interaction" (system map), the weekly beta loop, "What the beta taught us" (finding → change), "What the market told us", "What I chose not to build", and "If I did it again".
+
+Chapters in the sticky nav: The bet · From zero · The beta, by hand · The factory · What I chose not to build · Carrying it forward.
+
+What changed in the code:
+
+- `BabyMiluStory.tsx` was rewritten around the structure above. The page now opens with the question and an at-a-glance card; the name story moved to a one-line footnote there.
+- `CinemaOpening.tsx` is kept as a preserved artifact of the V3 marketing website, inside "The bet" right after moment 02, under the label "The invitation we pitched, preserved". Its scene text now describes the website (landing, take it along, everyday company) instead of opening the case study, and it uses `h2` (the page's only `h1` is the opening question). Its sticky stage sits below the chapter nav through `--cinema-top` (set on the `.preserved` wrapper).
+- "Four versions of our website" follows the preserved film, with the V1–V4 history below.
+- `BuildFilms.tsx` holds the handmade-build film slots. A slot without `src` renders as a labelled placeholder. To fill one, add a compressed `.mp4` under `public/babymilu/build/` plus a poster `.jpg`, and set `src`/`poster`; link uncut footage with `fullLength` instead of committing it.
+- `case.module.css` styles the new sections and inherits the `--milu-*` tokens from `story.module.css`.
+- Fixed: missing periods in the margin note and delivery study; removed "a place for the original film" and "The exact first-box photograph is still to identify" from public copy.
+
+### December 1 revision: real footage, prototypes, and privacy
+
+- **People.** At Yan's request, photos of her cofounder are not used. `day-morning.webp` and `day-night.webp` (staged website photos showing her) were deleted from `public/`, so they are no longer served. The morning scene now shows `alarm-app.webp` (app design: Tammy Chen); the evening scene shows `day-evening-prototype.webp`, a real prototype on standby. The behind-the-scenes video was cut to remove the line "I'm yanffyy, Lucy's friend" (0:06–0:08.8 of the original) and the closing TikTok profile screen (from 0:53.1). The app-setup video leaves out the account form and the Wi-Fi entry screens, so no names, codes, network names, or passwords appear.
+- **The website, together.** The everyday scenes (`DailyLife`) now sit inside the preserved-website block, directly after the V3 opening films, framed as "Website V3 · everyday scenes".
+- **Footage** (`public/babymilu/build/`, H.264 720×1280, posters alongside):
+
+| File | Source | Date and place (file metadata) | Edit |
+| --- | --- | --- | --- |
+| `huaqiangbei-batteries.mp4` | IMG_6222 + IMG_6234 | August 27, 2025 · Huaqiangbei, Shenzhen | Joined, silent loop |
+| `first-voice.mp4` | IMG_6833 | September 18, 2025 · San Francisco | Uncut, with sound |
+| `behind-the-scenes.mp4` | Behind-the-scenes post (60.7 s) | October 9, 2025 | Cut as above, with sound; chapter times in `BuildFilms.tsx` |
+| `app-online.mp4` | IMG_6850 (82.6 s) | October 21, 2025 · San Francisco | 0:32.7–0:38.7 and 0:52.3–end, rotated upright, 1.5× speed, silent |
+| `first-sample.mp4` | "huge butt first plush prototype" (10.3 s) | October 28, 2025, 12:31 (UTC+8) · first factory visit | Uncut, silent |
+| `hotel-assembly.mp4` | "assembling in a hotel room" (16.5 s) | October 28, 2025, 19:26 (UTC+8) · hotel room | Uncut, silent |
+
+- **The first factory visit** (in "The factory", before the Dongguan photo): the oversized first plush sample, the community vote that retired the original design, assembling the updated components in a hotel room that evening, and Yan's lesson that turnaround can take less than a day if you get your hands dirty, define requirements cleanly, and give feedback onsite. `factory-hotel-plush.webp` is IMG_8366, the updated components running inside a plush; its number sits right after the October 28 hotel videos (IMG_8362–8365), so the page calls it "later that night". Other factory-visit clips were left out because they show people on the factory floor.
+- **Round, not oval.** `proto-three-dvts.webp` is Yan's photo `first_3_DVTs.jpg` (the first three DVTs side by side). It is the "The decision" step in the lineage, with her reason: the mold for an irregular shape would be too hard, so the face became a circle.
+- **CMF mood board** (`MoodBoard.tsx`, after the lineage in "From zero"). Yan said this section was optional; it is included and easy to remove (delete the `c.cmf` block and the import). The stickers in `public/babymilu/cmf/` are cut out of Yan's own photos from beauty stores (backgrounds removed with rembg: isnet-general-use, and SAM point prompts for the Rare Beauty and Glossier photos, where a hand and a display stand were in the way), with a white die-cut edge. Official product renders were not used because they belong to the brands. `cmf-milu.webp` is cut from `original-plush.png`. The copy and the words on the board are Yan's: Target and Nintendo-store alarm clocks felt over-simplified and flattening; BabyMilu should be an act of self-expression; "a little dreamcore but warm, familiar, matte, with a touch of softness, caring, but also energetic". The photos carry no capture dates, so the page gives none. Drag with a pointer or touch, or focus a sticker and use the arrow keys (Shift for bigger steps); "Tidy up" restores the layout.
+
+- **Prototype photos** (`proto-*.webp`, `archive-*.webp`, `day-evening-prototype.webp`) came from Yan's photos with metadata removed. Dates are approximate and come from the photo numbering relative to the dated videos above (IMG_5904–5905 before August 27; IMG_6240–6834 between August 27 and late September; IMG_7339–7345 after October 21). The CAD photo (DE1898D2) has no number; the calendar in its screen's dock shows September 12, so the page gives it no date.
+- **Yan's own words**, used in the copy: the first structural design "made the interior too small and heating was so bad"; several attempts at putting the device into the plush ended in a round shape instead of an oval, because the mold for an irregular shape would be too hard; the long app video is "the first time our app works", sending Wi-Fi credentials so the device could get online; the behind-the-scenes video shows "a fully working assembly method to reproduce".
+- **Removed:** the research-notes image placeholder and the four build-film placeholder slots. The build film now has chapter buttons instead.
+
+### December 1 evening: two parts, tightened
+
+Yan asked for a tighter page with a design part and a manufacturing part. Reference for the tightness: Fuseproject's SNOO case study (https://fuseproject.com/case-studies/snoo-smart-bassinet/), which keeps a short overview, a scope list, and outcomes up front and lets images carry the rest.
+
+- **Structure.** `PartTitle` cards: *Part one · Design* ("made with our community") before moment 01; *Part two · Manufacturing* ("making it real") at the top of the dark factory section; *Epilogue · Shipping, and stopping* at the top of `#ending`. The chapter nav shows the part names above the first chapter of each part.
+- **Removed:** the everyday-scenes section (`DailyLife`, no longer imported; files left in place), the "Company should be a choice" card (`DeliveryStudy`, which Yan found odd), the artifact archive (`ArtifactArchive` and its data), the "when to speak / when to stay quiet" row of the system map, the April 2026 factory selfie (`factory-people.webp`, in case it shows Yan's cofounder), and the last three lineage steps (April–June 2026), which Part two now covers. Section padding went from 110px to 88px.
+- **Added to Part one:** finding 4, Magic Camera and Cosmic Draw (Yan's words: logging every little part of the day was too taxing, so it became a game that feels like getting to know a good friend). `magic-camera.webp` is Yan's screenshot IMG_9331 of a Magic Camera post (dated November 23 in the app).
+- **Added to Part two** (Yan's words: the design worked, but at the factory it wasn't manufacturable; meetings, safety tests, component sourcing, and design iterations made it robust, cost-effective, and safe):
+
+| File | Source | Date and place (file metadata) | Edit |
+| --- | --- | --- | --- |
+| `first-assembled.mp4` | "first babymilu fully assembled" (20.2 s) | November 1, 2025 · Shanghai | First 8 s, silent loop |
+| `subway.mp4` | "me and 20 babymilus on a subway" (10.3 s) | November 7, 2025 · Shenzhen | From 5.0 s, silent loop; the first seconds show other passengers and are left out |
+| `first-shells.mp4` | "first batch of ____" (5.4 s; the end of the file name was lost in upload) | November 8, 2025, 22:16 (UTC+8) · factory | First 2.9 s, silent loop; people walk in after that |
+| `shell-closeup.mp4` | IMG_8799 (6.3 s) | November 8, 2025, 23:55 (UTC+8) · same place | Uncut, silent loop |
+| `face-awake.mp4` | IMG_0743 (17.5 s; sent twice) | December 30, 2025, 17:55 (UTC−8) | 3–13 s, silent loop |
+
+  Photos: `backpack-sourcing.webp` ("me and my huge backpack around factories sourcing") and `plush-gen2.webp` ("this is the second generation of the plush"), neither with a capture date. Not used: IMG_8791 (a factory worker's face), IMG_8796 (the same scene as `first-shells.mp4`), IMG_8813 (1.4 s), IMG_9158 (the same plush as the Magic Camera post). The four "unexpected things we had to tune" (screws, drop height, button life, child safety tests) are Yan's list; the page gives no test values because none were supplied.
+- Yan wrote "bringing DVTs to EVTs". EVT usually comes before DVT, so the page says "from DVT to mass production" to avoid confusing hardware readers.
+
+### Website versions (supplied by Yan)
+
+| Version | Design / period | Repository and preserved branch | Related PR |
+| --- | --- | --- | --- |
+| V1 | Original landing and preorder site, July 2025 | `Good-Humans-Inc/BabyMilu` → [preorder](https://github.com/Good-Humans-Inc/BabyMilu/tree/preorder) | [PR #1 — Preorder](https://github.com/Good-Humans-Inc/BabyMilu/pull/1), merged |
+| V2 | Feature sections, character voices, videos, and preorder flow, October–November 2025 | `babymilu-marketing-website` → [dev-video](https://github.com/Good-Humans-Inc/babymilu-marketing-website/tree/dev-video); later snapshot [staging-v0](https://github.com/Good-Humans-Inc/babymilu-marketing-website/tree/staging-v0) | [#1](https://github.com/Good-Humans-Inc/babymilu-marketing-website/pull/1), [#2](https://github.com/Good-Humans-Inc/babymilu-marketing-website/pull/2), [#3](https://github.com/Good-Humans-Inc/babymilu-marketing-website/pull/3), merged |
+| V3 | Scroll-driven films, character/plush overlays, outfit reveal, December 2025 onward | [dev-v3](https://github.com/Good-Humans-Inc/babymilu-marketing-website/tree/dev-v3) → [dev-v3-2](https://github.com/Good-Humans-Inc/babymilu-marketing-website/tree/dev-v3-2) | [PR #8 — reveal babymilu & hoodie](https://github.com/Good-Humans-Inc/babymilu-marketing-website/pull/8), merged |
+| V4 | Later collage-style homepage, April 29, 2026 onward | [dev/v4-main](https://github.com/Good-Humans-Inc/babymilu-marketing-website/tree/dev/v4-main) | No associated PR found; [redesign commit](https://github.com/Good-Humans-Inc/babymilu-marketing-website/commit/dca09484c699) |
+
+V3 design: [Website Figma canvas, node 764-532](https://www.figma.com/design/zpqkQTMVaesnnxu3RD8pKc/Website?node-id=764-532).
+
+On November 29, 2026 both repositories asked for sign-in over HTTPS, so they are private and these links would 404 for portfolio visitors. The page therefore shows the version history without links. `SHOW_SOURCE_LINKS` in `BabyMiluStory.tsx` turns the code and design links on once the repositories (and the Figma file's sharing) are public. The page makes no authorship claim for the marketing site's visual design.
+
+### Claims added in this revision, and where they come from
+
+Supplied by Yan in conversation (verify wording before publishing): Anime NYC booth, about 5,000 passersby, fewer than 10 seriously interested in buying, fewer than 30 interested in the app; shipped across 40 states to a few hundred users; moved toward software once the hardware could not support another round; wound down in November 2026 and chose not to pivot into a purely parasocial companion; open-sourcing; beta program with a new hardware batch each week and support through calls and Discord; Dongguan as the first time working with so many people on a hands-on project, and seeing how laborious the work is for factory workers.
+
+Drafted in Yan's voice, for her to accept or rewrite: the opening "wish" line; the cause-and-effect wording in finding 2 (gave each interaction a purpose); "A companion designed to need you isn't company."; the three "If I did it again" lessons; and the closing question about AI and robots in a home.
+
+### Placeholders still on the page
+
+None as of December 1.
+
 ## Local preview
 
 From the repository root, using Node.js 20:

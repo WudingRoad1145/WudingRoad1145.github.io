@@ -299,3 +299,18 @@
     transition: none;
   }
 }
+
+/* Website V3 framing and per-scene image notes (December 1 revision). */
+.kicker {
+  display: block;
+  font-family: MiluSneakers, sans-serif;
+  font-size: 15px;
+  color: #6c5a9c;
+  margin-bottom: 14px;
+}
+.section .credit {
+  margin-top: 14px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--milu-muted, #7a7076);
+}
