@@ -147,7 +147,7 @@
 }
 .section {
   max-width: 1280px;
-  padding: 110px 32px;
+  padding: 88px 32px;
   margin: 0 auto;
   scroll-margin-top: 70px;
 }
@@ -404,7 +404,7 @@
 }
 .factory {
   background: var(--milu-blush);
-  padding: 110px 32px;
+  padding: 96px 32px;
   scroll-margin-top: 55px;
 }
 .factoryInner {

@@ -1,28 +1,32 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import s from "./cinema.module.css";
+/*
+ * Preserved: the opening of our V3 marketing website (films from the
+ * February 27, 2026 revision). It now sits inside "The bet" as an artifact,
+ * not as the page opening, so its words describe the site rather than the case.
+ */
 const scenes = [
   {
     clip: "landing",
-    title: "Milu\nTo see, to wonder",
-    caption: "A name, a question",
-    body: "Japanese miru means “to see”; Latin mirari means “to wonder at.” A pleasant echo across space and time.",
-    question:
-      "Behind it is our deeper question: how could AI truly understand everyday consumers and become helpful in everyday life?",
+    title: "Talks, cares,\nremembers",
+    caption: "The landing",
+    body: "The first screen of our V3 website, in our brand lettering. This was the invitation at its most polished.",
   },
   {
     clip: "train",
     title: "Someone to take\nalong with you",
-    caption: "The possibility",
-    body: "A familiar character. A voice. A little company through an ordinary day.",
+    caption: "Take it along",
+    body: "As you scrolled, the world moved behind a plush that stayed put: a familiar character, a voice, a little company through an ordinary day.",
   },
   {
     clip: "garden",
-    title: "Then we had to\nmake it real",
-    caption: "The work behind it",
-    body: "A GoPro in a plushie. Five prototypes. A hundred beta units. Many trips to the factory.",
+    title: "Milu stays\nwith you",
+    caption: "Everyday company",
+    body: "The scenes changed; Milu didn’t. Later, people taught us that staying with someone also means knowing when to be quiet.",
   },
 ];
+
 export default function CinemaOpening() {
   const root = useRef<HTMLElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
@@ -81,7 +85,7 @@ export default function CinemaOpening() {
     <section
       ref={root}
       className={s.opening}
-      aria-label="BabyMilu opening sequence"
+      aria-label="Our V3 website opening, preserved"
     >
       <div className={s.stage}>
         <div className={s.media}>
@@ -119,7 +123,7 @@ export default function CinemaOpening() {
           ))}
         </div>
         <div className={s.words}>
-          <span className={s.kicker}>BabyMilu · A story of making</span>
+          <span className={s.kicker}>Website V3 · preserved</span>
           {scenes.map((scene, i) => (
             <div
               key={scene.title}
@@ -127,28 +131,23 @@ export default function CinemaOpening() {
               hidden={active !== i}
             >
               <span>{scene.caption}</span>
-              {i === 0 ? (
-                <h1 id="story-title">
-                  Milu
-                  <br />
-                  <em>To see, to wonder</em>
-                </h1>
-              ) : (
-                <h2>
-                  {scene.title.split("\n").map((line, j) => (
+              <h2>
+                {scene.title.split("\n").map((line, j) =>
+                  j === 0 ? (
+                    <span key={line}>{line}</span>
+                  ) : (
                     <span key={line}>
-                      {j > 0 && <br />}
-                      {line}
+                      <br />
+                      <em>{line}</em>
                     </span>
-                  ))}
-                </h2>
-              )}
+                  ),
+                )}
+              </h2>
               <p>{scene.body}</p>
-              {scene.question && <p className={s.question}>{scene.question}</p>}
             </div>
           ))}
           <div className={s.controls}>
-            <div role="group" aria-label="Opening film scenes">
+            <div role="group" aria-label="Website V3 scenes">
               {scenes.map((scene, i) => (
                 <button
                   type="button"
@@ -168,13 +167,13 @@ export default function CinemaOpening() {
               </button>
             )}
           </div>
-          <a className={s.skip} href="#beginning">
-            Skip to the making of
+          <a className={s.skip} href="#website-versions">
+            Skip past the website
           </a>
           <small className={s.source}>
-            Original v3 marketing films · February 2026 archive
+            Original V3 marketing films · February 2026
             <br />
-            Scroll to move through the opening
+            Scroll to move through it, as visitors did
           </small>
         </div>
       </div>

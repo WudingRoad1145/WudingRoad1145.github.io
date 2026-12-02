@@ -5,9 +5,10 @@
 }
 .stage {
   position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 640px;
+  /* Mid-page, the stage sits below the sticky chapter nav. */
+  top: var(--cinema-top, 0px);
+  height: calc(100svh - var(--cinema-top, 0px));
+  min-height: 600px;
   overflow: hidden;
   display: grid;
   grid-template-columns: 43% 57%;
@@ -78,7 +79,8 @@
   font-weight: 400;
   letter-spacing: -0.055em;
 }
-.titleFrame h1 em {
+.titleFrame h1 em,
+.titleFrame h2 em {
   font-family: MiluSerif, Georgia, serif;
   font-weight: 400;
 }
@@ -183,7 +185,7 @@
     grid-template-columns: 1fr;
     grid-template-rows: min(36svh, 300px) auto;
     height: auto;
-    min-height: 100svh;
+    min-height: calc(100svh - var(--cinema-top, 0px));
   }
   .media {
     grid-column: 1;

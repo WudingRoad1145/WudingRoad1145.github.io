@@ -9,8 +9,9 @@ const scenes = [
     label: "Morning",
     title: "A reason to begin",
     copy: "A character alarm gave us a moment to design around: a familiar voice helping someone start the day. We explored how timing, tone, and room for a response could make waking up feel personal.",
-    image: "/babymilu/day-morning.webp",
-    alt: "Morning use-case image: a person in a white hoodie asleep under a blanket",
+    image: "/babymilu/alarm-app.webp",
+    alt: "The BabyMilu app's morning alarm screen, with alarms set for 7:30 and 8:00",
+    credit: "Shown here: the alarm screen from our app. App design: Tammy Chen.",
     face: "/babymilu/day-face-morning.webp",
     stillFace: "/babymilu/day-face-morning-still.webp",
     companionAlt:
@@ -22,6 +23,7 @@ const scenes = [
     copy: "We imagined a companion for things someone already wanted to do—a check-in before heading out, or a nudge to follow through. The question was whether it helped in that moment.",
     image: "/babymilu/day-outside.webp",
     alt: "A pink backpack with BabyMilu in its pocket and charms attached",
+    credit: "",
     face: "/babymilu/day-face-day.webp",
     stillFace: "/babymilu/day-face-day-still.webp",
     companionAlt: "BabyMilu with a silver-haired character on its face screen",
@@ -30,8 +32,9 @@ const scenes = [
     label: "Evening",
     title: "Company, on your terms",
     copy: "A goodnight, a quiet presence, or nothing at all. Early conversations with users reminded us that feeling accompanied did not have to mean keeping a conversation going.",
-    image: "/babymilu/day-night.webp",
-    alt: "Evening use-case image: a seated person with their knees drawn close",
+    image: "/babymilu/day-evening-prototype.webp",
+    alt: "A BabyMilu prototype in a fox plush, hanging from a bag strap at night, its screen glowing on Standby",
+    credit: "Shown here: a real prototype on standby, one night in September 2025.",
     face: "/babymilu/day-face-night-still.webp",
     stillFace: "/babymilu/day-face-night-still.webp",
     companionAlt:
@@ -150,10 +153,12 @@ export default function DailyLife() {
       className={styles.section}
     >
       <header className={styles.header}>
-        <h2 id={headingId}>A familiar voice An ordinary day</h2>
+        <span className={styles.kicker}>Website V3 · everyday scenes</span>
+        <h2 id={headingId}>The same plush, through an ordinary day</h2>
         <p>
-          Three early explorations of where a character might fit into everyday
-          life.
+          After the opening films, the website walked through a day. Milu
+          stayed put while the moment changed: the same effect, closer to
+          home.
         </p>
       </header>
 
@@ -215,7 +220,7 @@ export default function DailyLife() {
                   />
                 </div>
               </div>
-              <figcaption>Early use-case explorations</figcaption>
+              <figcaption>Everyday scenes from our website</figcaption>
             </figure>
 
             <div
@@ -269,6 +274,9 @@ export default function DailyLife() {
                 <p className={styles.sceneLabel}>{scene.label}</p>
                 <h3 id={`${id}-scene-heading-${index}`}>{scene.title}</h3>
                 <p className={styles.body}>{scene.copy}</p>
+                {scene.credit && (
+                  <p className={styles.credit}>{scene.credit}</p>
+                )}
               </div>
             </article>
           ))}

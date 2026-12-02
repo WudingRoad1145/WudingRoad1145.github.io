@@ -1,0 +1,9 @@
+.clip { margin: 0; width: 100%; max-width: 285px; }
+.frame { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 3px; background: #e9e3e6; }
+.frame video, .play, .play img { display: block; width: 100%; height: 100%; }
+.frame video, .play img { object-fit: contain; }
+.play { position: relative; padding: 0; border: 0; cursor: pointer; background: transparent; }
+.playLabel { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 10px 16px; border-radius: 3px; background: #faf7f2; color: #302730; font: 15px/1.3 Arial, sans-serif; }
+.play:hover .playLabel { background: white; }
+.play:focus-visible { outline: 3px solid #863e64; outline-offset: -5px; }
+.clip figcaption { color: var(--milu-muted); line-height: 1.5; }
