@@ -8,6 +8,7 @@ import MoodBoard from "./MoodBoard";
 import CinemaOpening from "./CinemaOpening";
 import BuildFilms, { Clip } from "./BuildFilms";
 import PlayOnDemandClip from "./PlayOnDemandClip";
+import Community from "./Community";
 import s from "./story.module.css";
 import d from "./edit.module.css";
 
@@ -366,6 +367,8 @@ export default function BabyMiluStory() {
             <div><h3>The question outlasted the product</h3><p>We wound BabyMilu down in November 2026 rather than turn it into a purely parasocial companion. We’re preparing to open-source the work, so the prototypes and lessons can stay useful.</p><Link href="/projects/robotics">What I’m exploring next: robotics</Link></div>
           </div>
         </section>
+
+        <Community />
 
         <aside className={d.more} aria-label="More from the project">
           <h2>More from the workbench</h2>

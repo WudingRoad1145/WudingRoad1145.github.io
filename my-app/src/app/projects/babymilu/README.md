@@ -4,6 +4,36 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 ## December 1: manufacturing-led portfolio edit
 
+### Community thank-you
+
+The closing `#community` section thanks the BabyMilu family with four everyday-life photographs, three verbatim excerpts attributed to the display names in Yan’s supplied Discord screenshots, and an optional 15-item photo/message album. The thank-you preserves Yan’s “lucid dream” wording. The selection includes outfits, shared meals, gaming, and community-made accessories; duplicate screenshots and standalone bug reports are omitted from this thank-you.
+
+`Community.tsx` mounts album thumbnails only while its disclosure is open. Full-size images load only when a photo is selected. Its native modal dialog offers previous/next, Close, Escape, restored opener focus, and a full-size link for reading screenshots. No animation or automatic slideshow is used.
+
+All assets below were supplied by Yan from Downloads. JPEG browser copies live under `public/babymilu/community/`, with separate `-thumb.jpg` files. Photos are limited to 1600px; tall PNG screenshots to 2000px. Images were oriented/resized with `sips`, then re-encoded with FFmpeg without original metadata. Originals remain untouched. Total image weight including thumbnails: 2,656,710 bytes; the four featured thumbnails together are about 190KB.
+
+| Supplied file | Browser copy |
+| --- | --- |
+| `20251219_113446.JPG` | `christmas.jpg` |
+| `IMG_1861.jpg` | `lunch.jpg` |
+| `20260124_124106.JPG` | `dog.jpg` |
+| `IMG_0187.JPG` | `app.jpg` |
+| `IMG_1881.jpg` | `sweater.jpg` |
+| `IMG_5691.JPG` | `daycare.jpg` |
+| `IMG_1006.JPG` | `plush-friends.jpg` |
+| `rn_image_picker_lib_temp_2b3e9e02-cbaa-409f-9692-5406653b0c4c.JPG` | `creations.jpg` |
+| `IMG_1879.PNG` | `gaming-message.jpg` |
+| `IMG_1866.jpg` | `outfit-message.jpg` |
+| `IMG_1868.PNG` | `holder-message.jpg` |
+| `IMG_1876.jpg` | `carrier-message.jpg` |
+| `IMG_1872.PNG` | `morning-message.jpg` |
+| `IMG_1877.PNG` | `accessories-message.jpg` |
+| `IMG_1864.PNG` | `christmas-message.jpg` |
+
+Validation: TypeScript and isolated production build pass (image optimization warnings only). Browser checks cover image opening, next-image navigation, Escape/Close, focus restoration, and disclosure unmounting. At 390px the gallery and dialog remain within the viewport. The full-size screenshot loads successfully.
+
+Yan also supplied `IMG_1642.MOV` for a possible beta background: 84m14s, portrait 1080×1920 after rotation, 5.5GB HEVC/HDR. A frame inspection supports using a short compressed portrait time-lapse; a wide background would crop much of the worktable. This original is not published and the existing beta films remain in place.
+
 ### Beta assembly videos
 
 Added Yan’s three supplied films beside the hand-built beta story. The 17-second sped-up session is on the main reading path; the 8-second electronic-core close-up and 6-second worktable clip are in “More from the beta workbench,” alongside the existing chaptered build film. The 100-minute original is not included.

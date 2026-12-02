@@ -1,0 +1,34 @@
+.community { padding-top: 48px; }
+.intro { max-width: 650px; }
+.photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.moment { display: block; min-width: 0; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; cursor: zoom-in; font: inherit; }
+.community .moment img { display: block; width: 100%; height: 225px; object-fit: contain; border-radius: 3px; background: #eee7eb; }
+.moment span { display: block; margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--milu-muted); }
+.moment:focus-visible, .dialog button:focus-visible, .dialog a:focus-visible { outline: 3px solid #863e64; outline-offset: 4px; }
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 30px; }
+.quotes blockquote { margin: 0; padding-left: 15px; border-left: 1px solid #cda9b9; }
+.quotes blockquote p { margin: 0 0 10px; font-size: 16px; line-height: 1.6; }
+.quotes cite { font-size: 13px; font-style: normal; color: var(--milu-muted); }
+.thanks { max-width: 750px; margin-bottom: 24px; }
+.album { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; padding: 12px 0 30px; }
+.community .album .moment img { height: 215px; object-fit: contain; }
+.dialog { width: min(960px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 20px; border: 1px solid #d9ced4; border-radius: 8px; color: #40353d; background: #fffaf6; }
+.dialog::backdrop { background: rgb(24 17 23 / 82%); }
+.toolbar, .controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; }
+.dialog button { padding: 10px 12px; border: 1px solid #d9ced4; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.community .dialog > img { display: block; width: 100%; height: 65dvh; object-fit: contain; margin-top: 16px; }
+.dialog > p { margin: 12px 0; text-align: center; }
+.dialog a { color: inherit; }
+@media (max-width: 760px) {
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+  .community .moment img { height: 180px; }
+  .quotes { grid-template-columns: 1fr; gap: 20px; margin-top: 26px; }
+  .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .community .album .moment img { height: 190px; }
+  .dialog { padding: 14px; }
+  .controls { gap: 6px; font-size: 12px; }
+  .dialog button { padding: 10px 8px; }
+}
+
+.community .intro h2 { font-size: clamp(30px, 3.4vw, 44px); margin: 12px 0 22px; }
+.community .intro p { font-size: 17px; }
