@@ -3,52 +3,41 @@ export default function HumansPage() {
   return (
     <main className="humans-page">
       <header className="page-heading">
-        <span className="small-label">No one becomes themselves alone</span>
-        <h1>
-          Because of
-          <br />
-          <em>you</em>
-        </h1>
+        <span className="small-label">Humans</span>
+        <h1>People I learn from</h1>
         <p>
-          I’m grateful to the people I’ve felt love from. Some whose names I
-          know, and some whose names I don’t.
+          I’m trying to learn something from everyone I’ve had the fortune to
+          meet and interact with. Thank you for helping make me who I am today.
         </p>
       </header>
-      <section className="gratitude">
-        <div>
-          <h2>Robin & Shally Yan</h2>
-          <p>
-            Thank you, Mum and Dad, for making me a human to begin with. And for
-            making me unapologetically myself.
-          </p>
-        </div>
-      </section>
       <div className="humans-intro">
         <p>
           Friends, teachers, collaborators, and people whose work has stayed
           with me.
         </p>
-        <span>Thank you for making me a better human</span>
       </div>
       <ul className="human-names">
+        <li className="human-parents">Robin Yan and Ying Zheng</li>
         <li>Lin Zhao</li>
         <li>Patrick Merrigan</li>
         <li>Victoria Zhang</li>
         <li>ShaoBo Zhang</li>
-        <li>Nan Jiang</li>
+        <li>Lora Xie</li>
+        <li>Pikuei Tu</li>
         <li>Qitian Hu</li>
         <li>Sandy Wang</li>
         <li>Jerry Jiang</li>
         <li>Angie Xie</li>
-        <li>Henri Matisse</li>
-        <li>Steve Jobs</li>
-        <li>Jared Maccain</li>
-        <li>Ming Yao</li>
         <li>Jackson Xie</li>
         <li>Mr. Angel from Sports Basement Presidio</li>
         <li>Evan Tana</li>
         <li>Gopal Raman</li>
         <li>Kevin Asato</li>
+        <li>Henri Matisse</li>
+        <li>Steve Jobs</li>
+        <li>Jared Maccain</li>
+        <li>Ming Yao</li>
+        <li>Shun Wang</li>
       </ul>
     </main>
   );

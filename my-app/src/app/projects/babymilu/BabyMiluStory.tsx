@@ -20,7 +20,7 @@ const chapters = [
   { id: "factory", label: "At the factory", date: "October–November 2025" },
   { id: "beta", label: "One hundred", date: "Late 2025–early 2026" },
   { id: "workshop", label: "Learning onsite", date: "February 2026" },
-  { id: "listening", label: "Being personal", date: "Spring 2026" },
+  { id: "listening", label: "Small moments", date: "Spring 2026" },
   { id: "cad", label: "The little loop", date: "April–May 2026" },
   { id: "production", label: "One into many", date: "June 2026" },
   { id: "community", label: "In your lives", date: "Life with Milu" },
@@ -193,9 +193,8 @@ export default function BabyMiluStory() {
         <section id="beginning" className={s.panel} aria-label="July 2025: The invitation">
           <div className={s.spread}>
             <Copy label="July 2025 · The invitation" title={<>A GoPro. A Kuromi.<br />A question.</>}>
-              <p>We squashed my GoPro inside a Kuromi, simulated the animation, and took it to Japantown to interview strangers. There wasn’t a working product yet. We wanted to know whether anyone would want this character in their life.</p>
-              <p>Then came filming character-alarm ideas and posting despite the cringe. The TikToks took off, our Discord grew, and we found our first backers.</p>
-              <p className={s.aside}>Attention arrived before the thing worked. Now people were waiting for us to build it.</p>
+              <p>Lora and I believed people wanted characters, not a bland agent intruding into their lives. I’d seen friends struggle with healthy habits, yet follow a reminder from me because they didn’t want to let me down. Could a familiar character give a reminder some of that personal weight?</p>
+              <p>We put my GoPro inside a Kuromi, simulated the face, and took it to Japantown to interview strangers. Then we filmed character-alarm ideas and posted despite the cringe. TikTok attention brought our first backers. We had interest in the invitation; we still had to discover what living with the product would feel like.</p>
               {archive("website", "See how we introduced Milu to the world")}
             </Copy>
             <Photo file="prototype.webp" alt="A dismantled Kuromi plush with a GoPro fitted into its face" caption="July 2025 · The animation was simulated. The GoPro was mine." />
@@ -253,13 +252,13 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="listening" className={s.panel} aria-label="Spring 2026: Being personal">
+        <section id="listening" className={s.panel} aria-label="Spring 2026: Small moments">
           <div className={s.spread}>
-            <Copy label="Spring 2026 · Learning from people’s homes" title={<>Remembering<br />isn’t understanding.</>}>
-              <p>We thought a companion that knew more about someone would become more useful. Asking people to log their lives felt like homework, so Magic Camera and Cosmic Draw made sharing context more playful.</p>
-              <p>Reminders were another bet: the right words at a moment someone had chosen. Someone who needed quiet at work could choose the app, the plush, or both.</p>
-              <p className={s.aside}>Later, we questioned the order. Perhaps helping with one thing had to come first; understanding could grow through that shared experience.</p>
-              <span className={s.sourceNote}>From our product discussions and August 2026 retrospective.</span>
+            <Copy label="Spring 2026 · Learning from people’s homes" title={<>Small moments.<br />Or more peace of mind?</>}>
+              <p>Lora and I believed the small moments mattered most: how you woke up and thought about the day could shape your energy. A familiar character might make those moments feel different.</p>
+              <p>That belief shaped our reminders. We also wanted Milu to understand someone’s day, but asking people to log their lives felt like homework. Magic Camera and Cosmic Draw made sharing context more playful.</p>
+              <p className={s.aside}>Later, we questioned where help should begin. Maybe taking repetitive tasks off someone’s mind would give them more peace than adding another interaction. That challenged our focus on shaping small moments.</p>
+              <span className={s.sourceNote}>An early working belief, reconsidered in our later product discussions.</span>
             </Copy>
             <Photo file="magic-camera.webp" alt="A photograph shared with Milu through Magic Camera" caption="Magic Camera · App design by Tammy Chen. Making context easier to share was one experiment, not proof of understanding." />
           </div>
