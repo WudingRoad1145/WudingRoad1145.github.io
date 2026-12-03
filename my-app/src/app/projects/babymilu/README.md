@@ -16,7 +16,7 @@ The opening retains “How could AI become a welcome part of someone’s day?”
 
 Chronology separates event dates from illustrations: the February factory chapter labels its shell photograph as November 2025; the loop belongs to April–May; production footage and the boxed unit are in June. Previously excluded cofounder/factory photographs remain excluded. Anime NYC numbers remain explicitly founder estimates. No new measured result or certification claim is introduced.
 
-The projects index now leads with Yan’s “a collection of questions” framing and abundance reflection. Seven visible projects use the approved question titles, including their detail-page headings and metadata (BabyMilu’s approved title appears in metadata and its closing question). Rabbit r1 and Because it is there remain hidden; Big Woman and 无用之用 retain their names.
+The projects index leads with “A collection of questions” and Yan’s childhood “question baby” story: asking questions that parents, teachers, and textbooks could not answer led her to explore through building. The abundance reflection follows the projects under “The question I’m asking now,” rather than presenting the latest question as the origin of all the earlier work. Seven visible projects use the approved question titles, including their detail-page headings and metadata (BabyMilu’s approved title appears in metadata and its closing question). Rabbit r1 and Because it is there remain hidden; Big Woman and 无用之用 retain their names.
 
 Working branch: `codex/questions-and-babymilu-chronicle`. Local review: `http://127.0.0.1:3014/projects` and `/projects/babymilu`.
 

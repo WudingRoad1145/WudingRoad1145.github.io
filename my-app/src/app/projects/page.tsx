@@ -7,19 +7,14 @@ export default function ProjectsPage() {
   return (
     <main className="work-page">
       <header className={s.heading}>
-        <span className="small-label">
-          a collection of questions
-        </span>
-        <h1>
-          Are we building <em><span className={s.keep}>human-centered</span> abundance</em>—or <span className={s.keep}>machine-centered</span> efficiency?
-        </h1>
-        <p className={s.question}>
-          Whose goals define efficiency, and who receives what it produces?
+        <h1>A collection of <em>questions</em></h1>
+        <p className={s.intro}>
+          Growing up, my parents called me a “question baby.” I just kept asking
+          and asking.
         </p>
-        <p className={s.reflection}>
-          <em>I’m interested in human-centered abundance: more time, agency, room to learn,
-          and room to care. When I build more capable systems, am I expanding those
-          possibilities—or asking people to organize more of their lives around the systems?</em>
+        <p className={s.intro}>
+          Eventually, I found questions my parents, teachers, and textbooks
+          couldn’t answer for me. So I started building things to explore them.
         </p>
       </header>
       <div className="project-grid">
@@ -52,6 +47,20 @@ export default function ProjectsPage() {
             </span>
           </Link>
         ))}
+      </section>
+      <section className={s.current} aria-labelledby="current-question">
+        <span className="small-label">The question I’m asking now</span>
+        <h2 id="current-question">
+          Are we building <em><span className={s.keep}>human-centered</span> abundance</em>—or <span className={s.keep}>machine-centered</span> efficiency?
+        </h2>
+        <p className={s.question}>
+          Whose goals define efficiency, and who receives what it produces?
+        </p>
+        <p className={s.reflection}>
+          <em>I’m interested in human-centered abundance: more time, agency, room to learn,
+          and room to care. When I build more capable systems, am I expanding those
+          possibilities—or asking people to organize more of their lives around the systems?</em>
+        </p>
       </section>
     </main>
   );
