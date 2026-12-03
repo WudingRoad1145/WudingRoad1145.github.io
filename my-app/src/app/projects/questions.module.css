@@ -1,12 +1,20 @@
-.heading { padding: 54px 0 64px; max-width: 1100px; }
+.heading { padding: 44px 0 40px; }
 .heading h1 { margin: 0 0 30px; max-width: 1080px; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.07; font-weight: 400; letter-spacing: -.05em; text-wrap: balance; }
 .heading h1 em, .current h2 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
-.intro { max-width: 760px; font-size: 20px; line-height: 1.7; color: #53574f; }
+.introduction { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.intro { max-width: 600px; font-size: 20px; line-height: 1.65; color: #53574f; }
 .intro + .intro { margin-top: 16px; }
-.current { margin-top: 80px; padding-top: 48px; border-top: 1px solid var(--line); }
-.current > span { font-size: 14px; }
-.current h2 { margin: 20px 0 28px; max-width: 960px; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.15; font-weight: 400; letter-spacing: -.04em; text-wrap: balance; }
+.current { padding-left: 26px; border-left: 1px solid var(--line); }
+.current > span { font-size: 12px; }
+.current h2 { margin: 10px 0 12px; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.2; font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
 .keep { white-space: nowrap; }
-.question { max-width: 850px; margin: 0 0 22px; font-size: clamp(19px, 2vw, 24px); line-height: 1.45; font-weight: 550; letter-spacing: -.02em; }
-.reflection { max-width: 770px; margin: 0; font-size: 18px; line-height: 1.7; color: #53574f; }
-@media (max-width: 700px) { .heading { padding: 32px 0 42px; } .heading h1 { font-size: clamp(35px, 8vw, 50px); } .intro { font-size: 18px; } .current { margin-top: 56px; padding-top: 32px; } .reflection { font-size: 17px; } }
+.question { margin: 0 0 12px; font-size: 15px; line-height: 1.5; font-weight: 550; }
+.reflection { margin: 0; font-size: 14px; line-height: 1.6; color: #53574f; }
+@media (max-width: 700px) {
+  .heading { padding: 32px 0 32px; }
+  .heading h1 { font-size: clamp(35px, 8vw, 50px); margin-bottom: 24px; }
+  .introduction { grid-template-columns: 1fr; gap: 26px; }
+  .intro { font-size: 18px; }
+  .current { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+  .current h2 { max-width: 480px; }
+}

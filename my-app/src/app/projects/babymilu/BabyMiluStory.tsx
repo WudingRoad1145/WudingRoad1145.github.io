@@ -74,6 +74,88 @@ export default function BabyMiluStory() {
   };
 
   useEffect(() => {
+    const el = viewport.current;
+    if (!el) return;
+    let lastWheel = -Infinity;
+    let transitionUntil = 0;
+    let accumulated = 0;
+    let direction = 0;
+    let advanced = false;
+    let scrolledContent = false;
+    let nativeGesture = false;
+
+    const onWheel = (event: WheelEvent) => {
+      const now = performance.now();
+      // A trackpad's momentum belongs to the same gesture as the initial flick.
+      if (now - lastWheel > 200) {
+        accumulated = 0;
+        direction = 0;
+        advanced = false;
+        scrolledContent = false;
+        nativeGesture = false;
+      }
+      lastWheel = now;
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) {
+        nativeGesture = true;
+        return;
+      }
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) * 1.5) {
+        if (event.deltaX) nativeGesture = true;
+        return;
+      }
+      if (nativeGesture || !event.cancelable || dialog.current?.open) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest("input, select, textarea, model-viewer, [contenteditable]")) return;
+
+      if (advanced || now < transitionUntil) {
+        event.preventDefault();
+        return;
+      }
+      const index = Math.round(el.scrollLeft / el.clientWidth);
+      const panel = el.children[index] as HTMLElement | undefined;
+      if (!panel) return;
+      // Do not interrupt a chapter transition started by buttons or a swipe.
+      if (Math.abs(el.scrollLeft - index * el.clientWidth) > 2) {
+        event.preventDefault();
+        advanced = true;
+        return;
+      }
+      const nextDirection = Math.sign(event.deltaY);
+      if (nextDirection !== direction) accumulated = 0;
+      direction = nextDirection;
+      const canScrollContent = direction > 0
+        ? panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1
+        : panel.scrollTop > 1;
+      if (canScrollContent) {
+        scrolledContent = true;
+        accumulated = 0;
+        return;
+      }
+      // Reaching the end of a long panel should not fling the reader past it.
+      if (scrolledContent) {
+        event.preventDefault();
+        return;
+      }
+      const next = index + direction;
+      if (next < 0 || next >= chapters.length) return;
+      event.preventDefault();
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? el.clientHeight : 1;
+      accumulated += Math.abs(event.deltaY) * unit;
+      if (accumulated < 48) return;
+      advanced = true;
+      transitionUntil = now + 600;
+      el.scrollTo({
+        left: next * el.clientWidth,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
+  useEffect(() => {
     const fit = () => {
       const main = theater.current;
       if (main) main.style.setProperty("--story-top", `${main.getBoundingClientRect().top + window.scrollY}px`);
@@ -174,7 +256,7 @@ export default function BabyMiluStory() {
       </div>
 
       <div ref={viewport} className={s.sequence} onScroll={onScroll} onKeyDown={onKeys}
-        tabIndex={0} role="region" aria-label="BabyMilu story. Use left and right arrow keys to move between chapters.">
+        tabIndex={0} role="region" aria-label="BabyMilu story. Scroll down or up, or use left and right arrow keys, to move between chapters.">
         <section id="overview" className={`${s.panel} ${s.overview}`} aria-label="The story">
           <div className={s.spread}>
             <div className={s.copy}>
@@ -184,7 +266,10 @@ export default function BabyMiluStory() {
               <p>I led interaction, firmware, hardware, and manufacturing with our team: from a GoPro inside a Kuromi to 100 hand-built beta units and shipments across 40 states.</p>
               <p>People made clothes for Milu, took it to meals, and helped us debug it. Their affection was real. Whether we could sustain the product remained a harder question.</p>
               <span className={s.status}>Cofounder & CTO · Wound down November 2026</span>
-              <button className={s.start} onClick={() => go(1)}>Begin the chronology</button>
+              <div className={s.invitation}>
+                <button className={s.start} onClick={() => go(1)}>See and wonder with us <span aria-hidden="true">→</span></button>
+                <span>Milu echoes Japanese <i lang="ja-Latn">miru</i> (見る), “to see,” and Latin <i lang="la">mirari</i>, “to wonder at.”</span>
+              </div>
             </div>
             <Photo file="hero.webp" alt="Two finished BabyMilu plush companions, one white and one blue" caption="The finished Milus. This story begins with something much less polished." eager />
           </div>
@@ -347,7 +432,7 @@ export default function BabyMiluStory() {
         </div>
         <div className={s.transport}>
           <span className={s.progress} role="status" aria-live="polite" aria-atomic="true">{String(active + 1).padStart(2, "0")} / {chapters.length} <span>{chapters[active].date}</span></span>
-          <span className={s.hint}>Read from left to right</span>
+          <span className={s.hint}>Scroll down to continue · up to go back</span>
           <div><button onClick={() => go(active - 1)} disabled={active === 0}>Previous</button><button onClick={() => go(active + 1)} disabled={active === chapters.length - 1}>Next</button></div>
         </div>
       </nav>
