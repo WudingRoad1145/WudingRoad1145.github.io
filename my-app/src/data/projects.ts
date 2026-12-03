@@ -1,8 +1,8 @@
 export const projects = [
   {
     slug: "robotics",
-    title: "A little arm, some big questions",
-    subtitle: "On my workbench right now",
+    title: "When should a robot refuse to obey?",
+    subtitle: "Robotics",
     description:
       "MuJoCo policy training and SO101 arm safety exploration Learning to act, and exploring when to pause",
     image: "/robotics/real-arm.png",
@@ -13,8 +13,8 @@ export const projects = [
   },
   {
     slug: "babymilu",
-    title: "BabyMilu",
-    subtitle: "Bringing a character home",
+    title: "What do we owe people who welcome our AI into their lives?",
+    subtitle: "BabyMilu",
     description:
       "An AI companion, from a GoPro in a plushie to the factory floor A story of everyday interactions and keeping a promise",
     image: "/babymilu/hero.webp",
@@ -25,8 +25,8 @@ export const projects = [
   },
   {
     slug: "wiser",
-    title: "Wiser",
-    subtitle: "Learning what it means to help",
+    title: "Who was I really trying to help?",
+    subtitle: "Wiser",
     description:
       "Two months teaching STEM in Muhuru Bay, Kenya An education in the limits of my own understanding",
     image: "/images/wiser.jpg",
@@ -37,8 +37,8 @@ export const projects = [
   },
   {
     slug: "bridge",
-    title: "Bridge 桥",
-    subtitle: "A little closer, one tap at a time",
+    title: "Who gets left behind when everyday life moves onto a screen?",
+    subtitle: "Bridge 桥",
     description:
       "A 2016 project helping older adults use smartphones through research, a booklet, and regular community teaching.",
     image: "/bridge/cover.svg",
@@ -49,8 +49,8 @@ export const projects = [
   },
   {
     slug: "multi-agent",
-    title: "Getting agents to cooperate",
-    subtitle: "Helping agents cooperate when self-interest gets in the way",
+    title: "What would make cooperation the rational choice?",
+    subtitle: "Multi-agent research",
     description:
       "How can agents collaborate instead of getting stuck in prisoner’s-dilemma dynamics? Exploring commitment devices at the ICML 2024 Agentic Markets Workshop",
     image: "/images/agent.jpg",
@@ -63,8 +63,8 @@ export const projects = [
 export const archivedProjects = [
   {
     slug: "hipo",
-    title: "HiPo",
-    subtitle: "A little room for another perspective",
+    title: "Can a tool expose bias without hiding its own?",
+    subtitle: "HiPo",
     description:
       "A browser extension that surfaces polarization and makes opposing viewpoints easier to find",
     image: "/images/hipo.jpg",
@@ -75,8 +75,8 @@ export const archivedProjects = [
   },
   {
     slug: "AA",
-    title: "Porton Wallet",
-    subtitle: "Making a wallet feel familiar",
+    title: "Can a crypto wallet feel as familiar as unlocking your phone?",
+    subtitle: "Porton Wallet",
     description:
       "Exploring a simpler way to use crypto through device-native authentication and account abstraction",
     image: "/images/aa.jpg",

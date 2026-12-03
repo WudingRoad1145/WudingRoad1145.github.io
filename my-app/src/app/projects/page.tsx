@@ -1,22 +1,25 @@
 import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
 import { archivedProjects, projects } from "@/data/projects";
+import s from "./questions.module.css";
 export const metadata = { title: "Work — Yán Fēng" };
 export default function ProjectsPage() {
   return (
     <main className="work-page">
-      <header className="page-heading">
+      <header className={s.heading}>
         <span className="small-label">
-          a collection of honest intellectual curiosity
+          a collection of questions
         </span>
         <h1>
-          Things made
-          <br />
-          <em>Things learned</em>
+          Are we building <em><span className={s.keep}>human-centered</span> abundance</em>—or <span className={s.keep}>machine-centered</span> efficiency?
         </h1>
-        <p>
-          Across hardware, interfaces, and research, I keep coming back to how
-          we live with technology—and with one another.
+        <p className={s.question}>
+          Whose goals define efficiency, and who receives what it produces?
+        </p>
+        <p className={s.reflection}>
+          <em>I’m interested in human-centered abundance: more time, agency, room to learn,
+          and room to care. When I build more capable systems, am I expanding those
+          possibilities—or asking people to organize more of their lives around the systems?</em>
         </p>
       </header>
       <div className="project-grid">

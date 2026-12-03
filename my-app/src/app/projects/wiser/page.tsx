@@ -1,6 +1,10 @@
 import WiserNotes from "@/components/WiserNotes";
 import { ReturnLink } from "@/components/HomeReturn";
 
+export const metadata = {
+  title: "Who was I really trying to help? — Yán Fēng",
+};
+
 export default function WiserPage() {
   return (
     <main className="essay-page">
@@ -8,7 +12,10 @@ export default function WiserPage() {
       {/* Content Grid */}
       <div className="essay-content">
         {/* Title Section */}
-        <h1 className="col-span-12 text-6xl text-left mb-8">Wiser</h1>
+        <p className="essay-dek">Wiser</p>
+        <h1 className="col-span-12 text-6xl text-left mb-8">
+          Who was I really trying to help?
+        </h1>
         <WiserNotes>
           {/* Date */}
           <div className="col-span-12 text-left mb-10">

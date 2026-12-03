@@ -2,6 +2,24 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 3: a collection of questions
+
+The current page opens with a short synopsis, then moves left to right through twelve chapters: the story, the invitation, a working body, the first factory visit, one hundred beta units, learning onsite, being personal, the carrying loop, production, life with Milu, the demand test, and a second question. Thomas Thwaites’s [The Toaster Project](https://www.thomasthwaites.com/the-toaster-project/) supplied the horizontal reading reference. Earlier revision notes below are historical provenance, not the current layout specification.
+
+The opening retains “How could AI become a welcome part of someone’s day?” The ending asks the approved project question, “What do we owe people who welcome our AI into their lives?”, followed by Yan’s reflection on human-centered abundance and machine-centered efficiency. Lora and Yan’s shared product work is credited throughout. The ending distinguishes affection, financial sustainability, and the obligations of stopping, without inventing a single moral explanation for the wind-down.
+
+`BabyMiluStory.tsx` and `sequence.module.css` provide native horizontal scroll snapping, previous/next and chapter buttons, arrow/Home/End keyboard navigation, chapter fragments, and reduced-motion support. Panels can scroll vertically when their contents exceed the available height, including on phones and at larger text sizes. There is no timed advancement or wheel remapping. Main-story films load after explicit Play and pause when the reader changes chapters or opens an archive.
+
+`StoryEvidence.tsx` preserves the prototype films, material board, beta workbench, factory details, CAD viewer, launch-website history, full community album (including the shrine), and credits in on-demand dialogs. Closing an archive restores its opener’s focus and keeps the reader’s chapter. The community’s photo viewer remains nested inside the album; closing a photo leaves the album open. Website-film skip navigation stays inside its archive, while the legacy `#website-versions` link opens that archive.
+
+Chronology separates event dates from illustrations: the February factory chapter labels its shell photograph as November 2025; the loop belongs to April–May; production footage and the boxed unit are in June. Previously excluded cofounder/factory photographs remain excluded. Anime NYC numbers remain explicitly founder estimates. No new measured result or certification claim is introduced.
+
+The projects index now leads with Yan’s “a collection of questions” framing and abundance reflection. Seven visible projects use the approved question titles, including their detail-page headings and metadata (BabyMilu’s approved title appears in metadata and its closing question). Rabbit r1 and Because it is there remain hidden; Big Woman and 无用之用 retain their names.
+
+Working branch: `codex/questions-and-babymilu-chronicle`. Local review: `http://127.0.0.1:3014/projects` and `/projects/babymilu`.
+
+Validation: the isolated Next.js production build passes with Node 20.19.4, including lint and type checking (image-optimization and Browserslist freshness warnings only). Browser review covers 1280×720 and 390×844: all twelve desktop chapters fit the panel height, mobile copy and reflection remain accessible by vertical scrolling, and the page has no horizontal body overflow. Checked chapter buttons, Home/End navigation, archive opener-focus restoration, nested photo Escape, lazy video playback and archive-triggered pause, CAD loading/unmounting, website skip focus, and legacy archive links. No browser errors were observed.
+
 ## December 1: manufacturing-led portfolio edit
 
 ### Community thank-you

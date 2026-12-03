@@ -2,6 +2,10 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
+export const metadata = {
+  title: "Can a tool expose bias without hiding its own? — Yán Fēng",
+};
+
 export default function ProjectPage() {
   return (
     <main className="essay-page">
@@ -11,8 +15,9 @@ export default function ProjectPage() {
       {/* Content Grid */}
       <div className="essay-content">
         {/* Title Section */}
+        <p className="essay-dek">HiPo · Hidden Polarization Detector</p>
         <h1 className="col-span-12 text-6xl text-left mb-8">
-          HiPo - Hidden Polarization Detector
+          Can a tool expose bias without hiding its own?
         </h1>
 
         {/* Date and GitHub Link */}

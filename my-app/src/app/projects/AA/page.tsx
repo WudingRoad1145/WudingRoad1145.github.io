@@ -32,7 +32,10 @@ export default function WalletPage() {
       {/* Content Grid */}
       <div className="essay-content">
         {/* Title Section */}
-        <h1 className="text-6xl mb-8">Account Abstraction Wallet</h1>
+        <p className="essay-dek">Porton Wallet · Account abstraction</p>
+        <h1 className="text-6xl mb-8">
+          Can a crypto wallet feel as familiar as unlocking your phone?
+        </h1>
 
         {/* Date and Award Section */}
         <div className="col-span-12 text-left mb-10">

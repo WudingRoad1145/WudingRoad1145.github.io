@@ -1,6 +1,10 @@
 import React from "react";
 import Link from "next/link";
 
+export const metadata = {
+  title: "What would make cooperation the rational choice? — Yán Fēng",
+};
+
 export default function MultiPage() {
   return (
     <main className="essay-page">
@@ -10,10 +14,14 @@ export default function MultiPage() {
       {/* Content Grid */}
       <div className="essay-content">
         {/* Title Section */}
+        <p className="essay-dek">Multi-agent research</p>
         <h1 className="col-span-12 text-6xl text-left mb-8">
+          What would make cooperation the rational choice?
+        </h1>
+        <p className="essay-dek">
           Get It Cooperating: Enhancing Generative Agent Cooperation with
           Commitment Devices
-        </h1>
+        </p>
         <figure className="essay-hero essay-hero-multi-agent">
           <img
             src="/images/agent.jpg"
