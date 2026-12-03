@@ -27,7 +27,7 @@ const scenes = [
   },
 ];
 
-export default function CinemaOpening() {
+export default function CinemaOpening({ onSkip }: { onSkip?: () => void }) {
   const root = useRef<HTMLElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -167,7 +167,11 @@ export default function CinemaOpening() {
               </button>
             )}
           </div>
-          <a className={s.skip} href="#website-versions">
+          <a className={s.skip} href="#website-versions" onClick={event => {
+            if (!onSkip) return;
+            event.preventDefault();
+            onSkip();
+          }}>
             Skip past the website
           </a>
           <small className={s.source}>

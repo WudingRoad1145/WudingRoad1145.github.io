@@ -34,7 +34,9 @@ export default function HumansILove() {
         <span className="humans-note-label">starting with these two.</span>
         <div className="humans-parent-note">
           <h3>
-            Mum <span className="note-ampersand">&amp;</span> Dad,
+            Robin Yan
+            <br />
+            and Ying Zheng,
           </h3>
           <p>Thank you for making me a human to begin with.</p>
           <p>And for making me unapologetically myself.</p>

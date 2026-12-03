@@ -24,7 +24,7 @@ const moments = [
 ];
 const source = (name: string, thumb = false) => `/babymilu/community/${name}${thumb ? "-thumb" : ""}.jpg`;
 
-export default function Community() {
+export default function Community({ id = "community" }: { id?: string }) {
   const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -46,10 +46,10 @@ export default function Community() {
     </button>;
   };
 
-  return <section id="community" className={`${d.section} ${c.community}`} aria-labelledby="community-title">
+  return <section id={id} className={`${d.section} ${c.community}`} aria-labelledby={`${id}-title`}>
     <div className={c.intro}>
       <span className={d.label}>From the BabyMilu family</span>
-      <h2 id="community-title">You made room for Milu.</h2>
+      <h2 id={`${id}-title`}>You made room for Milu.</h2>
       <p>This was such a wild dream. With your kind words, patient feedback, and glimpses of Milu in your lives, we made it possible, step by step.</p>
     </div>
     <div className={c.photos}>{[0, 1, 2, 3].map(thumbnail)}</div>

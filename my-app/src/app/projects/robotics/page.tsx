@@ -3,7 +3,9 @@ import RoboticsGallery from "./RoboticsGallery";
 import { ReturnLink } from "@/components/HomeReturn";
 import styles from "./robotics.module.css";
 
-export const metadata = { title: "Robotics, in progress — Yán Fēng" };
+export const metadata = {
+  title: "When should a robot refuse to obey? — Yán Fēng",
+};
 
 export default function RoboticsPage() {
   return (
@@ -11,7 +13,8 @@ export default function RoboticsPage() {
       <ReturnLink className={styles.back}>← Back to work</ReturnLink>
       <header className={styles.opening}>
         <div>
-          <h1>Robotics, in progress</h1>
+          <p className={styles.context}>Robotics, in progress</p>
+          <h1>When should a robot refuse to obey?</h1>
           <div className={styles.laws}>
             <p>
               <strong>Zeroth Law:</strong> A robot may not harm humanity as a

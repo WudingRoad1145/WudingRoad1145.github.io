@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import BabyMiluStory from "./BabyMiluStory";
 
 export const metadata: Metadata = {
-  title: "BabyMilu — Bringing a character home | Yan Feng",
+  title: "What do we owe people who welcome our AI into their lives? — BabyMilu | Yán Fēng",
   description:
-    "A personal account of designing and building BabyMilu: from a GoPro inside Kuromi to prototypes, factory floors, and a promise to our community",
+    "BabyMilu, told from left to right: a shared question, a GoPro inside Kuromi, prototypes, factory floors, people's homes, and the responsibilities that remain.",
 };
 
 export default function BabyMiluPage() {

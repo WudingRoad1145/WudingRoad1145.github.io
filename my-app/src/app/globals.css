@@ -501,48 +501,23 @@ p {
   max-width: 1180px;
   padding-bottom: 130px;
 }
-.gratitude {
-  display: block;
-  align-items: center;
-  gap: 50px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 50px 0;
-}
-.gratitude-mark {
-  text-align: center;
-  font:
-    150px/1 Georgia,
-    serif;
-  color: #6c78a0;
-}
-.gratitude h2 {
-  font-size: 30px;
-  letter-spacing: -0.04em;
-  font-weight: 400;
-}
-.gratitude p {
-  font-size: 18px;
-  line-height: 1.7;
-  max-width: 450px;
-  margin-top: 16px;
-}
 .humans-intro {
-  margin: 60px 0 30px;
+  margin: 32px 0 28px;
   color: var(--muted);
   line-height: 1.7;
   font-size: 16px;
 }
-.humans-intro span {
-  display: block;
-}
 .human-names {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 25px 16px;
+  gap: 20px 24px;
   list-style: none;
-  font-size: 24px;
-  letter-spacing: -0.03em;
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+.human-parents {
+  grid-column: 1 / -1;
 }
 /* A shared reading rhythm for the existing project essays. */
 .essay-page {
@@ -879,19 +854,10 @@ p {
   .adventure-photo {
     margin-bottom: 40px;
   }
-  .gratitude {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    padding: 35px 0;
-  }
-  .gratitude-mark {
-    font-size: 90px;
-    text-align: left;
-  }
   .human-names {
     grid-template-columns: 1fr 1fr;
-    font-size: 21px;
-    gap: 20px;
+    font-size: 17px;
+    gap: 18px;
   }
   .essay-page {
     padding: 35px 6% 75px;

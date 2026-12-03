@@ -4,7 +4,7 @@ import BridgePhotos from "./BridgePhotos";
 import BridgeSpeech from "./BridgeSpeech";
 
 export const metadata = {
-  title: "Bridge 桥 — Yán Fēng",
+  title: "Who gets left behind when everyday life moves onto a screen? — Yán Fēng",
   description:
     "A 2016 community project helping older adults use smartphones, through research, a booklet, and regular teaching sessions.",
 };
@@ -21,9 +21,7 @@ export default function BridgePage() {
           <div className={s.heroCopy}>
             <span className={s.eyebrow}>Bridge / 桥</span>
             <h1>
-              A little closer,
-              <br />
-              <em>one tap at a time</em>
+              Who gets left behind when everyday life moves onto a screen?
             </h1>
             <p>
               Helping older adults become more comfortable with smartphones and

@@ -8,7 +8,7 @@ import s from "./CadViewer.module.css";
 const model = "/babymilu/cad/top-cover-loop.glb";
 const initialOrbit = "220deg 65deg 110%";
 
-export default function CadViewer() {
+export default function CadViewer({ id = "cad" }: { id?: string }) {
   const viewer = useRef<ModelViewerElement>(null);
   const alive = useRef(true);
   const [enabled, setEnabled] = useState(false);
@@ -75,10 +75,10 @@ export default function CadViewer() {
   };
 
   return (
-    <section id="cad" className={s.study} aria-labelledby="cad-title">
+    <section id={id} className={s.study} aria-labelledby={`${id}-title`}>
       <div className={s.copy}>
         <span className={s.date}>May 2026 · A closer look</span>
-        <h3 id="cad-title">A little part you can turn over</h3>
+        <h3 id={`${id}-title`}>A little part you can turn over</h3>
         <p>
           The top cover and carrying loop, from our CAD files. Turn it around to
           see how the pieces sit together.
