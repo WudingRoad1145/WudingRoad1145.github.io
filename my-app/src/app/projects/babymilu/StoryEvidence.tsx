@@ -7,10 +7,12 @@ import CinemaOpening from "./CinemaOpening";
 import BuildFilms, { Clip } from "./BuildFilms";
 import PlayOnDemandClip from "./PlayOnDemandClip";
 import Community from "./Community";
+import TikTokVideos from "./TikTokVideos";
 import s from "./story.module.css";
 import d from "./edit.module.css";
 
 export type EvidenceKind =
+  | "tiktok"
   | "prototypes"
   | "materials"
   | "beta"
@@ -161,6 +163,8 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
   };
 
   switch (kind) {
+    case "tiktok":
+      return <TikTokVideos />;
     case "prototypes":
       return <>
         <div className={d.history}>

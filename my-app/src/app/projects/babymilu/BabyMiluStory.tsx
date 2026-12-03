@@ -28,6 +28,7 @@ const chapters = [
   { id: "ending", label: "A second question", date: "November 2026 / looking forward" },
 ];
 const evidenceTitles: Record<EvidenceKind, string> = {
+  tiktok: "The early TikToks",
   prototypes: "Prototype history & first working demos",
   materials: "Material & color references",
   beta: "From the beta workbench",
@@ -280,7 +281,7 @@ export default function BabyMiluStory() {
             <Copy label="July 2025 · The invitation" title={<>A GoPro. A Kuromi.<br />A question.</>}>
               <p>Lora and I believed people wanted characters, not a bland agent intruding into their lives. I’d seen friends struggle with healthy habits, yet follow a reminder from me because they didn’t want to let me down. Could a familiar character give a reminder some of that personal weight?</p>
               <p>We put my GoPro inside a Kuromi, simulated the face, and took it to Japantown to interview strangers. Then we filmed character-alarm ideas and posted despite the cringe. TikTok attention brought our first backers. We had interest in the invitation; we still had to discover what living with the product would feel like.</p>
-              {archive("website", "See how we introduced Milu to the world")}
+              {archive("tiktok", "Watch the early TikToks")}
             </Copy>
             <Photo file="prototype.webp" alt="A dismantled Kuromi plush with a GoPro fitted into its face" caption="July 2025 · The animation was simulated. The GoPro was mine." />
           </div>
