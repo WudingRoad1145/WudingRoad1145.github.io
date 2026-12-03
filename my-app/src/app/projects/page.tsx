@@ -7,9 +7,9 @@ export default function ProjectsPage() {
   return (
     <main className="work-page">
       <header className={s.heading}>
-        <h1>A collection of <em>questions</em></h1>
         <div className={s.introduction}>
-          <div>
+          <div className={s.origin}>
+            <h1>A collection of <em>questions</em></h1>
             <p className={s.intro}>
               Growing up, my parents called me a “question baby.” I just kept asking
               and asking.
@@ -20,7 +20,7 @@ export default function ProjectsPage() {
             </p>
           </div>
           <section className={s.current} aria-labelledby="current-question">
-            <span className="small-label">The question I’m asking now</span>
+            <span className="small-label">Question lingering in my head somewhere</span>
             <h2 id="current-question">
               Are we building <em><span className={s.keep}>human-centered</span> abundance</em>—or <span className={s.keep}>machine-centered</span> efficiency?
             </h2>

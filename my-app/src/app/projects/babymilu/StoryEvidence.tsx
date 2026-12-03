@@ -8,6 +8,7 @@ import BuildFilms, { Clip } from "./BuildFilms";
 import PlayOnDemandClip from "./PlayOnDemandClip";
 import Community from "./Community";
 import TikTokVideos from "./TikTokVideos";
+import EnclosurePhoto from "./EnclosurePhoto";
 import s from "./story.module.css";
 import d from "./edit.module.css";
 
@@ -128,13 +129,6 @@ const lineage = [
     note: "Top cover and loop, from our CAD files.",
     alt: "A render of the top cover and carrying loop in a neutral finish",
   },
-  {
-    image: "factory-batch.webp", w: 900, h: 1600,
-    date: "June 2026",
-    question: "Can one become many?",
-    note: "A still from production footage.",
-    alt: "Rows of assembled white plush units on a factory table",
-  },
 ];
 
 function Photo({ file, alt, caption, width, height }: {
@@ -142,7 +136,7 @@ function Photo({ file, alt, caption, width, height }: {
 }) {
   return (
     <figure className={d.photo}>
-      <img src={asset(file)} alt={alt} width={width} height={height} loading="lazy" />
+      {file === "proto-three-dvts.webp" ? <EnclosurePhoto alt={alt} /> : <img src={asset(file)} alt={alt} width={width} height={height} loading="lazy" />}
       <figcaption>{caption}</figcaption>
     </figure>
   );

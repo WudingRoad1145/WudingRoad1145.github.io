@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import PlayOnDemandClip from "./PlayOnDemandClip";
+import EnclosurePhoto from "./EnclosurePhoto";
 import type { EvidenceKind } from "./StoryEvidence";
 import base from "./story.module.css";
 import d from "./edit.module.css";
@@ -43,7 +44,7 @@ function Photo({ file, alt, caption, eager = false }: {
   file: string; alt: string; caption: string; eager?: boolean;
 }) {
   return <figure className={s.photo}>
-    <img src={`/babymilu/${file}`} alt={alt} loading={eager ? "eager" : "lazy"} />
+    {file === "proto-three-dvts.webp" ? <EnclosurePhoto alt={alt} /> : <img src={`/babymilu/${file}`} alt={alt} loading={eager ? "eager" : "lazy"} />}
     <figcaption>{caption}</figcaption>
   </figure>;
 }
@@ -412,14 +413,13 @@ export default function BabyMiluStory() {
           <div className={s.spread}>
             <Copy label="November 2026 · The question I’m left with" title={<>What do we owe people who welcome our AI into their lives?</>}>
               <p>Lora and I wanted Milu to fit into the small gaps in a day. Once people welcomed it into their routines, a missed reminder or an unreliable voice became personal. Their affection made me more accountable for what we were asking them to trust.</p>
-              <p>Demand and funding constrained our choices. We moved toward software, fulfilled the hardware orders we had promised, and wound down in November 2026. We’re preparing to open-source the work.</p>
-              <p>I’m still working through what that experience asks of my next project.</p>
+              <p>We wound down BabyMilu in November 2026 after an honest reflection on the limited market for the self-care companion we wanted to build. We didn’t want to turn it into AI entertainment or make a product that absorbed more of people’s attention.</p>
+              <p>To respect our community, we shipped the hardware we had promised. We’re working toward gradually open-sourcing the project so BabyMilu can continue to serve the people who need it.</p>
             </Copy>
             <div className={s.reflection}>
-              <span className={s.label}>A question I’m carrying forward</span>
-              <h3>Are we building human-centered abundance—or machine-centered efficiency?</h3>
-              <p className={s.whose}>Whose goals define efficiency, and who receives what it produces?</p>
-              <p><em>I’m interested in human-centered abundance: more time, agency, room to learn, and room to care. When I build more capable systems, am I expanding those possibilities—or asking people to organize more of their lives around the systems?</em></p>
+              <p>I’m truly grateful to everyone who believed in us and worked with us to turn BabyMilu from an idea into a real product. I learned so much, in every direction. What stays with me is a belief I hold more firmly than ever:</p>
+              <blockquote className={s.lesson}><p>Making something people want is not the same as making something that helps them become who they want to be.</p></blockquote>
+              <p>As a builder and a dream maker, I see a harder responsibility: to question what we guide people to want, and to check whether what we build serves their lives beyond the product.</p>
               <Link href="/projects">Back to the collection of questions</Link>
             </div>
           </div>
