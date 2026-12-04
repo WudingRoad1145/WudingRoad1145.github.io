@@ -22,6 +22,7 @@ export default function Movable({
   onExplore,
   staticOnMobile = false,
   boundsRef,
+  placementKey,
 }: {
   children: ReactNode;
   label: string;
@@ -33,6 +34,8 @@ export default function Movable({
   onExplore?: () => void;
   staticOnMobile?: boolean;
   boundsRef?: RefObject<HTMLElement>;
+  /** Reposition an existing object without remounting its focused controls. */
+  placementKey?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const helpId = useId();
@@ -47,6 +50,11 @@ export default function Movable({
   } | null>(null);
   const suppressClick = useRef(false);
   const [mobileDragDisabled, setMobileDragDisabled] = useState(false);
+  useEffect(() => {
+    if (placementKey === undefined) return;
+    drag.current = null;
+    setPosition({ x: 0, y: 0 });
+  }, [placementKey]);
   useEffect(() => {
     if (!staticOnMobile) return;
     const media = window.matchMedia("(max-width: 700px), (pointer: coarse)");
