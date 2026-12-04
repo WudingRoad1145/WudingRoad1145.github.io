@@ -59,12 +59,14 @@ function Copy({ label, title, children }: { label: string; title: ReactNode; chi
 
 export default function BabyMiluStory() {
   const [active, setActive] = useState(0);
+  const [reading, setReading] = useState(false);
   const [evidence, setEvidence] = useState<EvidenceKind | null>(null);
   const theater = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const chapterStrip = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const activeRef = useRef(0);
+  const readingRef = useRef(false);
   const scrollFrame = useRef(0);
   const evidenceTrigger = useRef<HTMLElement | null>(null);
 
@@ -72,102 +74,118 @@ export default function BabyMiluStory() {
     const el = viewport.current;
     if (!el) return;
     const next = Math.max(0, Math.min(index, chapters.length - 1));
-    el.scrollTo({ left: next * el.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.scrollTo({ left: next * el.clientWidth, behavior: readingRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" as ScrollBehavior : "smooth" });
   };
 
   useEffect(() => {
     const el = viewport.current;
-    if (!el) return;
+    const main = theater.current;
+    if (!el || !main) return;
     let lastWheel = -Infinity;
-    let transitionUntil = 0;
     let accumulated = 0;
     let direction = 0;
     let advanced = false;
-    let scrolledContent = false;
     let nativeGesture = false;
+    let axis: "horizontal" | "vertical" | null = null;
+    let horizontal = 0;
+    let vertical = 0;
 
     const onWheel = (event: WheelEvent) => {
+      if (readingRef.current || dialog.current?.open) return;
       const now = performance.now();
       // A trackpad's momentum belongs to the same gesture as the initial flick.
       if (now - lastWheel > 200) {
         accumulated = 0;
         direction = 0;
         advanced = false;
-        scrolledContent = false;
         nativeGesture = false;
+        axis = null;
+        horizontal = 0;
+        vertical = 0;
       }
       lastWheel = now;
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) {
         nativeGesture = true;
         return;
       }
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) * 1.5) {
-        if (event.deltaX) nativeGesture = true;
-        return;
-      }
-      if (nativeGesture || !event.cancelable || dialog.current?.open) return;
+      if (nativeGesture || !event.cancelable) return;
       const target = event.target;
       if (target instanceof Element && target.closest("input, select, textarea, model-viewer, [contenteditable]")) return;
 
-      if (advanced || now < transitionUntil) {
-        event.preventDefault();
-        return;
+      // Decide from the gesture, not one noisy diagonal trackpad event.
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? el.clientHeight : 1;
+      const deltaY = event.deltaY * unit;
+      horizontal += Math.abs(event.deltaX * unit);
+      vertical += Math.abs(deltaY);
+      if (!axis && horizontal + vertical >= 12) {
+        if (vertical > horizontal * 1.1) axis = "vertical";
+        else if (horizontal > vertical * 1.1) axis = "horizontal";
       }
+      if (axis === "horizontal") return;
+      event.preventDefault();
+      if (!axis || advanced || Math.abs(deltaY) < 1) return;
       const index = Math.round(el.scrollLeft / el.clientWidth);
-      const panel = el.children[index] as HTMLElement | undefined;
-      if (!panel) return;
       // Do not interrupt a chapter transition started by buttons or a swipe.
       if (Math.abs(el.scrollLeft - index * el.clientWidth) > 2) {
-        event.preventDefault();
         advanced = true;
         return;
       }
-      const nextDirection = Math.sign(event.deltaY);
+      const nextDirection = Math.sign(deltaY);
       if (nextDirection !== direction) accumulated = 0;
       direction = nextDirection;
-      const canScrollContent = direction > 0
-        ? panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1
-        : panel.scrollTop > 1;
-      if (canScrollContent) {
-        scrolledContent = true;
-        accumulated = 0;
-        return;
-      }
-      // Reaching the end of a long panel should not fling the reader past it.
-      if (scrolledContent) {
-        event.preventDefault();
-        return;
-      }
       const next = index + direction;
+      // Keep the stage still at either endpoint, including trackpad momentum.
       if (next < 0 || next >= chapters.length) return;
-      event.preventDefault();
-      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
-        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? el.clientHeight : 1;
-      accumulated += Math.abs(event.deltaY) * unit;
+      accumulated += Math.abs(deltaY);
       if (accumulated < 48) return;
       advanced = true;
-      transitionUntil = now + 600;
       el.scrollTo({
         left: next * el.clientWidth,
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
     };
 
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    main.addEventListener("wheel", onWheel, { passive: false });
+    return () => main.removeEventListener("wheel", onWheel);
   }, []);
 
   useEffect(() => {
+    const main = theater.current;
+    const el = viewport.current;
+    if (!main || !el) return;
+    const spreads = Array.from(el.children, panel => panel.firstElementChild as HTMLElement);
     const fit = () => {
-      const main = theater.current;
-      if (main) main.style.setProperty("--story-top", `${main.getBoundingClientRect().top + window.scrollY}px`);
+      const top = main.getBoundingClientRect().top + window.scrollY;
+      main.style.setProperty("--story-top", `${top}px`);
+      const chrome = main.firstElementChild!.getBoundingClientRect().height
+        + main.lastElementChild!.getBoundingClientRect().height;
+      const available = window.innerHeight - top - chrome;
+      // Never shrink or clip prose to force a slide to fit. Small/zoomed windows
+      // use one document scrollbar, with the current chapter's natural height.
+      const needsReading = window.innerWidth <= 760
+        || spreads.some(spread => spread.getBoundingClientRect().height > available + 1);
+      readingRef.current = needsReading;
+      setReading(needsReading);
+      el.style.setProperty("--chapter-height", `${Math.ceil(spreads[activeRef.current].getBoundingClientRect().height)}px`);
     };
     fit();
     const observer = new ResizeObserver(fit);
-    document.querySelectorAll(".site-header, .home-return").forEach(el => observer.observe(el));
+    [...spreads, main.firstElementChild!, main.lastElementChild!, ...Array.from(document.querySelectorAll(".site-header, .home-return"))].forEach(el => observer.observe(el));
     window.addEventListener("resize", fit);
     return () => { observer.disconnect(); window.removeEventListener("resize", fit); };
   }, []);
+
+  useEffect(() => {
+    const el = viewport.current;
+    const spread = el?.children[active]?.firstElementChild;
+    if (!el || !spread) return;
+    el.style.setProperty("--chapter-height", `${Math.ceil(spread.getBoundingClientRect().height)}px`);
+    if (readingRef.current) {
+      // A new chapter starts at its beginning, not the previous chapter's bottom.
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [active]);
 
   useEffect(() => {
     const el = viewport.current;
@@ -186,7 +204,12 @@ export default function BabyMiluStory() {
       }
     };
     fromHash();
+    let previousWidth = el.clientWidth;
     const resize = new ResizeObserver(() => {
+      // Reading mode changes height per chapter. Only a width change needs
+      // horizontal realignment; a height change must not cancel navigation.
+      if (el.clientWidth === previousWidth) return;
+      previousWidth = el.clientWidth;
       el.scrollTo({ left: activeRef.current * el.clientWidth, behavior: "instant" as ScrollBehavior });
       const strip = chapterStrip.current;
       const selected = strip?.children[activeRef.current] as HTMLElement | undefined;
@@ -249,7 +272,7 @@ export default function BabyMiluStory() {
     go(destination);
   };
 
-  return <div className={`${base.page} ${s.page}`}>
+  return <div className={`${base.page} ${s.page} ${reading ? s.reading : ""}`}>
     <main ref={theater} className={s.theater} aria-label="BabyMilu, a story in twelve chapters">
       <div className={s.masthead}>
         <Link href="/projects">All questions</Link>
@@ -258,7 +281,7 @@ export default function BabyMiluStory() {
       </div>
 
       <div ref={viewport} className={s.sequence} onScroll={onScroll} onKeyDown={onKeys}
-        tabIndex={0} role="region" aria-label="BabyMilu story. Scroll down or up, or use left and right arrow keys, to move between chapters.">
+        tabIndex={0} role="region" aria-label={reading ? "BabyMilu story. Swipe sideways or use left and right arrow keys to move between chapters. Scroll the page to read." : "BabyMilu story. Scroll down or up, or use left and right arrow keys, to move between chapters."}>
         <section id="overview" className={`${s.panel} ${s.overview}`} aria-label="The story">
           <div className={s.spread}>
             <div className={s.copy}>
@@ -433,7 +456,7 @@ export default function BabyMiluStory() {
         </div>
         <div className={s.transport}>
           <span className={s.progress} role="status" aria-live="polite" aria-atomic="true">{String(active + 1).padStart(2, "0")} / {chapters.length} <span>{chapters[active].date}</span></span>
-          <span className={s.hint}>Scroll down to continue · up to go back</span>
+          <span className={s.hint}>{reading ? "Swipe sideways or use Previous / Next" : "Scroll down to continue · up to go back"}</span>
           <div><button onClick={() => go(active - 1)} disabled={active === 0}>Previous</button><button onClick={() => go(active + 1)} disabled={active === chapters.length - 1}>Next</button></div>
         </div>
       </nav>
