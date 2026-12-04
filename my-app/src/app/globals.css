@@ -1141,12 +1141,21 @@ p {
   grid-column: 1/-1;
   min-width: 0;
 }
+.wiser-page { position: relative; max-width: none; isolation: isolate; }
+.wiser-page > .essay-content { max-width: 1014px; margin-inline: auto; }
+.wiser-page > .essay-back { margin-left: max(0px, calc((100% - 1014px) / 2)); }
 .letter-pile {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
   padding: 45px 8% 65px;
 }
+.wiser-letters { pointer-events: none; }
+.wiser-letters .loose-letter { pointer-events: auto; transition: left .65s ease, top .65s ease; }
+.wiser-story:focus-visible { outline: 1px dashed #964734; outline-offset: 12px; }
+.wiser-compact .wiser-letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 740px; margin: 0 auto 40px; }
+.wiser-gallery-letter { pointer-events: auto; align-self: center; border: 0; padding: 0; background: none; cursor: pointer; }
+.wiser-gallery-letter img { width: 100%; max-height: 260px; object-fit: contain; }
+.wiser-compact .wiser-letters.letter-hidden { display: none; }
+@media (max-width: 600px) { .wiser-compact .wiser-letters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
+@media (prefers-reduced-motion: reduce) { .wiser-letters .loose-letter { transition: none; } }
 .wiser-story {
   max-width: 650px;
   margin: 0 auto;
@@ -1161,7 +1170,7 @@ p {
   display: none;
 }
 .loose-letter {
-  width: 23%;
+  width: clamp(100px, calc((100vw - 650px) / 2 - 90px), 210px);
   min-width: 100px;
   max-width: 255px;
   box-shadow: 2px 7px 14px #2b382b2b;
