@@ -1,0 +1,195 @@
+{
+  "prepared_date": "2026-12-04",
+  "output_directory": "/private/tmp/big-woman-dryer",
+  "recommended_order_basis": "Chronological original capture timestamps; filenames alone were not used as dates.",
+  "story_limits": "These media establish disassembly, hands-on work, and the front panel later in place. They do not by themselves prove the fault, replacement part, repair method, or successful operation.",
+  "assets": [
+    {
+      "original": "IMG_8934.HEIC",
+      "output": "img-8934.webp",
+      "capture_local": "2025-11-11T20:11:55-08:00",
+      "caption": "Inside the dryer, with the top removed.",
+      "description": "Overhead view of the red dryer: drum still inside, wiring and control board exposed.",
+      "kind": "photo",
+      "recommended_order": 1,
+      "source_path": "/Users/yan/Downloads/IMG_8934.HEIC",
+      "output_path": "/private/tmp/big-woman-dryer/img-8934.webp",
+      "bytes": 238744,
+      "source_bytes": 3357323,
+      "date_basis": "Original EXIF DateTimeOriginal and OffsetTimeOriginal",
+      "dimensions": [
+        1350,
+        1800
+      ],
+      "original_oriented_dimensions": [
+        4284,
+        5712
+      ],
+      "conversion": "HEIF decoded to correctly oriented full frame, RGB, resized to max1800px, WebP quality86. No crop, retouching, AI changes or metadata retained."
+    },
+    {
+      "original": "IMG_8938.HEIC",
+      "output": "img-8938.webp",
+      "capture_local": "2025-11-11T21:39:05-08:00",
+      "caption": "The dryer opened up, with the drum removed.",
+      "description": "Wide frontal view of stacked red washer/dryer; upper dryer open, drum removed, interior rollers, belt, wiring and blower visible.",
+      "kind": "photo",
+      "recommended_order": 2,
+      "source_path": "/Users/yan/Downloads/IMG_8938.HEIC",
+      "output_path": "/private/tmp/big-woman-dryer/img-8938.webp",
+      "bytes": 344202,
+      "source_bytes": 3213194,
+      "date_basis": "Original EXIF DateTimeOriginal and OffsetTimeOriginal",
+      "dimensions": [
+        1350,
+        1800
+      ],
+      "original_oriented_dimensions": [
+        4284,
+        5712
+      ],
+      "conversion": "HEIF decoded to correctly oriented full frame, RGB, resized to max1800px, WebP quality86. No crop, retouching, AI changes or metadata retained."
+    },
+    {
+      "original": "IMG_8964.MOV",
+      "output": "img-8964.mp4",
+      "capture_local": "2025-11-12T21:06:21-08:00",
+      "caption": "Handling the front panel together.",
+      "description": "Two people hold the detached red dryer front panel beside the open drum and frame. Do not label this as removal or reinstallation from isolated frames.",
+      "kind": "video",
+      "poster": "poster-8964.jpg",
+      "poster_time_seconds": 5.0,
+      "source_duration_seconds": 12.203333,
+      "original_coded_dimensions": [
+        1920,
+        1080
+      ],
+      "original_rotation_degrees": -90,
+      "recommended_order": 3,
+      "source_path": "/Users/yan/Downloads/IMG_8964.MOV",
+      "output_path": "/private/tmp/big-woman-dryer/img-8964.mp4",
+      "bytes": 3252684,
+      "source_bytes": 20950347,
+      "date_basis": "Original QuickTime creationdate (local capture timestamp)",
+      "duration_seconds": 12.223,
+      "dimensions": [
+        608,
+        1080
+      ],
+      "output_streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 608,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "duration": "12.200000",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "duration": "12.223000"
+        }
+      ],
+      "poster_bytes": 88480,
+      "conversion": "Full clip; autorotated, scaled full frame to608x1080; HLG BT2020 mapped to SDR BT709 with FFmpeg8 scale perceptual intent; H264 libx264 CRF23 medium yuv420p; original first AAC stereo track copied byte-for-byte; spatial/data tracks omitted; metadata removed; MP4 faststart.",
+      "validation": [
+        "Full video/audio decode succeeded without errors",
+        "Original and exported AAC stream SHA256 hashes match exactly",
+        "No trimming or frame cropping",
+        "Representative start/middle/end frames inspected"
+      ],
+      "faststart_verified": true
+    },
+    {
+      "original": "IMG_8965.HEIC",
+      "output": "img-8965.webp",
+      "capture_local": "2025-11-12T21:09:22-08:00",
+      "caption": "Working around the drum and front frame.",
+      "description": "Close frontal view with drum installed, white metal front bulkhead ring exposed and hands at the upper frame; electronics and wiring remain visible.",
+      "kind": "photo",
+      "recommended_order": 4,
+      "source_path": "/Users/yan/Downloads/IMG_8965.HEIC",
+      "output_path": "/private/tmp/big-woman-dryer/img-8965.webp",
+      "bytes": 256766,
+      "source_bytes": 3111800,
+      "date_basis": "Original EXIF DateTimeOriginal and OffsetTimeOriginal",
+      "dimensions": [
+        1350,
+        1800
+      ],
+      "original_oriented_dimensions": [
+        4284,
+        5712
+      ],
+      "conversion": "HEIF decoded to correctly oriented full frame, RGB, resized to max1800px, WebP quality86. No crop, retouching, AI changes or metadata retained."
+    },
+    {
+      "original": "IMG_8968.MOV",
+      "output": "img-8968.mp4",
+      "capture_local": "2025-11-12T21:28:56-08:00",
+      "caption": "The front panel back in place.",
+      "description": "Red washer/dryer stack with front panel installed; people stand and crouch beside it. The ending turns toward a smiling person. Images alone do not establish operational success.",
+      "kind": "video",
+      "poster": "poster-8968.jpg",
+      "poster_time_seconds": 1.0,
+      "source_duration_seconds": 29.906667,
+      "original_coded_dimensions": [
+        1080,
+        1920
+      ],
+      "original_rotation_degrees": 0,
+      "recommended_order": 5,
+      "source_path": "/Users/yan/Downloads/IMG_8968.MOV",
+      "output_path": "/private/tmp/big-woman-dryer/img-8968.mp4",
+      "bytes": 6274997,
+      "source_bytes": 37469207,
+      "date_basis": "Original QuickTime creationdate (local capture timestamp)",
+      "duration_seconds": 29.908,
+      "dimensions": [
+        608,
+        1080
+      ],
+      "output_streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 608,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "duration": "29.900000",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "duration": "29.908000"
+        }
+      ],
+      "poster_bytes": 75994,
+      "conversion": "Full clip; autorotated, scaled full frame to608x1080; HLG BT2020 mapped to SDR BT709 with FFmpeg8 scale perceptual intent; H264 libx264 CRF23 medium yuv420p; original first AAC stereo track copied byte-for-byte; spatial/data tracks omitted; metadata removed; MP4 faststart.",
+      "validation": [
+        "Full video/audio decode succeeded without errors",
+        "Original and exported AAC stream SHA256 hashes match exactly",
+        "No trimming or frame cropping",
+        "Representative start/middle/end frames inspected"
+      ],
+      "faststart_verified": true
+    }
+  ]
+}
