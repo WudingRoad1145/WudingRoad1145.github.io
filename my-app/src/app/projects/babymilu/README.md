@@ -2,6 +2,14 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 4: production and the later app
+
+The production chapter now leads with Yan’s full-frame photograph of Milus across the workshop table. An on-demand production archive contains both original photographs and three full-length, click-to-play films. Four supplied MP4s contain three distinct clips: the two 7277 files have identical video and audio payloads. Photos lack capture metadata and video day tags conflict, so captions do not assert a precise capture date or invent assembly/testing steps. See [production provenance](../../../../public/babymilu/production/README.md).
+
+The new `#app-world` chapter, “A little home,” places the home system and Cosmic Draw after production and before August shipping. Both screenshots were captured July 7, 2026; this dates the screenshots, not feature launches. Full-resolution lossless images fit the desktop stage, stack at their original proportions on mobile, and link to full-size copies. Navigation handling is unchanged. See [app screenshot provenance](../../../../public/babymilu/app-additions/README.md).
+
+Validation: TypeScript and the isolated production build pass (image-optimization and Browserslist freshness warnings only). Browser review at 1510 × 744 confirms fourteen chapters fit without nested scrolling, with upward wheel navigation to production and downward navigation from the app chapter to shipping. At 390 × 844 and 320 × 740, the screenshots retain full proportions and the document has no horizontal overflow. The production archive has no video sources before Play; all three clips decode and play at 608 × 1080. Closing the archive removes its players and restores focus to its opener. The mobile gallery fits its dialog width.
+
 ## December 4: ten at a time
 
 The `#shipping` chapter adds Yan’s two original USPS delivery photographs and her recollection of carrying ten beta devices per trip in an orange duffel, back and forth from the attic. It follows June production: both photographs were captured August 3, 2026, so they are not presented as evidence of the late-2025/early-2026 beta assembly period. Six cartons are visible at USPS; ten devices per trip is Yan’s account, not a count inferred from the photograph.
@@ -10,7 +18,7 @@ The two full-frame WebP images sit side by side on desktop and stack at their or
 
 ## December 3: a collection of questions
 
-The current page opens with a short synopsis, then moves left to right through thirteen chapters: the story, the invitation, a working body, the first factory visit, one hundred beta units, learning onsite, small moments, the carrying loop, production, ten at a time, life with Milu, the demand test, and a second question. Thomas Thwaites’s [The Toaster Project](https://www.thomasthwaites.com/the-toaster-project/) supplied the horizontal reading reference. Earlier revision notes below are historical provenance, not the current layout specification.
+The current page opens with a short synopsis, then moves left to right through fourteen chapters: the story, the invitation, a working body, the first factory visit, one hundred beta units, learning onsite, small moments, the carrying loop, production, the later app additions, ten at a time, life with Milu, the demand test, and a second question. Thomas Thwaites’s [The Toaster Project](https://www.thomasthwaites.com/the-toaster-project/) supplied the horizontal reading reference. Earlier revision notes below are historical provenance, not the current layout specification.
 
 Yan’s December 3 follow-up adds two remembered product beliefs. The invitation explains why Lora and Yan thought people would welcome characters, drawing on Yan’s observation that reminders from a friend could carry personal weight. It presents the extension to AI as a question, not a demonstrated result. “Small moments” connects the original focus on waking up and the tone of a day to a later challenge: perhaps taking repetitive tasks off someone’s mind would offer more peace than adding another interaction. This remains a reconsidered hypothesis, not a claim that the alternative was built or validated. Yan’s unfinished third point is left open.
 

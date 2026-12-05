@@ -48,6 +48,10 @@
 .page .shippingPhotos img { display: block; height: min(42vh, 430px); max-height: none; object-fit: contain; }
 .shippingPhotos a { display: block; }
 .shippingPhotos a:focus-visible { outline: 2px solid #9e456c; outline-offset: 4px; }
+.appScreens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.appScreens a { display: block; }
+.appScreens a:focus-visible { outline: 2px solid #9e456c; outline-offset: 4px; }
+.page .appScreens img { display: block; height: min(48vh, 520px); max-height: none; background: transparent; }
 .communityGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 590px; }
 .page .communityGrid img { width: 100%; height: min(23vh, 240px); object-fit: cover; }
 .family { background: #f7f0f4; }
@@ -88,6 +92,8 @@
 }
 @media (max-width: 1000px) { .hint { display: none; } .spread { gap: 32px; } }
 @media (max-width: 760px) {
+  .appScreens { grid-template-columns: 1fr; max-width: 340px; width: 100%; margin-inline: auto; gap: 28px; }
+  .page .appScreens .photo img { height: auto; max-height: none; }
   .shippingPhotos { grid-template-columns: 1fr; gap: 24px; max-width: 420px; width: 100%; margin-inline: auto; }
   .page .shippingPhotos .photo img { height: auto; max-height: none; aspect-ratio: 3 / 4; }
   .theater { grid-template-rows: 44px minmax(0, 1fr) 102px; }
