@@ -35,7 +35,7 @@ export default function MiluManual() {
       <label className={styles.jump}>
         Turn to
         <select value={index} onChange={event => setIndex(Number(event.target.value))} aria-label="Choose a manual page">
-          {pages.map((p, i) => <option key={p.page} value={i}>{p.page}. {p.title}</option>)}
+          {pages.map((p, i) => <option key={p.page} value={i}>{i + 1}. {p.title}</option>)}
         </select>
       </label>
       <div className={styles.sources}>

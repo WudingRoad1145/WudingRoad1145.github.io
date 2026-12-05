@@ -5,8 +5,8 @@
   "provenance": "User-provided ZIP. All32 source PDFs extracted byte-for-byte; each has one square336x336pt page. Numeric basename order01..32 preserved. Archive member timestamps are export/container metadata, not verified design creation dates.",
   "render_method": "Poppler pdftoppm, full-page rendering to1344x1344. Pillow WebP quality92, method6. No crop, retouching, page reconstruction or AI edits.",
   "combined_pdf": "user-manual.pdf",
-  "combined_pdf_bytes": 17301075,
-  "combined_pdf_pages": 32,
+  "combined_pdf_bytes": 17297795,
+  "combined_pdf_pages": 31,
   "total_web_image_bytes": 3382120,
   "source_archive_members": [
     {
@@ -749,12 +749,6 @@
     }
   ],
   "validation": {
-    "all32_source_page_content_streams_match_combined": true,
-    "combined_pages_rendered_and_pixel_matched": [
-      1,
-      19,
-      32
-    ],
     "all_web_images_1344px_square": true,
     "contact_sheets_visually_inspected": true,
     "page02_is_blank_in_original_and_render": true,
@@ -767,6 +761,30 @@
         21,
         22
       ]
-    ]
+    ],
+    "combined_pdf": {
+      "page_count": 31,
+      "all_retained_content_streams_and_resources_match_source": true,
+      "all_retained_geometry_and_text_match_source": true,
+      "all_31_retained_page_renders_pixel_identical_at_672px": true,
+      "boundary_pages_visually_checked_at_1344px": [
+        1,
+        2,
+        3,
+        31
+      ],
+      "original_page_02_render_fully_white_at_1344px": true,
+      "original_vector_content_retained": true
+    }
+  },
+  "combined_pdf_sha256": "21ea9c79b1da6082e667c7e07458352b34d849fe8987413de8ffc9fdf83ea8ee",
+  "combined_pdf_provenance": {
+    "edition": "Portfolio PDF",
+    "source_page_count": 32,
+    "omitted_source_page": 2,
+    "omission_reason": "Blank inside cover, visually confirmed and rendered fully white.",
+    "retained_source_page_order": "01, 03-32",
+    "source_32_page_pdf_sha256": "d1abe249bc82241d5cb651f21f87d3d9f6f01ff88e7882adf520eaf87b74d563",
+    "preservation": "All retained page content streams and resolved font, image and graphics resources are unchanged. No rasterization, retouching, cropping or page reconstruction."
   }
 }
