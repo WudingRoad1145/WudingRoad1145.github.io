@@ -264,6 +264,13 @@ p {
 .project-wiser .project-image img {
   object-position: center;
 }
+.project-bridge .project-image {
+  background: #fff;
+}
+.project-bridge .project-image img {
+  object-fit: contain;
+  padding: clamp(24px, 4vw, 48px);
+}
 .project-wallet .project-image img {
   object-fit: contain;
   mix-blend-mode: multiply;
@@ -1668,12 +1675,16 @@ p {
   grid-area: 2 / 1;
 }
 .desk-introduction {
-  container-type: inline-size;
   grid-area: 1 / 1;
   position: relative;
   align-self: start;
   margin: 120px 0 60px 26%;
   width: 48%;
+}
+/* Keep the intro's painted layer separate from its movable Bridge sibling. */
+.desk-introduction-copy {
+  container-type: inline-size;
+  position: relative;
   padding: 20px;
   z-index: 2;
   background: #fff;
@@ -1699,17 +1710,17 @@ p {
   color: #6d6c61;
   margin-bottom: 25px;
 }
-.desk-introduction > p {
+.desk-introduction-copy > p {
   font-size: 16px;
   line-height: 1.65;
   margin: 16px 0;
 }
-.desk-introduction > p a {
+.desk-introduction-copy > p a {
   text-decoration: underline;
   text-decoration-color: #a8b4c4;
   text-underline-offset: 3px;
 }
-.desk-introduction > p a:hover {
+.desk-introduction-copy > p a:hover {
   color: #3b4d82;
   text-decoration-color: currentColor;
 }
@@ -1845,6 +1856,8 @@ p {
     width: 100%;
     max-width: 550px;
     margin: auto;
+  }
+  .desk-introduction-copy {
     padding: 0 8px 35px;
   }
   .keepsakes-section .desk {
@@ -2333,7 +2346,6 @@ p {
 }
 .desk-bridge img { display: block; width: 100%; height: auto; border-radius: 50%; }
 .desk-bridge-mobile { display: none; }
-.desk-introduction:has(.desk-bridge > .movable-open:focus) { z-index: 40; }
 .keepsakes-section .desk-instructions { justify-content: flex-end; }
 @media (max-width: 900px) {
   .keepsakes-section .desk-introduction { margin-bottom: 24px; }

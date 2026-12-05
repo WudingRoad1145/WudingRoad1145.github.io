@@ -41,8 +41,8 @@ export const projects = [
     subtitle: "Bridge 桥",
     description:
       "A 2016 project helping older adults use smartphones through research, a booklet, and regular community teaching.",
-    image: "/bridge/cover.svg",
-    alt: "Bridge 桥, 2016 — a paper composition with an illustrated bridge",
+    image: "/bridge/logo.jpg",
+    alt: "Original Bridge logo, with 桥 between two bridges inside a circle",
     category: "Community teaching · 2016",
     medium: "Research · Education · Community",
     tone: "bridge",

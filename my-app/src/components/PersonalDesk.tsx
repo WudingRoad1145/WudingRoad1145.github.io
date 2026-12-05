@@ -16,65 +16,67 @@ export default function PersonalDesk() {
   return (
     <div className="desk-wrap" ref={deskBounds}>
       <div className="desk-introduction">
-        <h2 id="keepsakes-title">
-          hi, I’m Yán Fēng <span lang="zh">颜丰</span>
-        </h2>
-        <div className="desk-name">
-          <span>
-            Yan is my family name, Feng is my given name — so you’ve probably
-            come across my name in English as Feng Yan.
+        <div className="desk-introduction-copy">
+          <h2 id="keepsakes-title">
+            hi, I’m Yán Fēng <span lang="zh">颜丰</span>
+          </h2>
+          <div className="desk-name">
+            <span>
+              Yan is my family name, Feng is my given name — so you’ve probably
+              come across my name in English as Feng Yan.
+            </span>
+            <span>
+              But this is my little corner of the internet, so bear with my
+              stubbornness about keeping the original order.
+            </span>
+            <NamePronunciation />
+          </div>
+          <p>
+            I care about building deeply humanizing products and the connections
+            that shape us into better humans.
+          </p>
+          <p>
+            I’m the cofounder and CTO of BabyMilu, previously product at rabbit,
+            with roots in computer science at Duke.
+          </p>
+          <p>
+            You can catch me prototyping crazy stuff in my attic and at{" "}
+            <a href="https://joininteract.com/">Interact Studio</a>, asking stupid
+            questions at <a href="https://www.southparkcommons.com/">SPC</a>, or
+            simping over dogs on the street.
+          </p>
+          <p>
+            Otherwise, I’m hooping at{" "}
+            <a href="https://www.google.com/maps/search/?api=1&query=Koret+Health+and+Recreation+Center+San+Francisco">
+              Koret
+            </a>
+            , hanging out with my CrossFit friends at{" "}
+            <a href="https://www.google.com/maps/search/?api=1&query=3545+Geary+Boulevard+San+Francisco+CA+94118">
+              TC Fitness
+            </a>
+            , or swimming with seals at{" "}
+            <a href="https://www.google.com/maps/search/?api=1&query=Aquatic+Park+Cove+San+Francisco">
+              Aquatic Park
+            </a>{" "}
+            (and <a href="https://ggtc.org/">GGTC</a> friends who are probably
+            faster than the seals).
+          </p>
+          <div className="desk-intro-links">
+            <span>
+              Say hi any time — or{" "}
+              <a href="mailto:yanffyy@gmail.com">shoot me a message here</a>.
+            </span>
+          </div>
+          <span className="desk-play-prompt">
+            <span className="desk-mouse-hint">
+              psst — click things, drag things, have a little play.
+              <em>I got you an easter egg!</em>
+            </span>
+            <span className="desk-touch-hint">
+              psst — tap things, have a little play.
+            </span>
           </span>
-          <span>
-            But this is my little corner of the internet, so bear with my
-            stubbornness about keeping the original order.
-          </span>
-          <NamePronunciation />
         </div>
-        <p>
-          I care about building deeply humanizing products and the connections
-          that shape us into better humans.
-        </p>
-        <p>
-          I’m the cofounder and CTO of BabyMilu, previously product at rabbit,
-          with roots in computer science at Duke.
-        </p>
-        <p>
-          You can catch me prototyping crazy stuff in my attic and at{" "}
-          <a href="https://joininteract.com/">Interact Studio</a>, asking stupid
-          questions at <a href="https://www.southparkcommons.com/">SPC</a>, or
-          simping over dogs on the street.
-        </p>
-        <p>
-          Otherwise, I’m hooping at{" "}
-          <a href="https://www.google.com/maps/search/?api=1&query=Koret+Health+and+Recreation+Center+San+Francisco">
-            Koret
-          </a>
-          , hanging out with my CrossFit friends at{" "}
-          <a href="https://www.google.com/maps/search/?api=1&query=3545+Geary+Boulevard+San+Francisco+CA+94118">
-            TC Fitness
-          </a>
-          , or swimming with seals at{" "}
-          <a href="https://www.google.com/maps/search/?api=1&query=Aquatic+Park+Cove+San+Francisco">
-            Aquatic Park
-          </a>{" "}
-          (and <a href="https://ggtc.org/">GGTC</a> friends who are probably
-          faster than the seals).
-        </p>
-        <div className="desk-intro-links">
-          <span>
-            Say hi any time — or{" "}
-            <a href="mailto:yanffyy@gmail.com">shoot me a message here</a>.
-          </span>
-        </div>
-        <span className="desk-play-prompt">
-          <span className="desk-mouse-hint">
-            psst — click things, drag things, have a little play.
-            <em>I got you an easter egg!</em>
-          </span>
-          <span className="desk-touch-hint">
-            psst — tap things, have a little play.
-          </span>
-        </span>
         <Movable
           key={`bridge-${reset}`}
           className="desk-bridge"
@@ -82,6 +84,7 @@ export default function PersonalDesk() {
           x={0}
           y={0}
           angle={9}
+          initialZIndex={3}
           staticOnMobile
           boundsRef={deskBounds}
           onOpen={() => router.push("/projects/bridge")}
