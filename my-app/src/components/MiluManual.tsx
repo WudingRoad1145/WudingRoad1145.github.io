@@ -1,58 +1,55 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import pages from "@/data/milu-manual.json";
 import styles from "./MiluManual.module.css";
 
 export default function MiluManual() {
-  const [index, setIndex] = useState(0);
+  const [spreadStart, setSpreadStart] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const page = pages[index];
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const cover = pages[0];
   // Original artwork joins odd/even source pages (not a solo cover followed by pairs).
-  const spreadStart = Math.floor(index / 2) * 2;
   const spread = pages.slice(spreadStart, spreadStart + 2);
   const spreadLabel = spread.length === 2 ? `${spreadStart + 1}–${spreadStart + 2}` : `${spreadStart + 1}`;
-  const turn = (direction: number, bySpread = false) => setIndex(i => {
-    const next = bySpread ? Math.floor(i / 2) * 2 + direction * 2 : i + direction;
-    const last = bySpread ? Math.floor((pages.length - 1) / 2) * 2 : pages.length - 1;
-    const destination = Math.max(0, Math.min(last, next));
-    return bySpread && destination === Math.floor(i / 2) * 2 ? i : destination;
-  });
-  const keys = (event: KeyboardEvent) => {
-    if (event.target instanceof HTMLSelectElement) return;
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      turn(event.key === "ArrowRight" ? 1 : -1, dialog.current?.open);
+  const turn = (direction: number) => setSpreadStart(i =>
+    Math.max(0, Math.min(Math.floor((pages.length - 1) / 2) * 2, i + direction * 2))
+  );
+  const open = (event: MouseEvent<HTMLButtonElement>) => {
+    opener.current = event.currentTarget;
+    setSpreadStart(0);
+    setExpanded(true);
+    if (dialog.current) {
+      dialog.current.showModal();
+      dialog.current.scrollTop = 0;
     }
   };
-  const controls = (bySpread = false) => (
-    <div className={styles.controls}>
-      <button type="button" aria-disabled={bySpread ? spreadStart === 0 : index === 0} onClick={() => turn(-1, bySpread)} aria-label={bySpread ? "Previous manual spread" : "Previous manual page"}>← Previous</button>
-      <span aria-live="polite">{bySpread ? spreadLabel : index + 1} / {pages.length}</span>
-      <button type="button" aria-disabled={bySpread ? spreadStart + spread.length === pages.length : index === pages.length - 1} onClick={() => turn(1, bySpread)} aria-label={bySpread ? "Next manual spread" : "Next manual page"}>Next →</button>
-    </div>
-  );
+  const keys = (event: KeyboardEvent) => {
+    if (!dialog.current?.open) return;
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      turn(event.key === "ArrowRight" ? 1 : -1);
+    }
+  };
 
   return (
-    <section className={styles.manual} aria-label="BabyMilu manga user manual" onKeyDown={keys}>
+    <section className={styles.manual} aria-label="BabyMilu manga user manual">
       <p className={styles.invitation}>our user manual, as a manga.</p>
-      <button type="button" className={styles.page} onClick={() => { setExpanded(true); dialog.current?.showModal(); }} aria-label={`Open manual pages ${spreadLabel}, including ${page.title}`}>
-        <img key={page.image} src={`/babymilu/manual/${page.image}`} width={1344} height={1344} alt={page.alt} loading="lazy" />
-        <span>Open to read</span>
+      <button type="button" className={styles.page} onClick={open} aria-label="Open BabyMilu manga manual" aria-haspopup="dialog">
+        <img src={`/babymilu/manual/${cover.image}`} width={1344} height={1344} alt={cover.alt} loading="lazy" />
       </button>
-      {controls()}
-      <label className={styles.jump}>
-        Turn to
-        <select value={index} onChange={event => setIndex(Number(event.target.value))} aria-label="Choose a manual page">
-          {pages.map((p, i) => <option key={p.page} value={i}>{i + 1}. {p.title}</option>)}
-        </select>
-      </label>
+      <div className={styles.openRow}>
+        <button type="button" onClick={open} aria-haspopup="dialog">Open to read</button>
+      </div>
       <div className={styles.sources}>
         <a href="/babymilu/manual/user-manual.pdf" download>Download the manga · PDF</a>
         <a href="https://www.figma.com/design/VynB6G2ImF1NvRbVNwafIG/User-Manual?node-id=8053-87" target="_blank" rel="noreferrer">Original in Figma ↗</a>
       </div>
-      <dialog ref={dialog} className={styles.dialog} aria-label="Read the BabyMilu manga manual" onClose={() => setExpanded(false)} onClick={event => {
+      <dialog ref={dialog} className={styles.dialog} aria-label="Read the BabyMilu manga manual" onKeyDown={keys} onClose={() => {
+        setExpanded(false);
+        opener.current?.focus({ preventScroll: true });
+      }} onClick={event => {
         if (event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close();
@@ -66,7 +63,11 @@ export default function MiluManual() {
             <img src={`/babymilu/manual/${p.image}`} width={1344} height={1344} alt={p.alt} />
           </a>)}
         </div>}
-        {controls(true)}
+        <div className={styles.controls}>
+          <button type="button" aria-disabled={spreadStart === 0} onClick={() => turn(-1)} aria-label="Previous manual spread">← Previous</button>
+          <span aria-live="polite">{spreadLabel} / {pages.length}</span>
+          <button type="button" aria-disabled={spreadStart + spread.length === pages.length} onClick={() => turn(1)} aria-label="Next manual spread">Next →</button>
+        </div>
         <p className={styles.readingHint}>Open either page at full size for a closer look.</p>
         <details className={styles.transcript}>
           <summary>Page text</summary>
