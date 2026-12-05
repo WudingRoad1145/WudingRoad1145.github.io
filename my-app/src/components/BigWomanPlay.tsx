@@ -232,52 +232,58 @@ export default function BigWomanPlay() {
             <p>For anyone wondering where to start — this is for you.</p>
           </div>
         </div>
-        <section
-          id="dryer-repair"
-          className={styles.dryerStory}
-          aria-labelledby="dryer-title"
-        >
-          <header className={styles.dryerHeading}>
-            <div>
-              <span className="handwritten">a household effort.</span>
-              <h3 id="dryer-title">A dryer, a few roommates</h3>
-              <p>
-                My roommates and I took apart a dryer and fixed it together.
-              </p>
-            </div>
-            <span className={styles.repairDate}>November 2025</span>
+        <section className={styles.repairArchive} aria-labelledby="repair-archive-title">
+          <header className={styles.archiveHeading}>
+            <h3 id="repair-archive-title">Archival Rescues</h3>
+            <p className="handwritten">Dryer, Toilet, Bike, Dish Washer... an ongoing list!</p>
           </header>
-          <div
-            className={styles.dryerAlbum}
-            aria-label="Our dryer repair photographs and films, in order"
+          <section
+            id="dryer-repair"
+            className={styles.dryerStory}
+            aria-labelledby="dryer-title"
           >
-            <figure>
-              <a href="/big-woman/dryer/img-8934.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of the dryer with its top removed">
-                <img src="/big-woman/dryer/img-8934.webp" alt="The dryer with its top removed, exposing the drum and wiring" width={1350} height={1800} loading="lazy" />
-              </a>
-              <figcaption>First, a look inside.</figcaption>
-            </figure>
-            <figure>
-              <a href="/big-woman/dryer/img-8938.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of the disassembled dryer">
-                <img src="/big-woman/dryer/img-8938.webp" alt="The opened dryer with its drum removed and parts laid out nearby" width={1350} height={1800} loading="lazy" />
-              </a>
-              <figcaption>A few more pieces than we started with.</figcaption>
-            </figure>
-            <figure>
-              <RepairVideo src="/big-woman/dryer/img-8964.mp4" poster="/big-woman/dryer/poster-8964.jpg" label="Roommates handling the detached dryer front panel" />
-              <figcaption>Working on the front panel together.</figcaption>
-            </figure>
-            <figure>
-              <a href="/big-woman/dryer/img-8965.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of hands working around the dryer drum">
-                <img src="/big-woman/dryer/img-8965.webp" alt="Hands working around the dryer drum and front frame" width={1350} height={1800} loading="lazy" />
-              </a>
-              <figcaption>Many hands, one dryer.</figcaption>
-            </figure>
-            <figure>
-              <RepairVideo src="/big-woman/dryer/img-8968.mp4" poster="/big-woman/dryer/poster-8968.jpg" label="Roommates beside the reassembled stacked washer and dryer" />
-              <figcaption>Back together, with company.</figcaption>
-            </figure>
-          </div>
+            <header className={styles.dryerHeading}>
+              <div>
+                <span className="handwritten">a household effort.</span>
+                <h4 id="dryer-title">A dryer, a few roommates</h4>
+                <p>
+                  My roommates and I took apart a dryer and fixed it together.
+                </p>
+              </div>
+              <span className={styles.repairDate}>November 2025</span>
+            </header>
+            <div
+              className={styles.dryerAlbum}
+              aria-label="Our dryer repair photographs and films, in order"
+            >
+              <figure>
+                <a href="/big-woman/dryer/img-8934.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of the dryer with its top removed">
+                  <img src="/big-woman/dryer/img-8934.webp" alt="The dryer with its top removed, exposing the drum and wiring" width={1350} height={1800} loading="lazy" />
+                </a>
+                <figcaption>First, a look inside.</figcaption>
+              </figure>
+              <figure>
+                <a href="/big-woman/dryer/img-8938.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of the disassembled dryer">
+                  <img src="/big-woman/dryer/img-8938.webp" alt="The opened dryer with its drum removed and parts laid out nearby" width={1350} height={1800} loading="lazy" />
+                </a>
+                <figcaption>A few more pieces than we started with.</figcaption>
+              </figure>
+              <figure>
+                <RepairVideo src="/big-woman/dryer/img-8964.mp4" poster="/big-woman/dryer/poster-8964.jpg" label="Roommates handling the detached dryer front panel" />
+                <figcaption>Working on the front panel together.</figcaption>
+              </figure>
+              <figure>
+                <a href="/big-woman/dryer/img-8965.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of hands working around the dryer drum">
+                  <img src="/big-woman/dryer/img-8965.webp" alt="Hands working around the dryer drum and front frame" width={1350} height={1800} loading="lazy" />
+                </a>
+                <figcaption>Many hands, one dryer.</figcaption>
+              </figure>
+              <figure>
+                <RepairVideo src="/big-woman/dryer/img-8968.mp4" poster="/big-woman/dryer/poster-8968.jpg" label="Roommates beside the reassembled stacked washer and dryer" />
+                <figcaption>Back together, with company.</figcaption>
+              </figure>
+            </div>
+          </section>
         </section>
         <p className={styles.signoff}>
           Strong enough to try.
