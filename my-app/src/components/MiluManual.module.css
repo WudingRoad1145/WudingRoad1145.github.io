@@ -1,0 +1,27 @@
+.manual { min-width: 0; width: 100%; align-self: start; }
+.manual .invitation { font: 32px/1.15 PersonalHand, cursive; color: #a1384b; margin: 0 0 22px; }
+.page { display: block; position: relative; width: 100%; border: 0; padding: 0; background: #fff; box-shadow: 0 8px 24px #54382520; cursor: zoom-in; }
+.page img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.page > span { position: absolute; bottom: 12px; right: 12px; padding: 6px 10px; background: #fffdf3ee; font-size: 13px; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 0; font-size: 14px; }
+.controls button, .dialog button { border: 1px solid #d6c7bf; padding: 10px 14px; background: transparent; cursor: pointer; }
+.controls button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.manual button:focus-visible, .manual select:focus-visible { outline: 2px solid #a1384b; outline-offset: 4px; }
+.jump { display: flex; gap: 12px; align-items: center; font-size: 13px; color: #686359; }
+.jump select { min-width: 0; flex: 1; padding: 8px; border: 1px solid #d6c7bf; background: transparent; font: inherit; color: inherit; }
+.sources { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 14px; font-size: 12px; }
+.sources a { text-decoration: underline; text-underline-offset: 3px; }
+.dialog { width: min(1320px, 96vw); max-width: none; max-height: 94svh; padding: 20px 26px; border: 1px solid #d6c7bf; background: #faf8f2; color: #34342d; overflow: auto; }
+.dialog::backdrop { background: #252129bb; }
+.dialog header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 16px; font-size: 15px; }
+.dialog header button { flex-shrink: 0; }
+.spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 128svh); margin: auto; background: #fff; }
+.spread a { display: block; min-width: 0; cursor: zoom-in; }
+.spread a:focus-visible { outline: 2px solid #a1384b; outline-offset: -3px; }
+.spread img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.readingHint { font-size: 13px; color: #686359; margin: 0 0 16px; }
+.transcript { border-top: 1px solid #d6c7bf; padding-top: 12px; font-size: 14px; }
+.transcript summary { cursor: pointer; }
+.transcript h3 { font-size: 16px; margin: 18px 0 12px; }
+.transcript p { white-space: pre-line; font-size: 14px; line-height: 1.7; margin: 12px 0; }
+@media (max-width: 600px) { .dialog { padding: 12px; } .controls button { padding: 10px; } }

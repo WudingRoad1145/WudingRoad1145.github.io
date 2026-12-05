@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import RepairVideo from "./RepairVideo";
+import MiluManual from "./MiluManual";
 import styles from "./BigWomanPlay.module.css";
 
 export default function BigWomanPlay() {
@@ -9,7 +11,6 @@ export default function BigWomanPlay() {
   const [turned, setTurned] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const measure = useRef<HTMLSpanElement>(null);
-  const film = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -25,23 +26,6 @@ export default function BigWomanPlay() {
     return () => {
       mounted = false;
       observer.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    const video = film.current;
-    if (!video) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) video.pause();
-    });
-    const pauseWhenHidden = () => {
-      if (document.hidden) video.pause();
-    };
-    observer.observe(video);
-    document.addEventListener("visibilitychange", pauseWhenHidden);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", pauseWhenHidden);
     };
   }, []);
 
@@ -110,20 +94,22 @@ export default function BigWomanPlay() {
           aria-pressed={turned}
           aria-label="Turn over my strength photograph"
         >
-          {turned ? (
-            <span className="photo-back">
-              “Your biceps scared me.”
-              <br />
-              <br />I spent years wanting to change how my body looked.
-              <br />
-              <em>Fortunately, I never succeeded.</em>
-            </span>
-          ) : (
-            <img
-              src="/images/flex.jpg"
-              alt="Yan flexing in front of Duke Chapel"
-            />
-          )}
+          <span className={styles.photoFace}>
+            {turned ? (
+              <span className="photo-back">
+                <span>“Your biceps scared me.”</span>
+                <span>I spent years wanting to change how my body looked.</span>
+                <em>Fortunately, I never succeeded.</em>
+              </span>
+            ) : (
+              <img
+                src="/images/flex.jpg"
+                width={766}
+                height={1112}
+                alt="Yan flexing in front of Duke Chapel"
+              />
+            )}
+          </span>
           <small>
             {turned ? "turn it back over." : "there’s a story on the back."}
           </small>
@@ -143,14 +129,24 @@ export default function BigWomanPlay() {
           </p>
           <p>
             Growing up in China as a naturally athletic girl who loved movement,
-            I was often called “boyish” or “壮” (big). Remarks that were meant
+            I was often called “boyish” or “壮” (big/muscular). Remarks that were meant
             as harmless jokes became things I wanted to change about myself.
           </p>
           <p>
-            Over time, I came to appreciate my body for what it could do. During
+            Luckily, I just love movement too much, and got fitter and bigger as
+            I lifted heavier and sprinted faster. Over time, I came to appreciate
+            my body for what it could do. During
             my gap year, I began introducing strength training to my mother’s
             life. Together, we discovered the freedom and confidence that comes
             with building strength.
+          </p>
+          <p>
+            Adults can start losing muscle around age 30—roughly 3–5% per
+            decade—and hormonal changes during menopause can contribute too.{" "}
+            <a className={styles.source} href="https://newsinhealth.nih.gov/2025/04/slowing-sarcopenia" aria-label="Source: NIH on muscle loss with age">[NIH]</a>{" "}
+            I want us to build and keep our strength, and to show up with our
+            muscles. We can help shape aesthetic choices that make strong women
+            easier to imagine, admire, and become.
           </p>
           <p>
             To me, strength is beauty. I want to redefine femininity for myself,
@@ -173,38 +169,36 @@ export default function BigWomanPlay() {
         <div className={styles.origin}>
           <div>
             <p>
-              While building BabyMilu, I grew close to some of our earliest
-              supporters. They weren’t just backing a little AI companion. They
-              wanted to support girls being techy, doing the hardcore things.
+              Years later, while building BabyMilu, an AI companion plush, I
+              worked with beta users who were intimidated by technology. Some
+              had been told that girls were not good at technical things. As we
+              worked through problems together, I watched their confidence grow.
             </p>
             <p>
-              One supporter shared that she had grown up discouraged from
-              electronics, and it had left her feeling unsure of herself around
-              technology.
+              They began helping one another in our Discord community, sharing
+              what they had learned. Seeing people who had been intimidated
+              become sources of help for others made me deeply proud.
+            </p>
+            <p>
+              We later decided to make our user manual a manga, using a format
+              familiar to our users to make technical instructions more
+              approachable. That decision helped me see explanation as part of
+              design: how we present information can influence whether someone
+              feels able to engage with it.
             </p>
             <p className="handwritten">
               What if seeing another girl take it apart made it easier to try?
             </p>
           </div>
-          <figure className={styles.messagePlaceholder}>
-            <figcaption>A message that stayed with me.</figcaption>
-            <p>Space for the original Discord screenshot.</p>
-            <small>From an early BabyMilu supporter</small>
-          </figure>
+          <MiluManual />
         </div>
         <div className={styles.repairDesk}>
           <figure className={styles.repairFilm}>
-            <video
-              ref={film}
-              controls
-              playsInline
-              preload="none"
+            <RepairVideo
+              src="/roborock/rescue.mp4"
               poster="/roborock/poster.jpg"
-              aria-label="Taking apart my Roborock Qrevo Pro to replace its broken radar"
-            >
-              <source src="/roborock/rescue.mp4" type="video/mp4" />
-              Your browser cannot play this repair video.
-            </video>
+              label="Taking apart my Roborock Qrevo Pro to replace its broken radar"
+            />
             <figcaption>one broken radar, a whole robot in pieces.</figcaption>
           </figure>
           <div className={styles.repairCopy}>
@@ -238,46 +232,53 @@ export default function BigWomanPlay() {
             <p>For anyone wondering where to start — this is for you.</p>
           </div>
         </div>
-        <section
-          id="dryer-repair"
-          className={styles.dryerStory}
-          aria-labelledby="dryer-title"
-        >
-          <header className={styles.dryerHeading}>
-            <div>
-              <span className="handwritten">a household effort.</span>
-              <h3 id="dryer-title">A dryer, a few roommates</h3>
-              <p>
-                My roommates and I took apart a dryer and fixed it together.
-              </p>
-            </div>
-            <span className={styles.comingSoon}>
-              photos and videos to come.
-            </span>
+        <section className={styles.repairArchive} aria-labelledby="repair-archive-title">
+          <header className={styles.archiveHeading}>
+            <h3 id="repair-archive-title">Archival Rescues</h3>
+            <p className="handwritten">Dryer, Toilet, Bike, Dish Washer... an ongoing list!</p>
           </header>
-          {/* Replace these reserved frames with the original media when supplied.
-              No stock imagery, fake playback controls or invented repair steps. */}
-          <div
-            className={styles.dryerAlbum}
-            aria-label="Space for our dryer repair film and photographs"
+          <section
+            id="dryer-repair"
+            className={styles.dryerStory}
+            aria-labelledby="dryer-title"
           >
-            <div className={styles.dryerFilmSpace}>
-              <span>the repair film</span>
-              <span className={styles.frameCorner} aria-hidden="true">
-                01
-              </span>
-            </div>
-            <div className={styles.dryerPhotoStack} aria-hidden="true">
-              <div className={styles.dryerPhotoSpace}>
-                <span>a few moments along the way.</span>
-                <span className={styles.frameCorner}>02</span>
+            <header className={styles.dryerHeading}>
+              <div>
+                <span className="handwritten">a household effort.</span>
+                <h4 id="dryer-title">A dryer, a few roommates</h4>
+                <p>
+                  My roommates and I took apart a dryer and fixed it together.
+                </p>
               </div>
-              <div className={styles.dryerPhotoSpace}>
-                <span>figuring it out together.</span>
-                <span className={styles.frameCorner}>03</span>
-              </div>
+              <span className={styles.repairDate}>November 2025</span>
+            </header>
+            <div
+              className={styles.dryerAlbum}
+              aria-label="Our dryer repair photographs and films, in order"
+            >
+              <figure>
+                <a href="/big-woman/dryer/img-8934.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of the dryer with its top removed">
+                  <img src="/big-woman/dryer/img-8934.webp" alt="The dryer with its top removed, exposing the drum and wiring" width={1350} height={1800} loading="lazy" />
+                </a>
+              </figure>
+              <figure>
+                <a href="/big-woman/dryer/img-8938.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of the disassembled dryer">
+                  <img src="/big-woman/dryer/img-8938.webp" alt="The opened dryer with its drum removed and parts laid out nearby" width={1350} height={1800} loading="lazy" />
+                </a>
+              </figure>
+              <figure>
+                <RepairVideo src="/big-woman/dryer/img-8964.mp4" poster="/big-woman/dryer/poster-8964.jpg" label="Roommates handling the detached dryer front panel" />
+              </figure>
+              <figure>
+                <a href="/big-woman/dryer/img-8965.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of hands working around the dryer drum">
+                  <img src="/big-woman/dryer/img-8965.webp" alt="Hands working around the dryer drum and front frame" width={1350} height={1800} loading="lazy" />
+                </a>
+              </figure>
+              <figure>
+                <RepairVideo src="/big-woman/dryer/img-8968.mp4" poster="/big-woman/dryer/poster-8968.jpg" label="Roommates beside the reassembled stacked washer and dryer" />
+              </figure>
             </div>
-          </div>
+          </section>
         </section>
         <p className={styles.signoff}>
           Strong enough to try.

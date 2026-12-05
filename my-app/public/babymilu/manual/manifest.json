@@ -1,0 +1,772 @@
+{
+  "source_archive": "/Users/yan/Desktop/User Manual.zip",
+  "archive_sha256": "66d07d516394ca026a11a65f5b2c6fd3f0acac89ff51cecb7375351c75322ee9",
+  "prepared_date": "2026-12-04",
+  "provenance": "User-provided ZIP. All32 source PDFs extracted byte-for-byte; each has one square336x336pt page. Numeric basename order01..32 preserved. Archive member timestamps are export/container metadata, not verified design creation dates.",
+  "render_method": "Poppler pdftoppm, full-page rendering to1344x1344. Pillow WebP quality92, method6. No crop, retouching, page reconstruction or AI edits.",
+  "combined_pdf": "user-manual.pdf",
+  "combined_pdf_bytes": 17301075,
+  "combined_pdf_pages": 32,
+  "total_web_image_bytes": 3382120,
+  "source_archive_members": [
+    {
+      "path": "Current Design (updated 7/06.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 292187
+    },
+    {
+      "path": "Current Design (updated 7/05.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 261536
+    },
+    {
+      "path": "Current Design (updated 7/08.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 317802
+    },
+    {
+      "path": "Current Design (updated 7/07.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 332849
+    },
+    {
+      "path": "Current Design (updated 7/10.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 1346120
+    },
+    {
+      "path": "Current Design (updated 7/09.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 403512
+    },
+    {
+      "path": "Current Design (updated 7/12.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 330814
+    },
+    {
+      "path": "Current Design (updated 7/11.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 413468
+    },
+    {
+      "path": "Current Design (updated 7/14.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 1045583
+    },
+    {
+      "path": "Current Design (updated 7/13.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 553943
+    },
+    {
+      "path": "Current Design (updated 7/01.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 577380
+    },
+    {
+      "path": "Current Design (updated 7/16.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 1664942
+    },
+    {
+      "path": "Current Design (updated 7/15.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 1334621
+    },
+    {
+      "path": "Current Design (updated 7/20.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 709098
+    },
+    {
+      "path": "Current Design (updated 7/19.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 734521
+    },
+    {
+      "path": "Current Design (updated 7/22.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 859467
+    },
+    {
+      "path": "Current Design (updated 7/21.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 861708
+    },
+    {
+      "path": "Current Design (updated 7/04.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 1482924
+    },
+    {
+      "path": "Current Design (updated 7/03.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 166576
+    },
+    {
+      "path": "Current Design (updated 7/18.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 866078
+    },
+    {
+      "path": "Current Design (updated 7/17.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 586858
+    },
+    {
+      "path": "Current Design (updated 7/24.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 275752
+    },
+    {
+      "path": "Current Design (updated 7/23.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 280315
+    },
+    {
+      "path": "Current Design (updated 7/26.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 317139
+    },
+    {
+      "path": "Current Design (updated 7/25.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 299825
+    },
+    {
+      "path": "Current Design (updated 7/28.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 308859
+    },
+    {
+      "path": "Current Design (updated 7/27.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 164647
+    },
+    {
+      "path": "Current Design (updated 7/30.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 243236
+    },
+    {
+      "path": "Current Design (updated 7/29.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 312933
+    },
+    {
+      "path": "Current Design (updated 7/31.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 262783
+    },
+    {
+      "path": "Current Design (updated 7/02.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 5801
+    },
+    {
+      "path": "Current Design (updated 7/32.pdf",
+      "zip_recorded_datetime": [
+        2026,
+        12,
+        4,
+        16,
+        43,
+        58
+      ],
+      "uncompressed_bytes": 52877
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "source_pdf": "sources/01.pdf",
+      "source_sha256": "ab57a908ebb1f2ba48a47a8ef723386a1018e632365a8191efdbcc6da26d512b",
+      "web_image": "page-01.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 68080,
+      "pixels_below_245": 226935,
+      "text_characters": 17
+    },
+    {
+      "page": 2,
+      "source_pdf": "sources/02.pdf",
+      "source_sha256": "5c745d0537474ceae52b6d3dd5eda4826a4cd9a143ab43182a0fc39167375bf6",
+      "web_image": "page-02.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 3272,
+      "pixels_below_245": 0,
+      "text_characters": 0
+    },
+    {
+      "page": 3,
+      "source_pdf": "sources/03.pdf",
+      "source_sha256": "7d33811c8181e6a60064de287066b422a16571f2e38c7cab3136ca374724bd9b",
+      "web_image": "page-03.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 63646,
+      "pixels_below_245": 53107,
+      "text_characters": 482
+    },
+    {
+      "page": 4,
+      "source_pdf": "sources/04.pdf",
+      "source_sha256": "1efaa04500e174dd691808c1d6c3f88714049cc9495c61168fa617059cd15103",
+      "web_image": "page-04.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 136720,
+      "pixels_below_245": 419761,
+      "text_characters": 120
+    },
+    {
+      "page": 5,
+      "source_pdf": "sources/05.pdf",
+      "source_sha256": "a434853aa2623aa5b3c87cced977a3bcdcc2b63197c06eb5ed1748e302148219",
+      "web_image": "page-05.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 142446,
+      "pixels_below_245": 434567,
+      "text_characters": 335
+    },
+    {
+      "page": 6,
+      "source_pdf": "sources/06.pdf",
+      "source_sha256": "8400fd339aebb992c1ce4b99c226d5f8d9134d6aca4db835e8651bd3aa8b2087",
+      "web_image": "page-06.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 150402,
+      "pixels_below_245": 513154,
+      "text_characters": 215
+    },
+    {
+      "page": 7,
+      "source_pdf": "sources/07.pdf",
+      "source_sha256": "f26f8f4993337600ffc23b4e9fd8af7f0b33b105fe8b61d98defcb5656c7667a",
+      "web_image": "page-07.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 121824,
+      "pixels_below_245": 753022,
+      "text_characters": 26
+    },
+    {
+      "page": 8,
+      "source_pdf": "sources/08.pdf",
+      "source_sha256": "6c493a7150f75119d99faa346e15daeaf6b69c5228e440af430d8203ca1f5fed",
+      "web_image": "page-08.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 117612,
+      "pixels_below_245": 850996,
+      "text_characters": 2
+    },
+    {
+      "page": 9,
+      "source_pdf": "sources/09.pdf",
+      "source_sha256": "844f77658877b4c27e5fa83686a3d6dc2ecf278babe6afda814cb987cbbe4c78",
+      "web_image": "page-09.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 94516,
+      "pixels_below_245": 354287,
+      "text_characters": 313
+    },
+    {
+      "page": 10,
+      "source_pdf": "sources/10.pdf",
+      "source_sha256": "810db0962485dfdce6d22c84c4a926f5f7da8d0545449de8714918e894f1c338",
+      "web_image": "page-10.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 86124,
+      "pixels_below_245": 144377,
+      "text_characters": 262
+    },
+    {
+      "page": 11,
+      "source_pdf": "sources/11.pdf",
+      "source_sha256": "005e1d121a79a33f88d4c6b64202ec7e39aecf4fb0036ab84a21759315b0d68e",
+      "web_image": "page-11.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 95658,
+      "pixels_below_245": 224008,
+      "text_characters": 346
+    },
+    {
+      "page": 12,
+      "source_pdf": "sources/12.pdf",
+      "source_sha256": "7014b83e2fc8593d8fc5c886ae2c164defda72f61beab088140080be3c2ad7f8",
+      "web_image": "page-12.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 71334,
+      "pixels_below_245": 158685,
+      "text_characters": 913
+    },
+    {
+      "page": 13,
+      "source_pdf": "sources/13.pdf",
+      "source_sha256": "48e8f4a4e4b443d0b6a4a5fc782cf3c15c0b3868ebc1c7b26a08912a59f90dd3",
+      "web_image": "page-13.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 88364,
+      "pixels_below_245": 228537,
+      "text_characters": 795
+    },
+    {
+      "page": 14,
+      "source_pdf": "sources/14.pdf",
+      "source_sha256": "d1f79505f3f0255bb316feda0c35b05b84985165d4a75299c6b6e7aa5b2fdd0b",
+      "web_image": "page-14.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 106742,
+      "pixels_below_245": 306935,
+      "text_characters": 281
+    },
+    {
+      "page": 15,
+      "source_pdf": "sources/15.pdf",
+      "source_sha256": "734e4bc73f5f17a66271382455be6832d05811714b57dea19bc6a1c15f64a254",
+      "web_image": "page-15.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 109962,
+      "pixels_below_245": 298840,
+      "text_characters": 254
+    },
+    {
+      "page": 16,
+      "source_pdf": "sources/16.pdf",
+      "source_sha256": "1be06717419e2591b9f3c7938c9bc3104967eb4d8fe93789ad83d447ce981cda",
+      "web_image": "page-16.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 124704,
+      "pixels_below_245": 290775,
+      "text_characters": 296
+    },
+    {
+      "page": 17,
+      "source_pdf": "sources/17.pdf",
+      "source_sha256": "29b3bfe9dc519ec386b4a6435489959df9f9be61fc0d97ea9fa25020d16ddb8a",
+      "web_image": "page-17.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 121222,
+      "pixels_below_245": 237478,
+      "text_characters": 535
+    },
+    {
+      "page": 18,
+      "source_pdf": "sources/18.pdf",
+      "source_sha256": "d34aa85bafd8ae42347c8a55d6082fdef4d0381c6ec1cb4baa1c1a7e08e33bf3",
+      "web_image": "page-18.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 107702,
+      "pixels_below_245": 368281,
+      "text_characters": 114
+    },
+    {
+      "page": 19,
+      "source_pdf": "sources/19.pdf",
+      "source_sha256": "e59a3b60e61d2c090d9b91f478102e6e7b2aa515b6ec720d8d7df194ea7e6b4d",
+      "web_image": "page-19.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 106720,
+      "pixels_below_245": 323910,
+      "text_characters": 342
+    },
+    {
+      "page": 20,
+      "source_pdf": "sources/20.pdf",
+      "source_sha256": "155573467581aad948b78cbafbc46826452d164cb16022570127b41987a6bd76",
+      "web_image": "page-20.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 120966,
+      "pixels_below_245": 302624,
+      "text_characters": 369
+    },
+    {
+      "page": 21,
+      "source_pdf": "sources/21.pdf",
+      "source_sha256": "3461feafb359f95731f6820f4b61f5898fac5d77ab4bf74ab26c2b3e20300a87",
+      "web_image": "page-21.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 105234,
+      "pixels_below_245": 269430,
+      "text_characters": 334
+    },
+    {
+      "page": 22,
+      "source_pdf": "sources/22.pdf",
+      "source_sha256": "ee3c9da2046743834e7848452cb4575195a5f420ce626fb573f465cc1cc01ada",
+      "web_image": "page-22.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 90300,
+      "pixels_below_245": 146476,
+      "text_characters": 311
+    },
+    {
+      "page": 23,
+      "source_pdf": "sources/23.pdf",
+      "source_sha256": "b9903f99c9514113b6d5d60ef930361d1eb44ebadd71bea1ca08bdc90807b38c",
+      "web_image": "page-23.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 127686,
+      "pixels_below_245": 116132,
+      "text_characters": 683
+    },
+    {
+      "page": 24,
+      "source_pdf": "sources/24.pdf",
+      "source_sha256": "0571bfb5927f2178e5e3d10f701a427d2b5c4b1c3a8a4469a5d8ed840a6c37a1",
+      "web_image": "page-24.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 118188,
+      "pixels_below_245": 108316,
+      "text_characters": 615
+    },
+    {
+      "page": 25,
+      "source_pdf": "sources/25.pdf",
+      "source_sha256": "3772dd7bb7448590a0f2e0940a0381b9da479001a117d6c8ead1c707305d74ef",
+      "web_image": "page-25.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 134216,
+      "pixels_below_245": 118321,
+      "text_characters": 691
+    },
+    {
+      "page": 26,
+      "source_pdf": "sources/26.pdf",
+      "source_sha256": "1e576597e2f9383e05a420e61b18dd94766366e021953ca9cee09a59c8f3461a",
+      "web_image": "page-26.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 149214,
+      "pixels_below_245": 131478,
+      "text_characters": 733
+    },
+    {
+      "page": 27,
+      "source_pdf": "sources/27.pdf",
+      "source_sha256": "2daa2cb10f8ef7569820705411f216d83b90780e7f7c4ac57a8368e4a67b2c14",
+      "web_image": "page-27.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 76328,
+      "pixels_below_245": 66831,
+      "text_characters": 361
+    },
+    {
+      "page": 28,
+      "source_pdf": "sources/28.pdf",
+      "source_sha256": "3d90d859a6de8ffd4128e7935427ba6c87cfb861294bee6316793562db0bdae1",
+      "web_image": "page-28.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 141930,
+      "pixels_below_245": 121733,
+      "text_characters": 708
+    },
+    {
+      "page": 29,
+      "source_pdf": "sources/29.pdf",
+      "source_sha256": "12e7b5ab95fb4945d1d6a69915416f6b7baee589038dacc26b442c815898289c",
+      "web_image": "page-29.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 147194,
+      "pixels_below_245": 130082,
+      "text_characters": 758
+    },
+    {
+      "page": 30,
+      "source_pdf": "sources/30.pdf",
+      "source_sha256": "1537c2db09836aa37ffd09c6829f72b5ec9b4f5b43121d8b5af372851b9a01c8",
+      "web_image": "page-30.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 112092,
+      "pixels_below_245": 96886,
+      "text_characters": 526
+    },
+    {
+      "page": 31,
+      "source_pdf": "sources/31.pdf",
+      "source_sha256": "6a0249bd1f2df54e369a5e442357e3096d476f51ea7bc32ec5ed9e0ed710d1cc",
+      "web_image": "page-31.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 112400,
+      "pixels_below_245": 101872,
+      "text_characters": 544
+    },
+    {
+      "page": 32,
+      "source_pdf": "sources/32.pdf",
+      "source_sha256": "bb3b6d4e02360982921b170f6b049d4d9dfa1c7f5c1a4e35bbc61361ebd1f354",
+      "web_image": "page-32.webp",
+      "width": 1344,
+      "height": 1344,
+      "bytes": 29322,
+      "pixels_below_245": 138829,
+      "text_characters": 63
+    }
+  ],
+  "validation": {
+    "all32_source_page_content_streams_match_combined": true,
+    "combined_pages_rendered_and_pixel_matched": [
+      1,
+      19,
+      32
+    ],
+    "all_web_images_1344px_square": true,
+    "contact_sheets_visually_inspected": true,
+    "page02_is_blank_in_original_and_render": true,
+    "rendered_spread_continuity_confirmed": [
+      [
+        7,
+        8
+      ],
+      [
+        21,
+        22
+      ]
+    ]
+  }
+}
