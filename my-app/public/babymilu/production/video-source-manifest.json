@@ -1,0 +1,313 @@
+{
+  "prepared_date": "2026-12-04",
+  "assets": [
+    {
+      "source": "7277_raw 2.MP4",
+      "output": "/private/tmp/babymilu-production-additions/videos/production-trays-overhead.mp4",
+      "poster": "/private/tmp/babymilu-production-additions/videos/production-trays-overhead.jpg",
+      "poster_seconds": 0.5,
+      "output_bytes": 2531462,
+      "poster_bytes": 73585,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 608,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "color_primaries": "bt709",
+            "duration": "9.376033",
+            "nb_frames": "281",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "duration": "9.386000",
+            "nb_frames": "442"
+          }
+        ],
+        "format": {
+          "duration": "9.386000",
+          "size": "2531462"
+        }
+      },
+      "audio_payload_unchanged": true,
+      "faststart_verified": true,
+      "full_decode_succeeded": true,
+      "description": "Overhead view across black trays holding rows of white Milu units on a green workbench. Metal hanging rings and circular face graphics are visible.",
+      "caption": "Rows of Milu units in trays.",
+      "alt": "An overhead camera pass over rows of white Milu plush units in black trays on a green workbench.",
+      "source_path": "/Users/yan/Downloads/7277_raw 2.MP4",
+      "source_duration_seconds": 9.37,
+      "source_sha256": "4ee90ef37651829cb09766adb67d91d5206ac5a964dd13a9fc66e12e35734f9d",
+      "source_encoded_stream_sha256": {
+        "v": "08a7e0025b45f87d8cccda95017b4d0d27ef2dc692921db11d38c9b3e6730beb",
+        "a": "db2f5cba1e38fdc4f3149389684f28878e6c909947ffcc17f536e80329781a0e"
+      },
+      "raw_creationdate_tag": "2026-06-16T19:06:16-07:00",
+      "container_creation_time": "2026-12-05T00:36:45.000000Z",
+      "filming_date_verified": false,
+      "output_filename": "production-trays-overhead.mp4",
+      "poster_filename": "production-trays-overhead.jpg",
+      "all_original_video_frames_retained": true,
+      "source_display_dimensions": [
+        1080,
+        1920
+      ],
+      "source_coded_dimensions": [
+        1920,
+        1080
+      ],
+      "source_rotation_degrees": -90,
+      "conversion": "Full clip, original orientation applied; full frame scaled to608x1080; HLG BT2020 mapped to SDR BT709 via FFmpeg8 scale perceptual intent; libx264 CRF23 medium yuv420p, original AAC stereo copied without re-encoding, metadata/data tracks omitted, MP4 faststart. No trimming, cropping, retouching, or AI edits."
+    },
+    {
+      "source": "7278_raw 2.MP4",
+      "output": "/private/tmp/babymilu-production-additions/videos/production-trays-closeup.mp4",
+      "poster": "/private/tmp/babymilu-production-additions/videos/production-trays-closeup.jpg",
+      "poster_seconds": 0.3,
+      "output_bytes": 2905691,
+      "poster_bytes": 75545,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 608,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "color_primaries": "bt709",
+            "duration": "14.614600",
+            "nb_frames": "438",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "duration": "14.612000",
+            "nb_frames": "687"
+          }
+        ],
+        "format": {
+          "duration": "14.614600",
+          "size": "2905691"
+        }
+      },
+      "audio_payload_unchanged": true,
+      "faststart_verified": true,
+      "full_decode_succeeded": true,
+      "description": "Close frontal camera pass across rows of white Milu units in black trays. Pink BabyMilu chest logos, metal hanging rings and printed face/activation graphics are visible.",
+      "caption": "A closer look across the batch.",
+      "alt": "A close camera pass across white Milu units lined up in trays, showing their face graphics, pink logos and hanging rings.",
+      "source_path": "/Users/yan/Downloads/7278_raw 2.MP4",
+      "source_duration_seconds": 14.605,
+      "source_sha256": "bcee05a5afaf74d80b30c9ce2d131411149e7f305e67eeb417237a65c9401734",
+      "source_encoded_stream_sha256": {
+        "v": "cddbbf24b69983f0dbbe0123e7743090d229a96ee05ad74b87320a46e13c2466",
+        "a": "82dae331c309a57c6f7184bb6c67a7e122becb69d08df8955c59285042df0341"
+      },
+      "raw_creationdate_tag": "2026-06-21T21:52:28-07:00",
+      "container_creation_time": "2026-12-05T00:36:45.000000Z",
+      "filming_date_verified": false,
+      "output_filename": "production-trays-closeup.mp4",
+      "poster_filename": "production-trays-closeup.jpg",
+      "all_original_video_frames_retained": true,
+      "source_display_dimensions": [
+        1080,
+        1920
+      ],
+      "source_coded_dimensions": [
+        1920,
+        1080
+      ],
+      "source_rotation_degrees": -90,
+      "conversion": "Full clip, original orientation applied; full frame scaled to608x1080; HLG BT2020 mapped to SDR BT709 via FFmpeg8 scale perceptual intent; libx264 CRF23 medium yuv420p, original AAC stereo copied without re-encoding, metadata/data tracks omitted, MP4 faststart. No trimming, cropping, retouching, or AI edits."
+    },
+    {
+      "source": "7279_raw 2.MP4",
+      "output": "/private/tmp/babymilu-production-additions/videos/production-trays-wide.mp4",
+      "poster": "/private/tmp/babymilu-production-additions/videos/production-trays-wide.jpg",
+      "poster_seconds": 11.0,
+      "output_bytes": 2457537,
+      "poster_bytes": 81681,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 608,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "color_primaries": "bt709",
+            "duration": "12.278933",
+            "nb_frames": "368",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "duration": "12.287000",
+            "nb_frames": "578"
+          }
+        ],
+        "format": {
+          "duration": "12.287000",
+          "size": "2457537"
+        }
+      },
+      "audio_payload_unchanged": true,
+      "faststart_verified": true,
+      "full_decode_succeeded": true,
+      "description": "Wider frontal pass across several trays of white Milu units. Green workbench and storage shelves behind are visible.",
+      "caption": "A workbench full of Milus.",
+      "alt": "Rows of white Milu units in black trays across a green workbench, with storage shelves behind them.",
+      "source_path": "/Users/yan/Downloads/7279_raw 2.MP4",
+      "source_duration_seconds": 12.27,
+      "source_sha256": "1ead74d3824657dbef764c4d26a58ca3706be3e913318b877acbfc302a9315a8",
+      "source_encoded_stream_sha256": {
+        "v": "8fd127db90bc78e5609b7c44084694b86348c6f32c79eb7787ac41a9bb317148",
+        "a": "68b2b63f7b6a2811e7dfa045723e1b972132241b44f27545dc6a31b57f620b0d"
+      },
+      "raw_creationdate_tag": "2026-06-21T21:52:25-07:00",
+      "container_creation_time": "2026-12-05T00:36:45.000000Z",
+      "filming_date_verified": false,
+      "output_filename": "production-trays-wide.mp4",
+      "poster_filename": "production-trays-wide.jpg",
+      "all_original_video_frames_retained": true,
+      "source_display_dimensions": [
+        1080,
+        1920
+      ],
+      "source_coded_dimensions": [
+        1920,
+        1080
+      ],
+      "source_rotation_degrees": -90,
+      "conversion": "Full clip, original orientation applied; full frame scaled to608x1080; HLG BT2020 mapped to SDR BT709 via FFmpeg8 scale perceptual intent; libx264 CRF23 medium yuv420p, original AAC stereo copied without re-encoding, metadata/data tracks omitted, MP4 faststart. No trimming, cropping, retouching, or AI edits."
+    }
+  ],
+  "duplicate_sources": [
+    {
+      "files": [
+        "/Users/yan/Downloads/7277_raw 2.MP4",
+        "/Users/yan/Downloads/7277_raw 3.MP4"
+      ],
+      "duplicate_basis": "Encoded video SHA256 and encoded AAC audio SHA256 match exactly. Container hashes differ because metadata differs.",
+      "video_sha256": "08a7e0025b45f87d8cccda95017b4d0d27ef2dc692921db11d38c9b3e6730beb",
+      "audio_sha256": "db2f5cba1e38fdc4f3149389684f28878e6c909947ffcc17f536e80329781a0e",
+      "selected_source": "7277_raw 2.MP4",
+      "omitted_source": "7277_raw 3.MP4",
+      "creationdate_tags": {
+        "7277_raw 3.MP4": "2026-06-21T21:52:31-07:00",
+        "7277_raw 2.MP4": "2026-06-16T19:06:16-07:00"
+      }
+    }
+  ],
+  "date_qualification": "Exact filming dates are unverified. Container creation_time is2026-12-05T00:36:45Z (Dec4 Pacific), an export/container timestamp. QuickTime creationdate says2026-06-21 for7278/7279 and7277 copy3, but2026-06-16 for identical7277 copy2. The three June21 times are only3seconds apart despite9-15second clips. These may be share/save timestamps; do not assign a precise filming day from them.",
+  "existing_site_comparison": {
+    "directory": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build",
+    "clips_checked": 14,
+    "method": "Compared all existing clip durations and visually inspected their poster contact sheet against start/middle/end frames from each distinct supplied clip. Existing clips show prototypes, assembly, software checks and transport, not these production trays.",
+    "full_clip_duplicates_identified": false,
+    "existing_clips": [
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/app-online.mp4",
+        "duration": 24.266667,
+        "bytes": 2376938
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/behind-the-scenes.mp4",
+        "duration": 50.233333,
+        "bytes": 8421457
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/beta-assembly-closeup.mp4",
+        "duration": 8.084,
+        "bytes": 1270368
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/beta-assembly-timelapse.mp4",
+        "duration": 16.995011,
+        "bytes": 2333247
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/beta-workbench.mp4",
+        "duration": 6.1,
+        "bytes": 1284511
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/face-awake.mp4",
+        "duration": 10.0,
+        "bytes": 754553
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/first-assembled.mp4",
+        "duration": 8.0,
+        "bytes": 976551
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/first-sample.mp4",
+        "duration": 10.343667,
+        "bytes": 1552371
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/first-shells.mp4",
+        "duration": 2.9,
+        "bytes": 877942
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/first-voice.mp4",
+        "duration": 17.900998,
+        "bytes": 1083469
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/hotel-assembly.mp4",
+        "duration": 16.533333,
+        "bytes": 2387374
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/huaqiangbei-batteries.mp4",
+        "duration": 7.666667,
+        "bytes": 2158470
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/shell-closeup.mp4",
+        "duration": 6.266667,
+        "bytes": 711444
+      },
+      {
+        "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/build/subway.mp4",
+        "duration": 5.266667,
+        "bytes": 428960
+      }
+    ]
+  },
+  "content_limits": "The footage shows camera passes over arranged Milu units. It does not show active assembly, testing, packing, shipping or a verified factory location/date. Round faces include printed activation/face graphics; do not infer that displays are powered on.",
+  "editorial_note": "Three distinct takes show the same or very similar batch and workbench. The wider or closer frontal take can serve as the main production moment; the other views are supporting archive footage, not separate manufacturing steps."
+}

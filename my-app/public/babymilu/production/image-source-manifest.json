@@ -1,0 +1,113 @@
+{
+  "method": "Pillow format conversion only. Full frame retained. No cropping, AI editing, retouching, sharpening, or color grading. Originals unchanged. Photos fitted within 1800x1800; screenshots encoded losslessly at original dimensions. ICC profiles preserved when present. Output image EXIF/XMP omitted; source provenance retained in this manifest.",
+  "date_note": "EXIF/XMP dates are recorded as supplied, without timezone. Screenshot capture dates do not prove feature launch dates. No image date is inferred from local filesystem timestamps.",
+  "images": [
+    {
+      "source_path": "/Users/yan/Downloads/9043a4ac78e31d05e39098039ea4aa0c.JPG",
+      "output_path": "/private/tmp/babymilu-production-additions/images/production-rows-detail.webp",
+      "source_sha256": "de3f5727d92fad75690e488e4b55c16880415db7ef551b77fa7438bb6bfc23e5",
+      "output_sha256": "1dd4aaed6e284c0cd77043763162f7cde1f2337828d170c46e6b88b7bb13a354",
+      "source_dimensions": [
+        1080,
+        1920
+      ],
+      "output_dimensions": [
+        1012,
+        1800
+      ],
+      "source_bytes": 482968,
+      "output_bytes": 210794,
+      "source_date_fields": {},
+      "source_date_timezone": null,
+      "kind": "photo",
+      "lossless_rgb_pixels_verified": false,
+      "icc_profile_preserved": false,
+      "suggested_caption": "Rows of white Milus in production trays, with handwritten unit labels.",
+      "placement_note": "Production gallery detail; complements the wide view without claiming test results or a date."
+    },
+    {
+      "source_path": "/Users/yan/Downloads/d9cefd41023b2dcf76324dafae108a30.JPG",
+      "output_path": "/private/tmp/babymilu-production-additions/images/production-rows-wide.webp",
+      "source_sha256": "ba5de504c3fb667343b99867c2cd9510bece093c852ce2131ae550acd9b40191",
+      "output_sha256": "5f3792b1a334c42bb64530c25d670e5088f3272343780fdfabbd8d39169e6e4b",
+      "source_dimensions": [
+        1080,
+        1920
+      ],
+      "output_dimensions": [
+        1012,
+        1800
+      ],
+      "source_bytes": 529542,
+      "output_bytes": 244566,
+      "source_date_fields": {},
+      "source_date_timezone": null,
+      "kind": "photo",
+      "lossless_rgb_pixels_verified": false,
+      "icc_profile_preserved": false,
+      "suggested_caption": "White Milus lined up across the production table.",
+      "placement_note": "June production chapter context or factory archive, with no capture date in caption; visually stronger replacement for the existing batch still."
+    },
+    {
+      "source_path": "/Users/yan/Downloads/IMG_6630.PNG",
+      "output_path": "/private/tmp/babymilu-production-additions/images/app-home-room.webp",
+      "source_sha256": "8495134d2c73d14d1de9e23a6ce266c0fe30e95fd2713b0a0fe5363333d81be3",
+      "output_sha256": "d47c6b0b6f9e19cc8ed86c6a8abc080f22e9cdc4acab47e8d27b94142f8025b3",
+      "source_dimensions": [
+        1206,
+        2622
+      ],
+      "output_dimensions": [
+        1206,
+        2622
+      ],
+      "source_bytes": 1685382,
+      "output_bytes": 929870,
+      "source_date_fields": {
+        "DateTime": "2026:07:07 11:28:47",
+        "DateTimeOriginal": "2026:07:07 11:28:47"
+      },
+      "source_date_timezone": null,
+      "kind": "screenshot",
+      "lossless_rgb_pixels_verified": true,
+      "icc_profile_preserved": false,
+      "suggested_caption": "The later home screen brought reminders, tasks, camera, and Cosmic Draw into one room.",
+      "placement_note": "July 2026 later-app spread, after production and before August shipping; date is screenshot metadata, not feature launch."
+    },
+    {
+      "source_path": "/Users/yan/Downloads/IMG_6623.PNG",
+      "output_path": "/private/tmp/babymilu-production-additions/images/cosmic-draw.webp",
+      "source_sha256": "899787b18870d0ab774eb838b8a3804e3432fed1e84ae0cbc10ae2618def1259",
+      "output_sha256": "691b3cc6489ce391a439f45754be3532adc9dd610a24fbb376074b9eca017c52",
+      "source_dimensions": [
+        1206,
+        2622
+      ],
+      "output_dimensions": [
+        1206,
+        2622
+      ],
+      "source_bytes": 4354496,
+      "output_bytes": 908254,
+      "source_date_fields": {
+        "DateTime": "2026:07:07 11:18:51",
+        "DateTimeOriginal": "2026:07:07 11:18:51"
+      },
+      "source_date_timezone": null,
+      "kind": "screenshot",
+      "lossless_rgb_pixels_verified": true,
+      "icc_profile_preserved": true,
+      "suggested_caption": "Cosmic Draw, shown mid-draw in the app.",
+      "placement_note": "Pair with the home screen on a later-app spread; do not infer outcomes, retention, content, or results from this single screen."
+    }
+  ],
+  "existing_comparison": {
+    "path": "/Users/yan/Desktop/BabyMilu/.worktrees/portfolio-beta-shipping/my-app/public/babymilu/factory-batch.webp",
+    "dimensions": [
+      900,
+      1600
+    ],
+    "sha256": "8336e7ed17f79c90df5124d712422bdadadfc3b2b58db6a928a977ffd4192ec8",
+    "visual_assessment": "Similar production setting and white units, but distinct viewpoint from both supplied JPGs. Existing still is front-on and visibly softer; supplied wide frame shows more of table/room, supplied detail frame shows labels. Not an exact or near-identical frame. Same batch/date not established."
+  }
+}

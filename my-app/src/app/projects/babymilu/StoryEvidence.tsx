@@ -18,6 +18,7 @@ export type EvidenceKind =
   | "materials"
   | "beta"
   | "factory"
+  | "production"
   | "cad"
   | "community"
   | "website"
@@ -211,6 +212,19 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
             </dl>
           </div>
           <Clip src="/babymilu/build/shell-closeup.mp4" poster="/babymilu/build/shell-closeup.jpg" label="A new white shell showing the speaker grille, buttons, and USB-C port" title="A new shell, up close" meta="November 8, 2025 · At the factory" />
+        </div>
+      </>;
+    case "production":
+      return <>
+        <div className={d.productionPhotos}>
+          <Photo file="production/production-rows-wide.webp" width={1012} height={1800} alt="White BabyMilus in black trays across a long table, with workshop shelves and windows behind them" caption="White Milus lined up across the production table." />
+          <Photo file="production/production-rows-detail.webp" width={1012} height={1800} alt="Rows of white Milus in production trays, with handwritten number labels on several units" caption="A closer look · Handwritten labels on individual Milus." />
+        </div>
+        <h3>Three views from production</h3>
+        <div className={d.productionFilms}>
+          <PlayOnDemandClip name="production-trays-overhead" title="An overhead pass across the production trays" caption="Across the trays · 9 seconds." alt="An overhead view of rows of white Milus on a green workbench" />
+          <PlayOnDemandClip name="production-trays-closeup" title="A closer look at the production rows" caption="A closer look · 15 seconds." alt="White Milus with printed face graphics and carrying loops, lined up in black trays" />
+          <PlayOnDemandClip name="production-trays-wide" title="A wider view of the production table" caption="Along the production table · 12 seconds." alt="Rows of white Milus extending along the production table" />
         </div>
       </>;
     case "cad":

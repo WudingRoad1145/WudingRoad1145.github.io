@@ -24,6 +24,8 @@ const chapters = [
   { id: "listening", label: "Small moments", date: "Spring 2026" },
   { id: "cad", label: "The little loop", date: "April–May 2026" },
   { id: "production", label: "One into many", date: "June 2026" },
+  { id: "app-world", label: "A little home", date: "July 2026" },
+  { id: "shipping", label: "Ten at a time", date: "August 2026" },
   { id: "community", label: "In your lives", date: "Life with Milu" },
   { id: "demand", label: "The harder test", date: "August 2026" },
   { id: "ending", label: "A second question", date: "November 2026 / looking forward" },
@@ -34,6 +36,7 @@ const evidenceTitles: Record<EvidenceKind, string> = {
   materials: "Material & color references",
   beta: "From the beta workbench",
   factory: "Factory films & production details",
+  production: "One into many · Production photographs & films",
   cad: "The top cover & carrying loop",
   community: "The BabyMilu family album",
   website: "Four versions of the launch website",
@@ -273,7 +276,7 @@ export default function BabyMiluStory() {
   };
 
   return <div className={`${base.page} ${s.page} ${reading ? s.reading : ""}`}>
-    <main ref={theater} className={s.theater} aria-label="BabyMilu, a story in twelve chapters">
+    <main ref={theater} className={s.theater} aria-label={`BabyMilu, a story in ${chapters.length} chapters`}>
       <div className={s.masthead}>
         <Link href="/projects">All questions</Link>
         <span>BabyMilu <span className={s.muted}>/ 2025–2026</span></span>
@@ -395,11 +398,58 @@ export default function BabyMiluStory() {
               <p>Eventually the parts, software, fabric, assembly, and inspection came together in a production run.</p>
               <p>The first time I saw the finished product in its box, I pretty much cried. “Our baby is ready to see the world.”</p>
               <p className={s.aside}>What looked like one little companion contained the work of a lot of people.</p>
-              {archive("credits", "Meet the people who made it possible")}
+              <div className={s.links}>{archive("production", "More photographs & films from production")}{archive("credits", "Meet the people who made it possible")}</div>
             </Copy>
             <div className={s.photoPair}>
-              <Photo file="factory-batch.webp" alt="Rows of assembled white BabyMilu plush units on a factory table" caption="From production footage · One becomes many." />
+              <Photo file="production/production-rows-wide.webp" alt="White BabyMilu plush units lined up in black trays across a long production table" caption="From the production archive · One becomes many." />
               <Photo file="box.webp" alt="A finished BabyMilu in retail packaging labeled BM-DVT-001" caption="June 28, 2026 · A finished boxed unit, not a record of that exact first-box moment." />
+            </div>
+          </div>
+        </section>
+
+        <section id="app-world" className={s.panel} aria-label="July 2026: The home system and Cosmic Draw">
+          <div className={s.spread}>
+            <Copy label="July 2026 · The app grew, too" title={<>A little home<br />on the screen.</>}>
+              <p>Later in the project, we added a home system and Cosmic Draw to the app.</p>
+              <p>Reminders, alarms, tasks, the camera, and Moments shared an illustrated room with the character. Cosmic Draw had its own place there, too.</p>
+              <span className={s.sourceNote}>Screenshots from July 7, 2026. Open either one to look closer.</span>
+            </Copy>
+            <div className={s.appScreens}>
+              <figure className={s.photo}>
+                <a href="/babymilu/app-additions/app-home-room.webp" target="_blank" rel="noreferrer" aria-label="Open the home system screenshot at full size">
+                  <img src="/babymilu/app-additions/app-home-room.webp" width={1206} height={2622} alt="BabyMilu’s pink illustrated home screen, with a character and labeled reminders, tasks, camera, alarm, Draw, and Moments" loading="lazy" />
+                </a>
+                <figcaption>A home for the character.</figcaption>
+              </figure>
+              <figure className={s.photo}>
+                <a href="/babymilu/app-additions/cosmic-draw.webp" target="_blank" rel="noreferrer" aria-label="Open the Cosmic Draw screenshot at full size">
+                  <img src="/babymilu/app-additions/cosmic-draw.webp" width={1206} height={2622} alt="Cosmic Draw’s purple capsule machine, shown mid-draw in the app" loading="lazy" />
+                </a>
+                <figcaption>Cosmic Draw, mid-draw.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="shipping" className={s.panel} aria-label="August 2026: Ten beta units at a time">
+          <div className={s.spread}>
+            <Copy label="August 2026 · From the attic to USPS" title={<>Ten at a time.</>}>
+              <p>I used my orange duffel bag to carry the beta units to USPS. Ten devices each trip, back and forth from our little attic.</p>
+              <p>Drop off a batch, then back for the next one.</p>
+            </Copy>
+            <div className={s.shippingPhotos}>
+              <figure className={s.photo}>
+                <a href="/babymilu/beta-shipping/img-7341.webp" target="_blank" rel="noreferrer" aria-label="Open the orange duffel photograph at full size">
+                  <img src="/babymilu/beta-shipping/img-7341.webp" width={1350} height={1800} alt="Yan carrying a large orange duffel bag in a hallway, taking a selfie" loading="lazy" />
+                </a>
+                <figcaption>My orange duffel. Ten devices per trip.</figcaption>
+              </figure>
+              <figure className={s.photo}>
+                <a href="/babymilu/beta-shipping/img-7344.webp" target="_blank" rel="noreferrer" aria-label="Open the USPS drop-off photograph at full size">
+                  <img src="/babymilu/beta-shipping/img-7344.webp" width={1350} height={1800} alt="BabyMilu boxes stacked beside the USPS prepaid-package drop-off sign" loading="lazy" />
+                </a>
+                <figcaption>August 3, 2026 · A batch at USPS.</figcaption>
+              </figure>
             </div>
           </div>
         </section>

@@ -1,0 +1,72 @@
+{
+  "prepared_date": "2026-12-04",
+  "output_directory": "/private/tmp/babymilu-beta-post",
+  "user_supplied_context": "Yan says these depict shipping beta units via USPS using an orange duffel, ten units at a time, traveling back and forth from the attic. This context is supplied by Yan; neither the duffel contents, ten-unit total, nor attic travel is independently established by the images.",
+  "date_note": "Both originals carry capture dates on August3,2026, seven minutes34seconds apart. These are metadata dates, not an inferred beta-project milestone.",
+  "assets": [
+    {
+      "original": "IMG_7341.HEIC",
+      "output": "img-7341.webp",
+      "capture_local": "2026-08-03T12:29:54-07:00",
+      "original_stored_dimensions": [
+        2316,
+        3088
+      ],
+      "original_orientation": 1,
+      "original_oriented_dimensions": [
+        2316,
+        3088
+      ],
+      "alt": "A smiling person with glasses carrying a large orange duffel in a home hallway.",
+      "caption_neutral": "Heading out with the orange duffel.",
+      "caption_with_user_context": "The orange duffel before a beta-shipping run.",
+      "visible_contents": "Portrait selfie with a smiling person, large orange duffel, shoulder strap and a hallway in the background. Contents of the duffel are not visible.",
+      "publication_review": "No legible private address or name found in the reviewed export. A small partial label/barcode is visible at the bottom edge of the original composition; it is not readable as an address. No redaction applied.",
+      "recommended_order": 1,
+      "source_path": "/Users/yan/Downloads/IMG_7341.HEIC",
+      "source_bytes": 1395228,
+      "source_sha256": "b63cd729a370634a71f8a2949b524dbbf80d864e8be78199a073f83271a3da9b",
+      "output_path": "/private/tmp/babymilu-beta-post/img-7341.webp",
+      "output_bytes": 463950,
+      "output_dimensions": [
+        1350,
+        1800
+      ],
+      "output_has_exif": false,
+      "date_basis": "Original HEIC EXIF DateTimeOriginal and OffsetTimeOriginal; not filesystem date.",
+      "conversion": "libheif decoded to correctly oriented PNG, RGB, full frame downscaled with Lanczos to1350x1800, WebP quality90 method6. Original composition preserved; no cropping, retouching, redaction or AI edits. Metadata omitted from web derivative."
+    },
+    {
+      "original": "IMG_7344 2.HEIC",
+      "output": "img-7344.webp",
+      "capture_local": "2026-08-03T12:37:28-07:00",
+      "original_stored_dimensions": [
+        5712,
+        4284
+      ],
+      "original_orientation": 6,
+      "original_oriented_dimensions": [
+        4284,
+        5712
+      ],
+      "alt": "Six BabyMilu-branded cardboard boxes stacked on a postal counter beside a sign for prepaid-package drop-off.",
+      "caption_neutral": "BabyMilu boxes at the USPS drop-off counter.",
+      "caption_with_user_context": "Another batch of beta units, ready to leave USPS.",
+      "visible_contents": "Six visible front-facing BabyMilu cartons in two columns of three, on a postal counter. Yellow DROP OFF PREPAID PACKAGES sign, postal supplies and USPS branding appear in the frame. No shipping-address labels face the camera.",
+      "publication_review": "No legible private address or customer name found in the reviewed export. Retail product labels on tape dispensers are visible; carton fronts show the BabyMilu logo. No redaction applied.",
+      "recommended_order": 2,
+      "source_path": "/Users/yan/Downloads/IMG_7344 2.HEIC",
+      "source_bytes": 2759130,
+      "source_sha256": "0129e347d7f3e5d92de6c401d58a23dc0b5e075ecd4da78aae68002ac64720b4",
+      "output_path": "/private/tmp/babymilu-beta-post/img-7344.webp",
+      "output_bytes": 405216,
+      "output_dimensions": [
+        1350,
+        1800
+      ],
+      "output_has_exif": false,
+      "date_basis": "Original HEIC EXIF DateTimeOriginal and OffsetTimeOriginal; not filesystem date.",
+      "conversion": "libheif decoded to correctly oriented PNG, RGB, full frame downscaled with Lanczos to1350x1800, WebP quality90 method6. Original composition preserved; no cropping, retouching, redaction or AI edits. Metadata omitted from web derivative."
+    }
+  ]
+}
