@@ -23,6 +23,7 @@ export default function Movable({
   staticOnMobile = false,
   boundsRef,
   placementKey,
+  initialZIndex = 1,
 }: {
   children: ReactNode;
   label: string;
@@ -36,11 +37,12 @@ export default function Movable({
   boundsRef?: RefObject<HTMLElement>;
   /** Reposition an existing object without remounting its focused controls. */
   placementKey?: number;
+  initialZIndex?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const helpId = useId();
   const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [z, setZ] = useState(1);
+  const [z, setZ] = useState(initialZIndex);
   const drag = useRef<{
     x: number;
     y: number;
