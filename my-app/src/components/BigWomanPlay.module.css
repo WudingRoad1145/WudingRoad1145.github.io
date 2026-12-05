@@ -247,7 +247,7 @@
   width: 100%;
   max-width: 360px;
   justify-self: center;
-  padding: 10px 10px 16px;
+  padding: 10px;
   background: #fffdf3;
   box-shadow: 0 6px 18px #54382518;
 }
@@ -270,12 +270,6 @@
   display: block;
   outline: 2px solid #a1384b;
   outline-offset: 4px;
-}
-.dryerAlbum figcaption {
-  padding-top: 14px;
-  text-align: center;
-  font: 27px / 1.15 PersonalHand, cursive;
-  color: #3b4d82;
 }
 .signoff {
   font:

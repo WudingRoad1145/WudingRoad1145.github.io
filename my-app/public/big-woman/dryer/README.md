@@ -2,7 +2,7 @@
 
 Full-frame exports; no retouching or AI edits. All source originals remain unchanged.
 
-| Order | File | Size | Dimensions / duration | Neutral caption |
+| Order | File | Size | Dimensions / duration | Media description |
 |---|---|---:|---|---|
 | 1 | img-8934.webp | 239 KB | 1350 × 1800 | Inside the dryer, with the top removed. |
 | 2 | img-8938.webp | 344 KB | 1350 × 1800 | The dryer opened up, with the drum removed. |
@@ -16,4 +16,4 @@ Sources: Yan supplied `IMG_8934.HEIC`, `IMG_8938.HEIC`, `IMG_8965.HEIC`, `IMG_89
 
 The videos use H.264/yuv420p SDR BT.709, stereo AAC and faststart. HDR color was converted to SDR; full frames, full clip lengths and the original AAC audio payload are preserved. Spatial-audio/data tracks and private metadata were omitted. Both exported clips decoded without errors. Original orientation is baked into the output pixels.
 
-The album follows capture order. It records the process without asserting a diagnosis, replacement part, or successful operation from the imagery alone. The introductory statement that the roommates fixed the dryer is Yan’s own account. No audio transcript was produced.
+The album follows capture order and presents the photographs and videos without visible captions. Descriptive image alt text, full-size link labels, and video labels remain for accessibility. It records the process without asserting a diagnosis, replacement part, or successful operation from the imagery alone. The introductory statement that the roommates fixed the dryer is Yan’s own account. No audio transcript was produced.

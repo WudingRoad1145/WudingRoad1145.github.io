@@ -260,27 +260,22 @@ export default function BigWomanPlay() {
                 <a href="/big-woman/dryer/img-8934.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of the dryer with its top removed">
                   <img src="/big-woman/dryer/img-8934.webp" alt="The dryer with its top removed, exposing the drum and wiring" width={1350} height={1800} loading="lazy" />
                 </a>
-                <figcaption>First, a look inside.</figcaption>
               </figure>
               <figure>
                 <a href="/big-woman/dryer/img-8938.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of the disassembled dryer">
                   <img src="/big-woman/dryer/img-8938.webp" alt="The opened dryer with its drum removed and parts laid out nearby" width={1350} height={1800} loading="lazy" />
                 </a>
-                <figcaption>A few more pieces than we started with.</figcaption>
               </figure>
               <figure>
                 <RepairVideo src="/big-woman/dryer/img-8964.mp4" poster="/big-woman/dryer/poster-8964.jpg" label="Roommates handling the detached dryer front panel" />
-                <figcaption>Working on the front panel together.</figcaption>
               </figure>
               <figure>
                 <a href="/big-woman/dryer/img-8965.webp" target="_blank" rel="noreferrer" aria-label="Open full-size photograph of hands working around the dryer drum">
                   <img src="/big-woman/dryer/img-8965.webp" alt="Hands working around the dryer drum and front frame" width={1350} height={1800} loading="lazy" />
                 </a>
-                <figcaption>Many hands, one dryer.</figcaption>
               </figure>
               <figure>
                 <RepairVideo src="/big-woman/dryer/img-8968.mp4" poster="/big-woman/dryer/poster-8968.jpg" label="Roommates beside the reassembled stacked washer and dryer" />
-                <figcaption>Back together, with company.</figcaption>
               </figure>
             </div>
           </section>
