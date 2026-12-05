@@ -24,6 +24,7 @@ const chapters = [
   { id: "listening", label: "Small moments", date: "Spring 2026" },
   { id: "cad", label: "The little loop", date: "April–May 2026" },
   { id: "production", label: "One into many", date: "June 2026" },
+  { id: "shipping", label: "Ten at a time", date: "August 2026" },
   { id: "community", label: "In your lives", date: "Life with Milu" },
   { id: "demand", label: "The harder test", date: "August 2026" },
   { id: "ending", label: "A second question", date: "November 2026 / looking forward" },
@@ -273,7 +274,7 @@ export default function BabyMiluStory() {
   };
 
   return <div className={`${base.page} ${s.page} ${reading ? s.reading : ""}`}>
-    <main ref={theater} className={s.theater} aria-label="BabyMilu, a story in twelve chapters">
+    <main ref={theater} className={s.theater} aria-label={`BabyMilu, a story in ${chapters.length} chapters`}>
       <div className={s.masthead}>
         <Link href="/projects">All questions</Link>
         <span>BabyMilu <span className={s.muted}>/ 2025–2026</span></span>
@@ -400,6 +401,29 @@ export default function BabyMiluStory() {
             <div className={s.photoPair}>
               <Photo file="factory-batch.webp" alt="Rows of assembled white BabyMilu plush units on a factory table" caption="From production footage · One becomes many." />
               <Photo file="box.webp" alt="A finished BabyMilu in retail packaging labeled BM-DVT-001" caption="June 28, 2026 · A finished boxed unit, not a record of that exact first-box moment." />
+            </div>
+          </div>
+        </section>
+
+        <section id="shipping" className={s.panel} aria-label="August 2026: Ten beta units at a time">
+          <div className={s.spread}>
+            <Copy label="August 2026 · From the attic to USPS" title={<>Ten at a time.</>}>
+              <p>I used my orange duffel bag to carry the beta units to USPS. Ten devices each trip, back and forth from our little attic.</p>
+              <p>Drop off a batch, then back for the next one.</p>
+            </Copy>
+            <div className={s.shippingPhotos}>
+              <figure className={s.photo}>
+                <a href="/babymilu/beta-shipping/img-7341.webp" target="_blank" rel="noreferrer" aria-label="Open the orange duffel photograph at full size">
+                  <img src="/babymilu/beta-shipping/img-7341.webp" width={1350} height={1800} alt="Yan carrying a large orange duffel bag in a hallway, taking a selfie" loading="lazy" />
+                </a>
+                <figcaption>My orange duffel. Ten devices per trip.</figcaption>
+              </figure>
+              <figure className={s.photo}>
+                <a href="/babymilu/beta-shipping/img-7344.webp" target="_blank" rel="noreferrer" aria-label="Open the USPS drop-off photograph at full size">
+                  <img src="/babymilu/beta-shipping/img-7344.webp" width={1350} height={1800} alt="BabyMilu boxes stacked beside the USPS prepaid-package drop-off sign" loading="lazy" />
+                </a>
+                <figcaption>August 3, 2026 · A batch at USPS.</figcaption>
+              </figure>
             </div>
           </div>
         </section>
