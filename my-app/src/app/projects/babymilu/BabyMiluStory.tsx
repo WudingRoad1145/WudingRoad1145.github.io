@@ -97,7 +97,6 @@ const evidenceTitles: Record<StoryDialog, string> = {
   summary: "What we got wrong",
   tiktok: "The early TikToks",
   prototypes: "Prototype history & first working demos",
-  materials: "Material & color references",
   beta: "From the beta workbench",
   factory: "Factory films & production details",
   production: "One into many · Production photographs & films",
@@ -413,9 +412,12 @@ export default function BabyMiluStory() {
               <Belief>We thought AI was already smart enough to help. What it lacked was context. I wanted people to be able to reach for Milu wherever they were.</Belief>
               <p>Seeing people carry Labubus on their bags gave me a starting point. I wanted Milu to fit in my palm and feel fluffy, soothing, and familiar before it ever spoke.</p>
               <p>I taught myself CAD to sketch the shape and prototype an oval face. By October 23 we had a working assembly that fit inside the plush. We hired a structural engineer to finish the production CAD.</p>
-              <div className={s.links}>{archive("prototypes", "My early prototypes & first demos")}{archive("materials", "The materials I had in mind")}</div>
+              {archive("prototypes", "My early prototypes & first demos")}
             </Copy>
-            <DesignIterations />
+            <div className={s.designStudy}>
+              <DesignIterations />
+              <p>An all-white shell felt cold to me, so I photographed cosmetics our users already knew. I loved Rare Beauty’s matte, dusty-rose finish and the way a Glossier bottle makes room for your thumb. I wanted Milu to feel that warm and familiar in your hand.</p>
+            </div>
           </div>
         </section>
 

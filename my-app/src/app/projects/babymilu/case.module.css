@@ -1303,8 +1303,9 @@
 
 .moodBoard {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 28px;
+  height: var(--study-height, auto);
   overflow: hidden;
   isolation: isolate;
   background:
@@ -1439,7 +1440,7 @@
   }
   .moodBoard {
     aspect-ratio: 4 / 5;
-    border-radius: 22px;
+    height: auto;
   }
   .moodBoard .moodSticker,
   .moodBoard .moodWord {

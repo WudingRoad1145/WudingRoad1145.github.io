@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { createWorkbench } from "./designWorkbench";
+import MoodBoard, { materialReferences } from "./MoodBoard";
 import s from "./DesignIterations.module.css";
 
 const studies = [
@@ -21,6 +22,14 @@ export default function DesignIterations() {
   const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [selected, setSelected] = useState<Study | undefined>();
+  const [materialsOpen, setMaterialsOpen] = useState(false);
+  const materialsId = useId();
+  const materialsPanel = useRef<HTMLDivElement>(null);
+  const materialsToggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (materialsOpen) materialsPanel.current?.focus({ preventScroll: true });
+  }, [materialsOpen]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -77,7 +86,7 @@ export default function DesignIterations() {
   }
 
   return <figure className={s.gallery} aria-label="Milu CAD workbench">
-    <div className={s.frame}>
+    <div className={s.frame} hidden={materialsOpen}>
       <canvas ref={canvas} className={s.canvas} tabIndex={ready ? 0 : -1}
         aria-label="Milu CAD models. Arrow keys orbit, plus and minus zoom, Home shows all."
         onKeyDown={keydown} />
@@ -95,9 +104,28 @@ export default function DesignIterations() {
         </button>)}
       </div>
     </div>
-    <div className={s.toolbar}>
+    <div id={materialsId} ref={materialsPanel} hidden={!materialsOpen} tabIndex={-1}
+      role="region" aria-label="Material references" className={s.materialsPanel}
+      onKeyDown={event => {
+        if (event.key !== "Escape") return;
+        event.stopPropagation();
+        setMaterialsOpen(false);
+        materialsToggle.current?.focus({ preventScroll: true });
+      }}>
+      <MoodBoard />
+    </div>
+    <button type="button" ref={materialsToggle} className={s.materialStrip}
+      aria-expanded={materialsOpen} aria-controls={materialsId}
+      onClick={() => setMaterialsOpen(open => !open)}>
+      {!materialsOpen && <span className={s.samples} aria-hidden="true">
+        {materialReferences.map(item => <img key={item.id} src={`/babymilu/cmf/${item.src}.webp`}
+          alt="" title={item.label} loading="lazy" draggable={false} />)}
+      </span>}
+      <span>{materialsOpen ? "← Back to CAD models" : "Open material board →"}</span>
+    </button>
+    {!materialsOpen && <figcaption className={s.toolbar}>
       <span aria-live="polite">
-        {ready ? "Drag to orbit. Select a model for a closer look." :
+        {ready ? (selected?.detail ?? "Drag to orbit. Select a model for a closer look.") :
           status === "error" ? "The 3D scene couldn’t load." :
           status === "loading" ? "Loading the 3D workbench…" : "Milu design studies"}
       </span>
@@ -107,7 +135,6 @@ export default function DesignIterations() {
         <button type="button" onClick={() => bench.current?.focus()}>Show all</button>
       </div>}
       {status === "error" && <button type="button" onClick={() => setAttempt(value => value + 1)}>Try 3D again</button>}
-    </div>
-    {selected && <figcaption aria-live="polite">{selected.detail}</figcaption>}
+    </figcaption>}
   </figure>;
 }
