@@ -12,7 +12,7 @@ The `#zero` playground shows Yan’s white oval (“My concept”), the plush fo
 
 Six cosmetic packaging references from Yan’s beauty-store photos appear beside the CAD studies in the same workbench. The photo strip opens the draggable material board in place. Yan’s account of Rare Beauty’s matte dusty rose and the thumb-shaped dent in a Glossier bottle explains the color and feel she wanted for Milu.
 
-The `#beta` chapter opens with the battery and missed-alarm failures. Next to the assembly film, the packaging study pairs Tammy Chen’s first box artwork with Carnia’s nightstand home. Cropped photographs show the final box closed and unfolded. “View packaging” opens the larger images.
+The `#beta` chapter opens with the battery and missed-alarm failures. The assembly film sits to the left of the unfolded nightstand home. The closed box overlaps the room, with Tammy Chen’s and Carnia’s design sheets layered in front. “View packaging” opens the four images individually at a larger size.
 
 The next chapter, `#beta-results`, asks what people loved doing with Milu. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
 

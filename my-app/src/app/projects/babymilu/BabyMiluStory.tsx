@@ -447,7 +447,7 @@ export default function BabyMiluStory() {
         </section>
 
         <section id="beta" tabIndex={-1} className={s.panel} aria-label="Late 2025 to early 2026: How fast can we learn?">
-          <div className={s.spread}>
+          <div className={`${s.spread} ${s.betaSpread}`}>
             <Copy label="Late 2025–early 2026 · Beta program" title={<>Through my own hands<br />How fast can we learn?</>}>
               <ol className={s.failures} aria-label="What the beta broke first">
                 {failures.map((failure, index) => <li key={failure.title}>

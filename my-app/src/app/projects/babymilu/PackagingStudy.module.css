@@ -4,7 +4,29 @@
   gap: 14px;
 }
 
-.study { position: relative; }
+.study { position: relative; align-self: center; }
+
+.collage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.68;
+}
+
+.collage img { position: absolute; display: block; height: auto; }
+.unfolded { width: 100%; left: 0; top: 0; }
+.closed { width: 34%; left: 4%; bottom: 0; }
+
+.firstSheet, .finalSheet {
+  background: white;
+  padding: 3px;
+  box-shadow: 0 2px 6px #30233830;
+}
+.firstSheet { left: 33%; width: 19%; bottom: 2%; transform: rotate(-9deg); }
+.finalSheet { left: 47%; width: 25%; bottom: 0; transform: rotate(5deg); }
+
+.study .caption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: 13px; }
+.caption .open { margin-left: auto; }
 
 .designs, .photos {
   display: grid;
@@ -66,6 +88,13 @@
 @media (max-width: 600px) {
   .details .designs { grid-template-columns: 1fr; }
   .details .photos { gap: 8px; }
+}
+
+@media (max-width: 760px) {
+  .collage { aspect-ratio: 1.15; }
+  .closed { width: 40%; left: 23%; bottom: 14%; }
+  .firstSheet { width: 26%; left: 47%; bottom: 2%; }
+  .finalSheet { width: 32%; left: 65%; bottom: 4%; }
 }
 
 @media (max-width: 359px) {

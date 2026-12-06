@@ -104,7 +104,16 @@
 .dark .belief { background: #ffffff0a; }
 .beliefLabel { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--milu-muted); margin-right: 4px; }
 
-.betaSide { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 28px); align-items: center; min-width: 0; }
+@media (min-width: 761px) {
+  .betaSpread { grid-template-columns: minmax(0, .56fr) minmax(0, 1fr); column-gap: clamp(22px, 2.4vw, 40px); padding-inline: 4.5%; }
+  .page .betaSpread .copy h2 { font-size: clamp(30px, 2.5vw, 40px); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .betaSpread { grid-template-columns: 1fr; max-width: 760px; }
+}
+.betaSpread .links { gap: 6px 16px; margin-top: 16px; }
+.page .betaSpread .links .textButton { margin-top: 0; }
+.betaSide { display: grid; grid-template-columns: minmax(0, .245fr) minmax(0, 1fr); gap: 8px; align-items: center; min-width: 0; }
 .failures { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .failures li { padding-top: 10px; border-top: 1px solid var(--milu-border); }
 .failures span { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9e456c; }
@@ -205,7 +214,8 @@
   .personalPath { grid-template-columns: 1fr; gap: 12px; }
   .personalPath li { padding: 0 0 12px 26px; border-top: 0; border-bottom: 1px solid var(--milu-border); font-size: 16px; }
   .personalPath li:not(:last-child)::after { content: "↓"; right: auto; left: 0; top: 0; }
-  .betaSide { grid-template-columns: 1fr; }
+  .betaSide { grid-template-columns: 1fr; align-items: start; container-type: inline-size; max-width: 600px; width: 100%; margin-inline: auto; }
+  .betaSide > * { grid-area: 1 / 1; }
   .heard li { grid-template-columns: 1fr; gap: 6px; }
   .forkPaths { grid-template-columns: 1fr; }
   .forkSplit { display: none; }
