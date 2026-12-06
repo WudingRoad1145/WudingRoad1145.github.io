@@ -16,6 +16,8 @@ The `#beta` chapter opens with the battery and missed-alarm failures. The assemb
 
 The next chapter, `#beta-results`, asks what people loved doing with Milu. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
 
+`#small-moments` follows the beta results and precedes the research chapter. The illustration comes from the “Little Sparks usage pattern” slide in the team’s seed deck. Its orange marks show where the team imagined brief interactions fitting into a day. The battery limit in the beta chapter is Yan’s recollection of the family’s trip. The first 100-unit preorder sellout mentioned in Concept Debut took place that December.
+
 ## December 5 follow-up: a larger product opening
 
 The opening leads with a large, uncropped photograph of the finished plush companions beside the introduction. The opening six-question list and “Six questions, one product” paragraph are removed. The concluding scorecard and optional short retrospective remain. This supersedes earlier notes about scorecards at both ends. On mobile, the product photo uses its full available width and original proportions.

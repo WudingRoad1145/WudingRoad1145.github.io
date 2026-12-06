@@ -25,6 +25,11 @@
 .page .photo { min-width: 0; width: 100%; }
 .page .photo img, .page .photo svg { width: 100%; height: min(47vh, 520px); max-height: min(47vh, 520px); object-fit: contain; background: #f0ecee; }
 .page .photo figcaption { font-size: 14px; line-height: 1.5; margin-top: 12px; max-width: 55ch; }
+.page .conceptSpread .photo { width: min(100%, 35.25vh, 390px); justify-self: center; }
+.page .conceptSpread .photo img { display: block; height: auto; max-height: none; background: transparent; }
+.sparksSketch { min-width: 0; margin: 0; }
+.sparksSketch img { display: block; width: 100%; height: auto; max-height: min(47vh, 520px); object-fit: contain; }
+.sparksSketch figcaption { margin-top: 12px; color: var(--milu-muted); font-size: 14px; line-height: 1.5; }
 .overview .photo img { background: transparent; }
 .status, .sourceNote { display: block; margin-top: 18px; font-size: 14px; color: var(--milu-muted); line-height: 1.5; }
 .page .start { margin-top: 22px; border: 1px solid var(--milu-ink); color: var(--milu-ink); background: none; padding: 10px 18px; font-size: 15px; }
@@ -106,14 +111,12 @@
 .beliefLabel { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--milu-muted); margin-right: 4px; }
 
 @media (min-width: 761px) {
-  .betaSpread { grid-template-columns: minmax(0, .56fr) minmax(0, 1fr); column-gap: clamp(22px, 2.4vw, 40px); padding-inline: 4.5%; }
+  .betaSpread { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); column-gap: clamp(22px, 2.4vw, 40px); padding-inline: 4.5%; }
   .page .betaSpread .copy h2 { font-size: clamp(30px, 2.5vw, 40px); }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
   .betaSpread { grid-template-columns: 1fr; max-width: 760px; }
 }
-.betaSpread .links { gap: 6px 16px; margin-top: 16px; }
-.page .betaSpread .links .textButton { margin-top: 0; }
 .betaSide { display: grid; grid-template-columns: min(33%, 33svh, 300px) minmax(0, 1fr); gap: 8px; align-items: center; min-width: 0; }
 .failures { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .failures li { padding-top: 10px; border-top: 1px solid var(--milu-border); }
@@ -173,8 +176,11 @@
 /* Keep the opening comfortable on shorter laptop screens. */
 .overview .copy { max-width: 650px; }
 @media (min-width: 761px) {
-  .factorySpread { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 3vw, 48px); padding-inline: 4.5%; }
-  .factorySpread .copy { max-width: 710px; }
+  .sparksSketch { width: min(100%, 64.8vh, 717px); justify-self: center; }
+  .factorySpread, .resultsSpread { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 3vw, 48px); padding-inline: 4.5%; }
+  .factorySpread .copy, .resultsSpread .copy { max-width: 710px; }
+  .conceptSpread { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); padding-inline: 4.5%; }
+  .conceptSpread .copy { max-width: 760px; }
 }
 @media (min-width: 761px) and (min-height: 801px) and (max-height: 900px) {
   .spread { padding-top: 24px; padding-bottom: 28px; }

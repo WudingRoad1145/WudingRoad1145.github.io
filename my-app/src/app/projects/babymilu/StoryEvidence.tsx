@@ -187,6 +187,7 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
       return <PackagingDetails />;
     case "beta":
       return <>
+        <p>We were juggling hardware, firmware, cloud, AI, the app, branding, manufacturing, and logistics all at once.</p>
         <div className={d.betaClips}>
           <PlayOnDemandClip name="beta-assembly-timelapse" title="A weekend making beta Milus" alt="Assembling BabyMilu beta units at a worktable, with blue plushes waiting beside the parts" />
           <PlayOnDemandClip name="beta-assembly-closeup" title="Working on the electronic core" caption="Working on the electronic core · 8 seconds." alt="Hands working on the electronics inside a BabyMilu enclosure" />

@@ -5,6 +5,7 @@
 }
 
 .study { position: relative; align-self: center; }
+.study .evolution { margin: 0; color: var(--milu-ink); font-size: 15px; line-height: 1.45; }
 
 .collage {
   position: relative;
@@ -92,11 +93,12 @@
 
 @media (max-width: 760px) {
   .study { align-self: start; }
+  .study .evolution { grid-row: 3; }
   .collage { aspect-ratio: 1; }
   .closed { width: 44%; left: 53%; bottom: 25%; }
   .firstSheet { width: 26%; left: 54%; bottom: 8%; }
   .finalSheet { width: 32%; left: 65%; bottom: 1%; }
-  .study .caption { width: 46%; margin-left: auto; }
+  .study .caption { width: 46%; min-height: calc(38cqw - 14px); align-content: start; margin-left: auto; }
   .caption .open { margin-left: 0; }
 }
 

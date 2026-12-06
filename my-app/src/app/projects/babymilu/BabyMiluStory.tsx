@@ -22,6 +22,7 @@ const chapters = [
   { id: "factory", label: "Can we rush the factory?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
   { id: "beta-results", label: "What did people love doing with Milu?", date: "The beta · June 2026 snapshot" },
+  { id: "small-moments", label: "Small moments", date: "Designing Little Sparks" },
   { id: "research", label: "Users could lie to you", date: "The beta, looking back" },
   { id: "cloud", label: "What should Milu remember?", date: "Building voice and memory" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
@@ -81,7 +82,7 @@ const failures = [
   },
   {
     title: "Reminders went missing.",
-    body: "Alarms depended on a connection. We added a real-time clock so Milu could keep time offline.",
+    body: "Alarms needed a connection. We added a real-time clock to the printed circuit board assembly (PCBA) so Milu could keep time offline.",
   },
 ];
 
@@ -398,12 +399,12 @@ export default function BabyMiluStory() {
         </section>
 
         <section id="beginning" tabIndex={-1} className={s.panel} aria-label="July 2025: Will people want a cold agent or a character?">
-          <div className={s.spread}>
+          <div className={`${s.spread} ${s.conceptSpread}`}>
             <Copy label="July 2025 · Concept Debut" title="Will people want a cold agent or a character?">
               <Belief>People don’t want AI. People want character.</Belief>
               <p>A friend stuck with a habit when I reminded him because he didn’t want to let me down. I wondered if he’d feel that pull from a favorite character, too.</p>
               <p>Lora designed Milu’s animated face, and I put my GoPro inside a Kuromi plush to bring it to life. We took it to Japantown to interview strangers, then filmed our character alarms and conversations. {archive("tiktok", "Watch us cringe our way to our first backers on TikTok")}</p>
-              <p>People liked the idea of a character who cared about them. I figured a Gojo fan would want to wake up to his voice. Surely that beat BEEP BEEP BEEP and three seconds of wondering whether to evacuate.</p>
+              <p>People loved the idea that the character they cared about might care about them, too. I figured waking up to Gojo’s voice beat BEEP BEEP BEEP and three seconds of wondering whether to evacuate. That December, our first limited-edition batch of 100 Milus sold out on preorder in 21 minutes.</p>
               <Reflection>Looking back from 2026, I’d ask a fan to walk me through yesterday. When would they have welcomed a nudge from Gojo? Their answer would tell me more than a like on TikTok.</Reflection>
             </Copy>
             <Photo file="prototype.webp" alt="A dismantled Kuromi plush with a GoPro fitted into its face" caption="I took apart a poor Kuromi I bought in Chinatown. The idea went viral on TikTok before I’d written a single line of code." />
@@ -442,7 +443,7 @@ export default function BabyMiluStory() {
                 </figure>
                 <figure>
                   <video controls playsInline preload="none" src="/babymilu/design-iterations/turntable.mp4" poster="/babymilu/design-iterations/turntable.webp" aria-label="360-degree view of the finished Milu plush" />
-                  <figcaption>Finished Milu · 360° view</figcaption>
+                  <figcaption>What we designed</figcaption>
                 </figure>
               </div>
               {archive("factory", "Open the factory films & production details")}
@@ -460,12 +461,9 @@ export default function BabyMiluStory() {
                   <p>{failure.body}</p>
                 </li>)}
               </ol>
-              <p>We printed, assembled, connected, and tested 100 Milus. Between builds, I took support calls and answered people on Discord.</p>
-              <p>We were juggling hardware, firmware, cloud, AI, the app, branding, manufacturing, and logistics all at once.</p>
-              <div className={s.links}>
-                {archive("beta", "More from the beta workbench")}
-                <button className={s.textButton} onClick={() => goToQuestion("beta-results")}>What did people do with their Milus? →</button>
-              </div>
+              <p>We printed, assembled, and tested all 100 Milus by hand. Between builds, I answered support calls and Discord messages.</p>
+              <p>I learned the hard way that on our flight out of China, each passenger could carry only 20 spare rechargeable batteries. My parents flew to San Francisco and hand-carried the batteries we needed for beta. Love you, Mum and Dad!</p>
+              {archive("beta", "More from the beta workbench")}
             </Copy>
             <div className={s.betaSide}>
               <BetaAssemblyFilm active={chapters[active].id === "beta" && !evidence} />
@@ -475,14 +473,14 @@ export default function BabyMiluStory() {
         </section>
 
         <section id="beta-results" tabIndex={-1} className={s.panel} aria-labelledby="beta-results-title">
-          <div className={s.spread}>
+          <div className={`${s.spread} ${s.resultsSpread}`}>
             <div className={s.copy}>
               <span className={s.label}>Beta results · June 2026</span>
-              <p className={s.resultsLead}>We spent every day of beta fixing bugs. With our heads down, we missed the question I most wanted us to ask.</p>
+              <p className={s.resultsLead}>We spent every day of beta fixing bugs. With our heads down, we missed the question I most wanted us to ask:</p>
               <h2 id="beta-results-title">What was the one thing people <em>absolutely loved</em> doing with Milu?</h2>
-              <p>Milu went along to lunch, study sessions, and on people’s commutes. One person even made Milu a seat on their desk. People seemed to grow attached just seeing that little face every day.</p>
-              <p>From what people told us, conversations came naturally about twice a week. We panicked. Every investor was asking us about daily use.</p>
-              <Reflection>I wish we’d asked what happened at lunch on the days someone chose to talk.</Reflection>
+              <p>Milu went along to lunch, study sessions, and on people’s commutes. A user even made Milu a seat on their desk. People seemed to grow attached just seeing that little face every day.</p>
+              <p>Users told us they talked with Milu about twice a week. We panicked. Every investor asked about daily use. Our biggest hypothesis then was that <strong>small moments</strong> could give Milu a place in someone’s day.</p>
+              <Reflection>I almost laugh now at how fixated I was on daily use. It took us until the project’s last few weeks to learn that we couldn’t design how often people came back. We had to earn each return by helping with something they already did.</Reflection>
               {archive("metrics", "The numbers & their limits")}
             </div>
             <figure className={s.betaRetention}>
@@ -492,6 +490,22 @@ export default function BabyMiluStory() {
                 <div><dt>On day 30 itself <small>Exact-day retention</small></dt><dd><strong>22.7%</strong> · 22 of 97</dd></div>
               </dl>
               <p>Both figures count people who returned. The memo didn’t specify which event counted as a return, so we couldn’t use it to count conversations.</p>
+            </figure>
+          </div>
+        </section>
+
+        <section id="small-moments" tabIndex={-1} className={s.panel} aria-labelledby="small-moments-title">
+          <div className={s.spread}>
+            <div className={s.copy}>
+              <span className={s.label}>Our design hypothesis · Little Sparks</span>
+              <h2 id="small-moments-title">Small moments</h2>
+              <p>You only wake up once a day. We started with a character alarm because those first few seconds can set the tone for the whole morning. What would it feel like to hear a familiar voice just as you opened your eyes?</p>
+              <p>We called these brief exchanges <em>Little Sparks</em>. We imagined a few words while you got ready, company on the commute, or a goodnight as you set Milu down to charge. Each could fit into a ritual you already had.</p>
+              <Reflection>If I tested this today, I’d ask what happened after Milu spoke. Did getting out of bed feel a little easier that morning?</Reflection>
+            </div>
+            <figure className={s.sparksSketch}>
+              <img src="/babymilu/little-sparks.webp" width={725} height={526} alt="Two hand-drawn timelines, one with high peaks and one nearly flat. Orange strokes labeled BabyMilu Sparks sit along the base of both." loading="lazy" />
+              <figcaption>The orange marks show where we imagined Milu fitting into a busy day or a quiet one.</figcaption>
             </figure>
           </div>
         </section>
