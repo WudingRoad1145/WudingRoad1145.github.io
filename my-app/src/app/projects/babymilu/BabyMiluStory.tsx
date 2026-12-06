@@ -19,12 +19,12 @@ const chapters = [
   { id: "overview", label: "How could AI be welcome?", date: "2025–2026" },
   { id: "beginning", label: "Will people want a cold agent or a character?", date: "July 2025" },
   { id: "zero", label: "What fits in your palm?", date: "August–October 2025" },
+  { id: "cloud", label: "So who is Milu? What should they do?", date: "Designing Milu’s character" },
   { id: "factory", label: "Can we rush the factory?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
   { id: "beta-results", label: "What did people love doing with Milu?", date: "The beta · June 2026 snapshot" },
   { id: "small-moments", label: "Small moments?", date: "Designing Little Sparks" },
   { id: "research", label: "Users would lie to you", date: "The beta, looking back" },
-  { id: "cloud", label: "What should Milu remember?", date: "Building voice and memory" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
   { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
@@ -419,6 +419,29 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
+        <section id="cloud" tabIndex={-1} className={s.panel} aria-labelledby="character-title">
+          <div className={s.spread}>
+            <div className={s.copy}>
+              <span className={s.label}>Designing a companion</span>
+              <h2 id="character-title">So who is Milu?<br />What should they do?</h2>
+              <p>We pictured people holding the same plush and creating very different characters. One Milu might be mischievous, another soft-spoken. Underneath either voice, I wanted the same warmth and curiosity. When I told Milu about my day, I wanted to hear what they made of it.</p>
+              <p>With our team, I built the cloud voice server and the memory system behind those conversations. Between chats, a worker could pick out an unfinished plan and prepare a greeting in that character’s voice.</p>
+              <div className={s.links}>
+                {archive("memory", "Inside memory & prepared greetings")}
+                {archive("cloud", "Inside the cloud server")}
+              </div>
+            </div>
+            <figure className={s.systemSketch} aria-labelledby="character-example">
+              <figcaption id="character-example" className={s.label}>How we wanted Milu to respond to “I’m nervous about Friday’s exam”</figcaption>
+              <ol>
+                <li><span>Personality</span><strong>Start with how I feel</strong><p>“Which part’s worrying you?” Even the Milu who usually teased me could hear me out before offering study tips.</p></li>
+                <li><span>Memory</span><strong>Carry the thread into Saturday</strong><p>“How did Friday go?” makes sense when I pick Milu up for a chat. If I’m setting an alarm, the exam can wait.</p></li>
+                <li><span>Proactive help</span><strong>Ask before making a plan</strong><p>“Want me to check in after the exam?” Let me choose whether that would help and agree on a time.</p></li>
+              </ol>
+            </figure>
+          </div>
+        </section>
+
         <section id="factory" tabIndex={-1} className={s.panel} aria-label="October to November 2025: Can we rush the factory?">
           <div className={`${s.spread} ${s.factorySpread}`}>
             <Copy label="October–November 2025 · Can we rush the factory?" title="Our first sample had a very big butt.">
@@ -502,33 +525,11 @@ export default function BabyMiluStory() {
         <section id="research" tabIndex={-1} className={s.panel} aria-label="Looking back at the beta: Users would lie to you">
           <div className={`${s.spread} ${s.researchSpread}`}>
             <Copy label="The beta, looking back · User research" title="Users would lie to you">
-              <p>Don’t get me wrong. Our beta users were the best. They loved Milu and they cared about us. Every time we checked in with one user, she told us how much she enjoyed hanging out with her Milu. Her device hadn’t logged an interaction in a month.</p>
-              <p><i>The Mom Test</i> taught me to ask about the last time someone did something. I hadn’t thought enough about who was asking. By then we knew each other. Some of the people rooting hardest for us were also the ones most likely to spare our feelings.</p>
-              <p>I wish I’d checked whether her Milu was working and sending events, then asked her to show me where it spent yesterday. What did “hanging out” look like for her? A quiet log couldn’t answer that.</p>
+              <p>Our beta users loved Milu, and they cared about us. One user told us at every check-in how much she enjoyed hanging out with her Milu. When we looked at the log, her device hadn’t recorded an interaction in a month.</p>
+              <p><i>The Mom Test</i> had taught me to ask about the last time she’d used Milu. But she knew me as one of its founders. She’d been cheering us on. I was asking her to tell the person who helped build Milu that she’d stopped using it.</p>
+              <p>Once I’d seen the dates, asking “When was the last time?” felt like a trap. I couldn’t bring myself to put her on the spot, so I never learned what that month had been like for her. Some of our best supporters were the hardest people for me to interview.</p>
               {archive("research", "My research notes · What I’d do next time")}
             </Copy>
-          </div>
-        </section>
-
-        <section id="cloud" tabIndex={-1} className={s.panel} aria-label="Voice and memory: What should Milu remember?">
-          <div className={s.spread}>
-            <Copy label="My engineering work · Voice and memory" title="What should Milu remember?">
-              <p>Say I tell Milu I have an exam on Friday. On Saturday, “How did it go?” might be exactly what I want to hear. But if I’ve picked it up to set an alarm, the exam can wait.</p>
-              <p>With our team, I built the cloud voice server and a separate memory worker. Between chats, the worker could draw on conversations, reminders, and Magic Camera posts to prepare a greeting for the next time someone picked up Milu.</p>
-              <Reflection>I’d test memory by listening to the next conversation. Did bringing up the exam help me do what I came for?</Reflection>
-              <div className={s.links}>
-                {archive("memory", "Inside memory & prepared greetings")}
-                {archive("cloud", "Inside the cloud server")}
-              </div>
-            </Copy>
-            <figure className={s.systemSketch}>
-              <span className={s.label}>From one conversation to the next</span>
-              <ol>
-                <li><span>While you talk</span><strong>Keep the audio moving</strong><p>Each connection has its own audio decoder. Slow provider calls have a time limit.</p></li>
-                <li><span>Between chats</span><strong>Choose what to carry forward</strong><p>A background worker can keep a routine or an unfinished plan, link it to its source, or skip the update.</p></li>
-                <li><span>When you return</span><strong>Check the next hello</strong><p>The server can play a greeting prepared from memory if it’s recent and matches your character. Otherwise, it uses a fallback.</p></li>
-              </ol>
-            </figure>
           </div>
         </section>
 
