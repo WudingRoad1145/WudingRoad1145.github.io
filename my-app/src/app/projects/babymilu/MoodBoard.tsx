@@ -32,7 +32,6 @@ const start: Item[] = [
   { id: "rarebeauty", src: "cmf-rarebeauty", w: 13, x: 35, y: 24, m: [78, 17], r: 6, label: "Rare Beauty: a matte dusty-rose pebble" },
   { id: "prada-triangle", src: "cmf-prada-triangle", w: 16, x: 78, y: 24, m: [50, 87], r: 5, label: "Prada: a matte pale-green triangle with an embossed logo" },
   { id: "glossier", src: "cmf-glossier", w: 9, x: 10, y: 68, m: [11, 55], r: 4, label: "Glossier You bottle: milky pink glass with a thumb-shaped dent" },
-  { id: "prada-pill", src: "cmf-prada-pill", w: 5.5, x: 27, y: 72, m: [22, 84], r: -20, label: "Prada: a matte pale-green pill" },
   { id: "glowrecipe", src: "cmf-glowrecipe", w: 5.5, x: 67, y: 70, m: [89, 52], r: 8, label: "Glow Recipe toner: translucent pink" },
   { id: "soldejaneiro", src: "cmf-soldejaneiro", w: 12, x: 86, y: 68, m: [80, 84], r: -6, label: "Sol de Janeiro jar: candy-bright yellow gloss" },
   { id: "w-dreamcore", x: 54, y: 11, m: [50, 5], r: -3, label: "a little dreamcore" },

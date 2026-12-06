@@ -10,7 +10,7 @@ The `#beginning` chapter credits Lora for the animated face shown on Yan’s GoP
 
 The `#zero` playground shows Yan’s white oval (“My concept”), the plush form, the orange-rimmed DVT model, and the final assembly together. The production enclosure uses six mold-confirmation parts in their assembled positions. The following `#factory` chapter pairs the October 28 first plush sample with the finished plush’s 360° film so readers can compare their proportions.
 
-Seven cosmetic packaging references from Yan’s beauty-store photos appear beside the CAD studies in the same workbench. The photo strip opens the draggable material board in place. Yan’s account of Rare Beauty’s matte dusty rose and the thumb-shaped dent in a Glossier bottle explains the color and feel she wanted for Milu.
+Six cosmetic packaging references from Yan’s beauty-store photos appear beside the CAD studies in the same workbench. The photo strip opens the draggable material board in place. Yan’s account of Rare Beauty’s matte dusty rose and the thumb-shaped dent in a Glossier bottle explains the color and feel she wanted for Milu.
 
 The new `#beta-results` chapter follows the beta workbench. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
 
