@@ -2,7 +2,7 @@
   position: relative;
   width: min(100%, 26svh, 260px);
   aspect-ratio: 9 / 16;
-  margin-inline: auto;
+  justify-self: start;
 }
 
 .film video {
@@ -39,5 +39,6 @@
 }
 
 @media (max-width: 760px) {
-  .film { width: min(100%, 240px); }
+  .film { width: 23%; margin-top: 44cqw; z-index: 1; }
+  .film .toggle { right: 2px; top: 2px; }
 }
