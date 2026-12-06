@@ -44,6 +44,8 @@ const start: Item[] = [
   { id: "w-energetic", x: 76, y: 89, m: [65, 69], r: -4, label: "energetic" },
 ];
 
+export const materialReferences = start.filter(item => item.src && item.id !== "milu");
+
 const clamp = (v: number) => Math.min(96, Math.max(4, v));
 
 export default function MoodBoard() {
@@ -109,6 +111,7 @@ export default function MoodBoard() {
     const d = delta[e.key];
     if (!d) return;
     e.preventDefault();
+    e.stopPropagation();
     const at = centre(e.currentTarget);
     toFront(it.id);
     place(it.id, at.x + d[0], at.y + d[1]);
@@ -153,6 +156,7 @@ export default function MoodBoard() {
               <img
                 src={`/babymilu/cmf/${it.src}.webp`}
                 alt=""
+                loading="lazy"
                 draggable={false}
               />
             ) : (

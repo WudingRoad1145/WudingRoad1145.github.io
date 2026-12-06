@@ -13,6 +13,8 @@
 .reading .sequence { height: var(--chapter-height); align-items: start; }
 .reading .panel { height: auto; }
 .copy { min-width: 0; max-width: 590px; }
+.designStudy { min-width: 0; }
+.designStudy > p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
 .copy h1 em { font-family: MiluSerif, Georgia, serif; font-weight: 400; }
 .overview .spread { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .label { display: block; font-size: 14px; line-height: 1.5; color: var(--milu-muted); }

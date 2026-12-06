@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import CadViewer from "./CadViewer";
-import MoodBoard from "./MoodBoard";
 import CinemaOpening from "./CinemaOpening";
 import BuildFilms, { Clip } from "./BuildFilms";
 import PlayOnDemandClip from "./PlayOnDemandClip";
@@ -17,7 +16,6 @@ export type EvidenceKind =
   | LearningEvidenceKind
   | "tiktok"
   | "prototypes"
-  | "materials"
   | "beta"
   | "factory"
   | "production"
@@ -183,8 +181,6 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
           <Clip src="/babymilu/build/app-online.mp4" poster="/babymilu/build/app-online.jpg" label="The BabyMilu app connecting to the device and choosing a character" title="The first app connection" meta="October 21, 2025 · Sped up 1.5×" />
         </div>
       </>;
-    case "materials":
-      return <MoodBoard />;
     case "beta":
       return <>
         <div className={d.betaClips}>
