@@ -43,6 +43,13 @@ const hypotheses = [
   { question: "Will people pay $100–200+?", chapter: "demand", status: "Unresolved", note: "Interest didn’t establish repeatable demand at this price." },
 ];
 
+const mistakes = [
+  { title: "We bundled too many bets.", body: "Six questions, one product. We couldn’t always tell what made it work. Next time: isolate the riskiest assumption and decide what evidence would change our mind.", chapter: "beta" },
+  { title: "We read affection as demand.", body: "The love was real. It didn’t establish a recurring need or willingness to pay. Next time: test those separately before treating enthusiasm as validation.", chapter: "demand" },
+  { title: "We collected context before intent.", body: "More conversation data didn’t tell us how to help. Next time: start with one thing someone wants to do; keep memory that changes the help.", chapter: "listening" },
+  { title: "We scaled the container too early.", body: "Manufacturing commitments narrowed our choices before we found the recurring value. Next time: establish that value before making it expensive to change.", chapter: "production" },
+];
+
 function Scorecard({ reviewed = false, onChapter }: { reviewed?: boolean; onChapter: (id: string) => void }) {
   return <section className={s.scorecard} data-reviewed={reviewed} aria-label={reviewed ? "Six questions, revisited" : "Six questions we bundled together"}>
     <span className={s.scorecardLabel}>{reviewed ? "Six questions, revisited" : "Six questions, one product"}</span>
@@ -82,7 +89,9 @@ const heard: [string, string][] = [
   ["Some beta users simply went quiet.", "Charging data showed when Milu had run out of battery."],
   ["Again and again, feeling accompanied didn’t mean keeping a conversation going.", "We stopped treating daily engagement as the goal."],
 ];
-const evidenceTitles: Record<EvidenceKind, string> = {
+type StoryDialog = EvidenceKind | "summary";
+const evidenceTitles: Record<StoryDialog, string> = {
+  summary: "What we got wrong",
   tiktok: "The early TikToks",
   prototypes: "Prototype history & first working demos",
   materials: "Material & color references",
@@ -133,7 +142,7 @@ function Lesson({ children }: { children: ReactNode }) {
 export default function BabyMiluStory() {
   const [active, setActive] = useState(0);
   const [reading, setReading] = useState(false);
-  const [evidence, setEvidence] = useState<EvidenceKind | null>(null);
+  const [evidence, setEvidence] = useState<StoryDialog | null>(null);
   const theater = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const chapterStrip = useRef<HTMLDivElement>(null);
@@ -327,11 +336,17 @@ export default function BabyMiluStory() {
     };
   }, [evidence]);
 
-  const openEvidence = (kind: EvidenceKind) => {
+  const openEvidence = (kind: StoryDialog) => {
     evidenceTrigger.current = document.activeElement as HTMLElement;
     setEvidence(kind);
   };
-  const archive = (kind: EvidenceKind, label: string) => <button className={s.textButton} onClick={() => openEvidence(kind)}>{label}</button>;
+  const openSummaryChapter = (id: string) => {
+    // Closing this dialog continues reading in the chapter, not at its opener.
+    evidenceTrigger.current = document.getElementById(id);
+    dialog.current?.close();
+    goToQuestion(id);
+  };
+  const archive = (kind: StoryDialog, label: string) => <button className={s.textButton} onClick={() => openEvidence(kind)}>{label}</button>;
   const onScroll = () => {
     cancelAnimationFrame(scrollFrame.current);
     scrollFrame.current = requestAnimationFrame(() => {
@@ -368,9 +383,10 @@ export default function BabyMiluStory() {
             <div className={s.copy}>
               <span className={s.label}>The question we started with</span>
               <h1>How could AI become a <em>welcome</em> part of someone’s day?</h1>
-              <p>My cofounder and I built a talking plush and an app. I led interaction, engineering, and manufacturing: from a GoPro inside a Kuromi to 100 hand-built beta units and shipments across 40 states.</p>
-              <p>Looking back, we bundled six questions into one product. When something worked—or didn’t—we couldn’t always tell which assumption was responsible.</p>
-              <Lesson>Isolate the assumption that could break the product before making it expensive to change.</Lesson>
+              <p>My cofounder and I set out to bring AI to everyday consumers, asking how it could help people become who they want to be. We started with a character in ordinary life: a talking plush with a screen for a face, and an app.</p>
+              <p>I led interaction, full-stack engineering—including hardware—and manufacturing with our team: from a GoPro inside a Kuromi to 100 hand-built beta units and shipments across 40 states.</p>
+              <p>Six questions, one product. We couldn’t always tell what worked, what didn’t, or why.</p>
+              {archive("summary", "What we got wrong · the short version ↗")}
               <span className={s.status}>Cofounder & CTO · Wound down November 2026</span>
               <div className={s.invitation}>
                 <button className={s.start} onClick={() => go(1)}>See and wonder with us <span aria-hidden="true">→</span></button>
@@ -665,7 +681,17 @@ export default function BabyMiluStory() {
       }}>
       {evidence && <>
         <div className={s.dialogHeader}><h2 id="evidence-title">{evidenceTitles[evidence]}</h2><button autoFocus onClick={() => dialog.current?.close()}>Close</button></div>
-        <div className={s.dialogBody}><StoryEvidence kind={evidence} /></div>
+        <div className={s.dialogBody}>{evidence === "summary" ? <div className={s.summary}>
+          <p className={s.summaryIntro}>Four things I’d change if I started again. The chapters show how we learned them.</p>
+          <ol>
+            {mistakes.map((mistake, index) => <li key={mistake.chapter}>
+              <span className={s.questionNumber}>0{index + 1}</span>
+              <h3>{mistake.title}</h3>
+              <p>{mistake.body}</p>
+              <button className={s.textButton} onClick={() => openSummaryChapter(mistake.chapter)}>{chapters.find(chapter => chapter.id === mistake.chapter)!.label} <span aria-hidden="true">→</span></button>
+            </li>)}
+          </ol>
+        </div> : <StoryEvidence kind={evidence} />}</div>
       </>}
     </dialog>
   </div>;

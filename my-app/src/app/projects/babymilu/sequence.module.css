@@ -79,6 +79,13 @@
 .dialogHeader button { background: transparent; border: 1px solid var(--milu-border); padding: 8px 16px; font-size: 14px; }
 .dialogBody { padding: 24px 32px; }
 .dialogBody > div > section { margin-top: 0; }
+.page .summaryIntro { margin: 0 0 28px; color: var(--milu-muted); font-size: 16px; line-height: 1.5; }
+.summary ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; padding: 0; margin: 0; list-style: none; }
+.summary li { border-top: 1px solid var(--milu-border); padding-top: 16px; }
+.page .summary h3 { margin: 8px 0 12px; font-size: 24px; font-weight: 450; line-height: 1.2; letter-spacing: -.025em; }
+.page .summary li p { margin: 0; font-size: 16px; line-height: 1.6; }
+.page .summary .textButton { margin-top: 14px; }
+.summary .textButton:focus-visible { outline: 2px solid #9e456c; outline-offset: 4px; }
 /* What each chapter believed, and what became of it. */
 .belief { margin: 0 0 18px; padding: 10px 14px 12px; border: 1px solid var(--milu-border); border-radius: 10px; background: #ffffffa6; font-size: 15px; line-height: 1.5; }
 .dark .belief { background: #ffffff0a; }
@@ -155,9 +162,11 @@
 .personalPath li:not(:last-child)::after { content: "→"; position: absolute; right: -15px; top: 9px; color: #9e456c; }
 /* The opening carries the longest copy; keep it on one screen on 864–900px-tall laptops too. */
 .overview .copy { max-width: 650px; }
+.page .overview .copy > .textButton { margin-top: 10px; }
 @media (min-width: 761px) and (min-height: 801px) and (max-height: 900px) {
   .spread { padding-top: 24px; padding-bottom: 28px; }
-  .page .overview .copy h1 { margin: 10px 0 16px; }
+  .overview .spread { padding-block: 20px; }
+  .page .overview .copy h1 { font-size: clamp(34px, 3.2vw, 48px); margin: 10px 0 16px; }
   .page .overview .copy p + p { margin-top: 12px; }
   .overview .status { margin-top: 14px; }
   .overview .invitation { margin-top: 14px; }
@@ -190,6 +199,8 @@
 }
 @media (max-width: 1000px) { .hint { display: none; } .spread { gap: 32px; } }
 @media (max-width: 760px) {
+  .summary ol { grid-template-columns: 1fr; gap: 24px; }
+  .page .summaryIntro { margin-bottom: 20px; }
   .page .openingPhoto { height: 190px; }
   .scorecard[data-reviewed="true"] li { grid-template-columns: minmax(0, 1fr); padding-block: 12px; }
   .scorecardStatus { width: fit-content; margin-left: 28px; }
