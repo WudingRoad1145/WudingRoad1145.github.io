@@ -513,7 +513,7 @@ export default function BabyMiluStory() {
               <h2 id="small-moments-title">Small moments?</h2>
               <p>We wanted our beta users to reach for Milu every day. A character wake-up alarm felt like the “perfect” feature. You wake up every morning, and a familiar voice could set the tone for your day before your feet even hit the floor.</p>
               <p>We called these brief exchanges <em>Little Sparks</em>. We imagined a few words while you got ready, company on the commute, or a goodnight as you set Milu down to charge. Each could fit into a ritual you already had.</p>
-              <Reflection>We put so much effort into the timing and the surprise of hearing that voice. Once you answered, did Milu have anything to say that mattered to you? We gave that part too little attention. Companionship grows out of what you experience together and carry into the next conversation.</Reflection>
+              <Reflection>We put so much effort into the timing and the surprise of hearing that voice. Once you answered, did Milu have anything to say that mattered to you? We gave that part too little attention. companionship isn’t a product to be built — it evolves from truly great experiences, like an awesome game, a good movie, a really special twitch streamer, amazing time spent with friends… you can’t build companionship, you build for all these good experiences</Reflection>
             </div>
             <figure className={s.sparksSketch}>
               <img src="/babymilu/little-sparks.webp" width={725} height={526} alt="Two hand-drawn timelines, one with high peaks and one nearly flat. Orange strokes labeled BabyMilu Sparks sit along the base of both." loading="lazy" />
