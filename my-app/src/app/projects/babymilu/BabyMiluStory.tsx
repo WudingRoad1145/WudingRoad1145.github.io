@@ -15,7 +15,7 @@ const StoryEvidence = dynamic(() => import("./StoryEvidence"), {
 });
 
 const chapters = [
-  { id: "overview", label: "Milu", date: "2025–2026" },
+  { id: "overview", label: "How could AI be welcome?", date: "2025–2026" },
   { id: "beginning", label: "Will people want a character?", date: "July 2025" },
   { id: "zero", label: "What fits in your palm?", date: "August–October 2025" },
   { id: "factory", label: "Can we rush the factory?", date: "October–November 2025" },
@@ -376,10 +376,11 @@ export default function BabyMiluStory() {
 
       <div ref={viewport} className={s.sequence} onScroll={onScroll} onKeyDown={onKeys}
         tabIndex={0} role="region" aria-label={reading ? "BabyMilu story. Swipe sideways or use left and right arrow keys to move between chapters. Scroll the page to read." : "BabyMilu story. Scroll down or up, or use left and right arrow keys, to move between chapters."}>
-        <section id="overview" tabIndex={-1} className={`${s.panel} ${s.overview}`} aria-label="Milu">
+        <section id="overview" tabIndex={-1} className={`${s.panel} ${s.overview}`} aria-labelledby="opening-question">
           <div className={s.spread}>
             <div className={s.copy}>
-              <h1>Milu</h1>
+              <span className={s.label}>The question we started with</span>
+              <h1 id="opening-question">How could AI become a <em>welcome</em> part of someone’s day?</h1>
               <p>My cofounder and I set out to bring AI to everyday consumers, asking how it could help people become who they want to be. We started with a character in ordinary life: a talking plush with a screen for a face, and an app.</p>
               <p>I led interaction, full-stack engineering—from cloud and memory to hardware—and manufacturing with our team: 100 hand-built beta units and shipments across 40 states.</p>
               <p>Come along from our first GoPro experiment to the day we shipped. Looking back, I can see where the people who lived with Milu changed my mind.</p>
