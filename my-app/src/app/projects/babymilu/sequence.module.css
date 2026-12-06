@@ -13,7 +13,7 @@
 .reading .sequence { height: var(--chapter-height); align-items: start; }
 .reading .panel { height: auto; }
 .copy { min-width: 0; max-width: 590px; }
-.overview .spread { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.overview .spread { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .label { display: block; font-size: 14px; line-height: 1.5; color: var(--milu-muted); }
 .page .copy h1, .page .copy h2 { font-size: clamp(34px, 3.6vw, 54px); font-weight: 420; letter-spacing: -.045em; line-height: 1.08; margin: 14px 0 22px; text-wrap: balance; }
 .copy h1 em { font-family: MiluSerif, Georgia, serif; font-weight: 400; }
@@ -161,9 +161,8 @@
 .fork em { display: block; font-style: normal; font-size: 14px; color: var(--milu-muted); margin: 3px 0 12px; }
 .fork em:last-child { margin-bottom: 0; }
 .notTaken { color: #e7c4d6; }
-/* The same six questions open and close the story. */
-.openingQuestions { min-width: 0; width: 100%; max-width: 570px; justify-self: center; }
-.page .openingPhoto { display: block; width: 100%; height: clamp(130px, 18vh, 190px); object-fit: contain; margin: 0 0 14px; }
+/* Lead with the finished product; revisit the six questions at the end. */
+.page .openingPhoto { display: block; min-width: 0; width: 100%; max-width: 570px; height: min(54vh, 560px); object-fit: contain; justify-self: center; }
 .scorecardLabel, .pathLabel { display: block; font-size: 12px; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; color: #755064; margin-bottom: 10px; }
 .scorecard ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--milu-border); }
 .scorecard li { padding: 10px 0; border-bottom: 1px solid var(--milu-border); }
@@ -210,7 +209,6 @@
   .page .heard .meant { font-size: 13px; }
   .page .failures p { font-size: 13px; }
   .failures li { padding: 10px 14px 11px; }
-  .page .openingPhoto { height: 130px; margin-bottom: 10px; }
   .scorecard li { padding-block: 8px; }
   .scorecard[data-reviewed="true"] li { padding-block: 6px; }
   .page .scorecardQuestion { font-size: 14px; }
@@ -224,7 +222,7 @@
   .retentionPair dd span { display: block; margin-top: 4px; }
   .summary ol { grid-template-columns: 1fr; gap: 24px; }
   .page .summaryIntro { margin-bottom: 20px; }
-  .page .openingPhoto { height: 190px; }
+  .page .openingPhoto { height: auto; }
   .scorecard[data-reviewed="true"] li { grid-template-columns: minmax(0, 1fr); padding-block: 12px; }
   .scorecardStatus { width: fit-content; margin-left: 28px; }
   .page .scorecard[data-reviewed="true"] .scorecardQuestion { font-size: 15px; }

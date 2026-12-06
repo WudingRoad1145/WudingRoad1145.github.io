@@ -391,7 +391,6 @@ export default function BabyMiluStory() {
               <h1>How could AI become a <em>welcome</em> part of someone’s day?</h1>
               <p>My cofounder and I set out to bring AI to everyday consumers, asking how it could help people become who they want to be. We started with a character in ordinary life: a talking plush with a screen for a face, and an app.</p>
               <p>I led interaction, full-stack engineering—from cloud and memory to hardware—and manufacturing with our team: 100 hand-built beta units and shipments across 40 states.</p>
-              <p>Six questions, one product. We couldn’t always tell what worked, what didn’t, or why.</p>
               {archive("summary", "What we got wrong · the short version ↗")}
               <span className={s.status}>Cofounder & CTO · Wound down November 2026</span>
               <div className={s.invitation}>
@@ -399,10 +398,7 @@ export default function BabyMiluStory() {
                 <span>Milu echoes Japanese <i lang="ja-Latn">miru</i> (見る), “to see,” and Latin <i lang="la">mirari</i>, “to wonder at.”</span>
               </div>
             </div>
-            <div className={s.openingQuestions}>
-              <img className={s.openingPhoto} src="/babymilu/hero.webp" alt="Two finished BabyMilu plush companions, one white and one blue" />
-              <Scorecard onChapter={goToQuestion} />
-            </div>
+            <img className={s.openingPhoto} src="/babymilu/hero.webp" alt="Two finished BabyMilu plush companions, one white and one blue" />
           </div>
         </section>
 
