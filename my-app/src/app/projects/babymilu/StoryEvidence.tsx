@@ -16,7 +16,6 @@ import d from "./edit.module.css";
 
 export type EvidenceKind =
   | LearningEvidenceKind
-  | "designReferences"
   | "tiktok"
   | "prototypes"
   | "beta"
@@ -257,39 +256,6 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
           </div>)}
         </div>
       </>;
-    case "designReferences":
-      return <div className={d.notes}>
-        <dl className={d.questions}>
-          <div>
-            <dt>Tolan · What does a character’s voice promise?</dt>
-            <dd>
-              When the little alien spoke, testers treated it like a peer. The team gave Tolan a more mature look and voice. For each reply, Tolan combines a consistent character description with memories that fit the conversation. I wonder what someone expects of Milu the first time the plush speaks back.
-              <div className={d.referenceLinks}>
-                <a href="https://www.tolans.com/relay/designing-tolan-part-1-characters" target="_blank" rel="noreferrer">Tolan’s character sketches ↗</a>
-                <a href="https://openai.com/index/tolan/" target="_blank" rel="noreferrer">How Tolan uses memory ↗</a>
-              </div>
-            </dd>
-          </div>
-          <div>
-            <dt>Lily · When should memory stay quiet?</dt>
-            <dd>
-              Duolingo illustrates the problem with a learner celebrating the end of a Spanish course. Lily steers them back to Swiss folk music. Lily can now drop her prepared topic. For Milu, that might mean letting a remembered exam go unmentioned when someone picks up the plush to set an alarm.
-              <div className={d.referenceLinks}>
-                <a href="https://blog.duolingo.com/ai-and-video-call/" target="_blank" rel="noreferrer">Inside a call with Duolingo’s Lily ↗</a>
-              </div>
-            </dd>
-          </div>
-          <div>
-            <dt>Finch · Who takes the next step?</dt>
-            <dd>
-              In Finch, you can invite a friend to work on a daily goal. Once they accept, you can see each other’s progress. That reminds me of the role I wanted for Milu. If you said you missed a friend, a good outcome might be the two of you making plans.
-              <div className={d.referenceLinks}>
-                <a href="https://help.finchcare.com/hc/en-us/articles/37936388919693-Goal-Buddies" target="_blank" rel="noreferrer">Finch’s Goal Buddies ↗</a>
-              </div>
-            </dd>
-          </div>
-        </dl>
-      </div>;
     case "research":
       return <div className={d.notes}>
         <p>For the next beta, I’d pick one question before writing a dashboard or booking calls. For our character alarm, mine would be “What happened the last morning you slept with Milu beside your bed?” Here’s how I’d follow that morning through.</p>

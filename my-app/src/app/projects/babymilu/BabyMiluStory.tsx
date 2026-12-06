@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import BetaAssemblyFilm from "./BetaAssemblyFilm";
 import DesignIterations from "./DesignIterations";
+import CharacterReferences from "./CharacterReferences";
 import PackagingStudy from "./PackagingStudy";
 import type { EvidenceKind } from "./StoryEvidence";
 import base from "./story.module.css";
@@ -103,7 +104,6 @@ const evidenceTitles: Record<StoryDialog, string> = {
   research: "Notes on user research, from the beta",
   metrics: "What the June 2026 numbers measured",
   evaluation: "Inside the evaluation project · Led by Lora",
-  designReferences: "Design references",
   cloud: "Inside the cloud voice server",
   memory: "Inside memory & prepared greetings",
 };
@@ -427,20 +427,13 @@ export default function BabyMiluStory() {
               <h2 id="character-title">So who is Milu?<br />What should they do?</h2>
               <p>One Milu might be mischievous, another soft-spoken. Either way, I wanted a good conversation to end with you putting Milu down, ready to do something you cared about. Maybe you’d call someone you missed. Maybe you’d open the application you’d been putting off and think, “I can write the first line.”</p>
               <p>With our team, I built the cloud voice server and the memory system behind those conversations. Between chats, a worker could pick out an unfinished plan and prepare a greeting in that character’s voice.</p>
+              <Reflection>Say I’m worried about Friday’s exam. Milu could ask which part scares me, then offer to check in at a time I choose. “How did it go?” might feel good on Saturday. If I pick up Milu to set an alarm, the exam can wait.</Reflection>
               <div className={s.links}>
                 {archive("memory", "Inside memory & prepared greetings")}
                 {archive("cloud", "Inside the cloud server")}
-                {archive("designReferences", "Design references")}
               </div>
             </div>
-            <figure className={s.systemSketch} aria-labelledby="character-example">
-              <figcaption id="character-example" className={s.label}>How we wanted Milu to respond to “I’m nervous about Friday’s exam”</figcaption>
-              <ol>
-                <li><span>Personality</span><strong>Start with how I feel</strong><p>“Which part’s worrying you?” Even the Milu who usually teased me could hear me out before offering study tips.</p></li>
-                <li><span>Memory</span><strong>Carry the thread into Saturday</strong><p>“How did Friday go?” makes sense when I pick Milu up for a chat. If I’m setting an alarm, the exam can wait.</p></li>
-                <li><span>Proactive help</span><strong>Ask before making a plan</strong><p>“Want me to check in after the exam?” Let me choose whether that would help and agree on a time.</p></li>
-              </ol>
-            </figure>
+            <CharacterReferences />
           </div>
         </section>
 
