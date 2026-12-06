@@ -526,7 +526,7 @@ export default function BabyMiluStory() {
           <div className={`${s.spread} ${s.researchSpread}`}>
             <Copy label="The beta, looking back · User research" title="Users would lie to you">
               <p>Our beta users loved Milu, and they cared about us. One user told us at every check-in how much she enjoyed hanging out with her Milu. When we looked at the log, her device hadn’t recorded an interaction in a month.</p>
-              <p><i>The Mom Test</i> had taught me to ask about the last time she’d used Milu. But she knew me as one of its founders. She’d been cheering us on. I was asking her to tell the person who helped build Milu that she’d stopped using it.</p>
+              <p><i>The Mom Test</i> had taught me to ask about the last time she’d used Milu. But she knew me as one of its founders. She made herself part of this project. I was asking her to tell the person who helped build Milu that she’d stopped using it.</p>
               <p>Once I’d seen the dates, asking “When was the last time?” felt like a trap. I couldn’t bring myself to put her on the spot, so I never learned what that month had been like for her. Some of our best supporters were the hardest people for me to interview.</p>
               {archive("research", "My research notes · What I’d do next time")}
             </Copy>
