@@ -280,6 +280,9 @@ export default function BabyMiluStory() {
       }
       const index = chapters.findIndex(({ id }) => id === (aliases[hash] ?? hash));
       if (index >= 0) {
+        if (hash !== chapters[index].id) {
+          window.history.replaceState(window.history.state, "", `#${chapters[index].id}`);
+        }
         activeRef.current = index;
         setActive(index);
         el.scrollTo({ left: index * el.clientWidth, behavior: "instant" as ScrollBehavior });
