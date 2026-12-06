@@ -3,16 +3,32 @@ import s from "./PackagingStudy.module.css";
 const directory = "/babymilu/packaging/";
 
 const designs = [
-  { file: "first-design.webp", width: 1280, height: 1280, title: "The first box", designer: "Tammy Chen", alt: "The outlined BabyMilu wordmark over a violet and black planet" },
-  { file: "nightstand-design.webp", width: 1183, height: 948, title: "The nightstand home", designer: "Carnia", alt: "Two flat box patterns showing the illustrated room and the dark purple outer panels" },
+  {
+    file: "first-design.webp", width: 1280, height: 1280,
+    title: "The first box", designer: "Tammy Chen",
+    alt: "The outlined BabyMilu wordmark over a violet and black planet",
+  },
+  {
+    file: "nightstand-design.webp", width: 1183, height: 948,
+    title: "The nightstand home", designer: "Carnia",
+    alt: "Two flat box patterns showing the illustrated room and the dark purple outer panels",
+  },
 ];
 
 const photos = [
-  { file: "nightstand-photo-2.webp", width: 1400, height: 1469, alt: "The closed purple BabyMilu box with four unfolding diagrams on its lid" },
-  { file: "nightstand-photo-1.webp", width: 1600, height: 876, alt: "The open box with iridescent room panels surrounding a fitted base for Milu" },
+  {
+    file: "nightstand-photo-2.webp", width: 1400, height: 1469,
+    alt: "The closed purple BabyMilu box with four unfolding diagrams on its lid",
+  },
+  {
+    file: "nightstand-photo-1.webp", width: 1600, height: 876,
+    alt: "The open box with iridescent room panels surrounding a fitted base for Milu",
+  },
 ];
 
-function PackagingImage({ file, alt, width, height, fullSize }: { file: string; alt: string; width: number; height: number; fullSize: boolean }) {
+function PackagingImage({ file, alt, width, height, fullSize }: {
+  file: string; alt: string; width: number; height: number; fullSize: boolean;
+}) {
   const src = directory + file;
   const image = <img src={src} alt={alt} width={width} height={height} loading="lazy" />;
   return fullSize
@@ -47,7 +63,7 @@ export default function PackagingStudy({ onOpen }: { onOpen: () => void }) {
 
 export function PackagingDetails() {
   return <div className={s.details}>
-    <p>Tammy Chen designed the box our users would unwrap. Carnia designed a home they could keep on their nightstand, with a place for Milu to sit and charge.</p>
+    <p>Tammy Chen designed our first box around a violet planet. In Carnia’s final design, the sides unfold into a little room where Milu can sit and charge on your nightstand.</p>
     <PackagingImages fullSize />
   </div>;
 }
