@@ -424,7 +424,7 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="factory" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="October to November 2025: Can we rush the factory?">
+        <section id="factory" tabIndex={-1} className={s.panel} aria-label="October to November 2025: Can we rush the factory?">
           <div className={s.spread}>
             <Copy label="October–November 2025 · Can we rush the factory?" title={<>Our first sample<br />had a very big butt.</>}>
               <Belief>We thought we had to sell 10,000+ Milus to make the hardware business work. To raise our next round, we needed units in people’s hands fast.</Belief>
