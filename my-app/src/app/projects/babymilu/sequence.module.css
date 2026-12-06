@@ -77,9 +77,6 @@
 .appScreens a { display: block; }
 .appScreens a:focus-visible { outline: 2px solid #9e456c; outline-offset: 4px; }
 .page .appScreens img { display: block; height: min(48vh, 520px); max-height: none; background: transparent; }
-.communityGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 590px; }
-.page .communityGrid img { width: 100%; height: min(23vh, 240px); object-fit: cover; }
-.family { background: #f7f0f4; }
 .page .ending .copy h2 { font-size: clamp(34px, 3.3vw, 50px); }
 .reflection { border-left: 1px solid var(--milu-border); padding-left: clamp(24px, 4vw, 56px); }
 .lesson { margin: 24px 0; }
@@ -242,7 +239,6 @@
   .page .photoPair .photo img { height: 220px; }
   .page .filmPair video { height: 280px; }
   .photoPair, .filmPair { gap: 14px; }
-  .page .communityGrid img { height: 220px; }
   .reflection { border-left: 0; border-top: 1px solid var(--milu-border); padding: 28px 0 0; }
   .page .reflection .lesson p { font-size: 26px; }
   .chapterStrip { padding-inline: 20px; gap: 22px; }

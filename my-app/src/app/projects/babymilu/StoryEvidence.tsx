@@ -7,7 +7,6 @@ import CinemaOpening from "./CinemaOpening";
 import BuildFilms, { Clip } from "./BuildFilms";
 import PlayOnDemandClip from "./PlayOnDemandClip";
 import { PackagingDetails } from "./PackagingStudy";
-import Community from "./Community";
 import TikTokVideos from "./TikTokVideos";
 import EnclosurePhoto from "./EnclosurePhoto";
 import LearningEvidence, { type LearningEvidenceKind } from "./LearningEvidence";
@@ -24,7 +23,6 @@ export type EvidenceKind =
   | "factory"
   | "production"
   | "cad"
-  | "community"
   | "website"
   | "credits"
   | "research";
@@ -242,8 +240,6 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
       </>;
     case "cad":
       return <CadViewer id="cad-evidence" />;
-    case "community":
-      return <Community id="community-album" />;
     case "website":
       return <>
         <div className={d.marketing}><CinemaOpening onSkip={skipWebsite} /></div>

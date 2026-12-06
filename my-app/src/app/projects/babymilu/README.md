@@ -14,7 +14,9 @@ Six cosmetic packaging references from Yan’s beauty-store photos appear beside
 
 The `#beta` chapter opens with the battery and missed-alarm failures. The assembly film sits to the left of the unfolded nightstand home. The closed box overlaps the room, with Tammy Chen’s and Carnia’s design sheets layered in front. “View packaging” opens the four images individually at a larger size.
 
-The next chapter, `#beta-results`, pairs the experiences of 100 paid beta users with Yan’s original community montage. Selecting the montage opens it at a larger size alongside all 14 original source images from the seed-deck slide. Multi-photo posts retain their full panels. The chapter reflects on how the choice of exact-day retention shaped design decisions. “The numbers & their limits” gives the June figures, definitions, denominators, and caveats. The memo does not specify how it treated failed devices.
+The retired `#community` link opens `#beta-results`. In the 17-chapter story, production leads directly into listening.
+
+The `#beta-results` chapter pairs the experiences of 100 paid beta users with Yan’s original community montage. Selecting the montage opens it at a larger size alongside all 14 original source images from the seed-deck slide. Multi-photo posts retain their full panels. The chapter reflects on how the choice of exact-day retention shaped design decisions. “The numbers & their limits” gives the June figures, definitions, denominators, and caveats. The memo does not specify how it treated failed devices.
 
 `#small-moments` follows the beta results. “Small moments?” pairs the character wake-up alarm with the original Little Sparks sketch and revisits what makes a conversation matter. The text-only research chapter follows one user’s account alongside a month without recorded interactions. Yan had already checked the log. Asking a supporter to reconcile her account with it felt like putting her on the spot. The research notes offer anonymous feedback, an interviewer outside the founding team, and a walkthrough of a morning when Milu stayed off. The battery limit in the beta chapter is Yan’s recollection of the family’s trip. The first 100-unit preorder sellout mentioned in Concept Debut took place that December.
 
@@ -132,7 +134,7 @@ Earlier gesture validation (superseded by the no-nested-scroll behavior above): 
 
 ## December 1: manufacturing-led portfolio edit
 
-### Community thank-you
+### Community thank-you (archived version)
 
 The closing `#community` section thanks the BabyMilu family with four everyday-life photographs, three verbatim excerpts attributed to the display names in Yan’s supplied Discord screenshots, and an optional 16-item photo/message album. The thank-you preserves Yan’s “lucid dream” wording. The selection includes outfits, shared meals, gaming, and community-made accessories; duplicate screenshots and standalone bug reports are omitted from this thank-you.
 

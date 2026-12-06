@@ -29,15 +29,14 @@ const chapters = [
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
   { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
-  { id: "community", label: "Will they make it theirs?", date: "Life with Milu" },
   { id: "listening", label: "How much can we ask of people?", date: "Spring–summer 2026" },
   { id: "evaluation", label: "How did we judge better?", date: "The evaluation project" },
   { id: "demand", label: "Will they pay?", date: "December 2025–August 2026" },
   { id: "fork", label: "Should we chase a bigger market?", date: "Late 2026" },
   { id: "ending", label: "What do we owe them?", date: "November 2026 / looking forward" },
 ];
-// Chapters that were merged keep their old links working.
-const aliases: Record<string, string> = { forward: "ending", "app-world": "listening", shipping: "demand" };
+// Map retired chapter links to related chapters in the current story.
+const aliases: Record<string, string> = { forward: "ending", "app-world": "listening", shipping: "demand", community: "beta-results" };
 
 // Retrospective questions, not six independently controlled experiments.
 const hypotheses = [
@@ -98,7 +97,6 @@ const evidenceTitles: Record<StoryDialog, string> = {
   factory: "Factory films & production details",
   production: "One into many · Production photographs & films",
   cad: "The top cover & carrying loop",
-  community: "The BabyMilu family album",
   website: "Four versions of the launch website",
   credits: "Made together",
   research: "Notes on user research, from the beta",
@@ -569,24 +567,6 @@ export default function BabyMiluStory() {
             <div className={s.photoPair}>
               <Photo file="production/production-rows-wide.webp" alt="White BabyMilu plush units lined up in black trays across a long production table" caption="From the production archive · One becomes many." />
               <Photo file="box.webp" alt="A finished BabyMilu in retail packaging labeled BM-DVT-001" caption="June 28, 2026 · A finished unit in its box." />
-            </div>
-          </div>
-        </section>
-
-        <section id="community" tabIndex={-1} className={`${s.panel} ${s.family}`} aria-label="Life with Milu: Will they make it theirs?">
-          <div className={s.spread}>
-            <Copy label="Life with Milu · Will they make it theirs?" title={<>You made<br />room for Milu.</>}>
-              <Belief>People would make Milu their own.</Belief>
-              <p>At lunch. Beside a dog. In a little sweater someone found just for him. People made a world around Milu that we could never have designed on our own.</p>
-              <p>Your patience, inventions, and bug reports shaped the next version. Thank you. These were our most devoted users; their experience wasn’t everyone’s.</p>
-              <Reflection>The sweaters still mean a lot to me. They tell me what Milu meant to the people who made them. I had far less to go on when I tried to imagine our next hundred customers.</Reflection>
-              {archive("community", "Open the family album & community shrine")}
-            </Copy>
-            <div className={s.communityGrid}>
-              <img src="/babymilu/community/lunch.jpg" alt="Milu joining lunch at a café window" loading="lazy" />
-              <img src="/babymilu/community/shrine.jpg" alt="The BabyMilu shrine, with a large plush, two smaller Milus, and purple boxes" loading="lazy" />
-              <img src="/babymilu/community/dog.jpg" alt="A dog with a blue Milu at its paws" loading="lazy" />
-              <img src="/babymilu/community/sweater.jpg" alt="Milu wearing a small brown knitted sweater" loading="lazy" />
             </div>
           </div>
         </section>
