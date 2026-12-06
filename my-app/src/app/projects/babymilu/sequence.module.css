@@ -113,7 +113,7 @@
 }
 .betaSpread .links { gap: 6px 16px; margin-top: 16px; }
 .page .betaSpread .links .textButton { margin-top: 0; }
-.betaSide { display: grid; grid-template-columns: minmax(0, .245fr) minmax(0, 1fr); gap: 8px; align-items: center; min-width: 0; }
+.betaSide { display: grid; grid-template-columns: min(33%, 33svh, 300px) minmax(0, 1fr); gap: 8px; align-items: center; min-width: 0; }
 .failures { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .failures li { padding-top: 10px; border-top: 1px solid var(--milu-border); }
 .failures span { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9e456c; }

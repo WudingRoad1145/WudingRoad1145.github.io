@@ -1,6 +1,6 @@
 .film {
   position: relative;
-  width: min(100%, 26svh, 260px);
+  width: 100%;
   aspect-ratio: 9 / 16;
   justify-self: start;
 }
@@ -39,6 +39,6 @@
 }
 
 @media (max-width: 760px) {
-  .film { width: 23%; margin-top: 44cqw; z-index: 1; }
+  .film { width: 52%; margin-top: 45cqw; z-index: 1; }
   .film .toggle { right: 2px; top: 2px; }
 }
