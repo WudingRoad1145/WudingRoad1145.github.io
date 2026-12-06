@@ -23,7 +23,7 @@ const chapters = [
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
   { id: "beta-results", label: "What did people love doing with Milu?", date: "The beta · June 2026 snapshot" },
   { id: "research", label: "Users could lie to you", date: "The beta, looking back" },
-  { id: "cloud", label: "What makes a voice reliable?", date: "Building the cloud runtime" },
+  { id: "cloud", label: "What should Milu remember?", date: "Building voice and memory" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
   { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
@@ -518,22 +518,24 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="cloud" tabIndex={-1} className={s.panel} aria-label="Building the cloud runtime: What makes a voice reliable?">
+        <section id="cloud" tabIndex={-1} className={s.panel} aria-label="Voice and memory: What should Milu remember?">
           <div className={s.spread}>
-            <Copy label="My engineering work · Cloud voice runtime" title={<>A voice needs more<br />than a model.</>}>
-              <p>With our team, I built the cloud voice runtime. Live audio needed its own state; a slow provider couldn’t be allowed to stall the conversation loop.</p>
-              <p>I separated connection-specific decoding from reusable speech detection, and moved blocking provider calls off the event loop with bounded waits.</p>
-              <Reflection>When a provider took too long, someone was holding a plush and waiting for it to answer. That’s the part of server reliability I think about now.</Reflection>
-              {archive("cloud", "Inside the cloud server")}
+            <Copy label="My engineering work · Voice and memory" title="What should Milu remember?">
+              <p>Say I tell Milu I have an exam on Friday. On Saturday, “How did it go?” might be exactly what I want to hear. But if I’ve picked it up to set an alarm, the exam can wait.</p>
+              <p>With our team, I built the cloud voice server and a separate memory worker. Between chats, the worker could draw on conversations, reminders, and Magic Camera posts to prepare a greeting for the next time someone picked up Milu.</p>
+              <Reflection>I’d test memory by listening to the next conversation. Did bringing up the exam help me do what I came for?</Reflection>
+              <div className={s.links}>
+                {archive("memory", "Inside memory & prepared greetings")}
+                {archive("cloud", "Inside the cloud server")}
+              </div>
             </Copy>
             <figure className={s.systemSketch}>
-              <span className={s.label}>Three boundaries in the voice runtime</span>
+              <span className={s.label}>From one conversation to the next</span>
               <ol>
-                <li><span>01 · Connection</span><strong>Keep audio streams separate</strong><p>Each connection owns its decoder.</p></li>
-                <li><span>02 · Utterance</span><strong>Borrow clean speech-detection state</strong><p>Lease it while speaking; reset it before reuse.</p></li>
-                <li><span>03 · Provider call</span><strong>Bound the wait</strong><p>Keep blocking work off the live event loop.</p></li>
+                <li><span>While you talk</span><strong>Keep the audio moving</strong><p>Each connection has its own audio decoder. Slow provider calls have a time limit.</p></li>
+                <li><span>Between chats</span><strong>Choose what to carry forward</strong><p>A background worker can keep a routine or an unfinished plan, link it to its source, or skip the update.</p></li>
+                <li><span>When you return</span><strong>Check the next hello</strong><p>The server can play a greeting prepared from memory if it’s recent and matches your character. Otherwise, it uses a fallback.</p></li>
               </ol>
-              <figcaption>Simplified from the implementation I worked on with our team.</figcaption>
             </figure>
           </div>
         </section>

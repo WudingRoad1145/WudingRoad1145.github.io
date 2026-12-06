@@ -91,10 +91,13 @@
 }
 
 @media (max-width: 760px) {
-  .collage { aspect-ratio: 1.15; }
-  .closed { width: 40%; left: 23%; bottom: 14%; }
-  .firstSheet { width: 26%; left: 47%; bottom: 2%; }
-  .finalSheet { width: 32%; left: 65%; bottom: 4%; }
+  .study { align-self: start; }
+  .collage { aspect-ratio: 1; }
+  .closed { width: 44%; left: 53%; bottom: 25%; }
+  .firstSheet { width: 26%; left: 54%; bottom: 8%; }
+  .finalSheet { width: 32%; left: 65%; bottom: 1%; }
+  .study .caption { width: 46%; margin-left: auto; }
+  .caption .open { margin-left: 0; }
 }
 
 @media (max-width: 359px) {
