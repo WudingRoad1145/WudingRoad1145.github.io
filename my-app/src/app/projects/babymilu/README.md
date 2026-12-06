@@ -2,6 +2,21 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 5 follow-up: six questions, including what stayed unresolved
+
+Yan approved a second editorial pass grounded in [what we learned from BabyMilu](https://thread-snow-256.notion.site/what-we-learned-from-BabyMilu-3bd2b144ff4c8054a2fcf7c51f2612f8?pvs=73). This section supersedes the editorial descriptions below; earlier notes remain as revision history.
+
+- The opening introduces six questions bundled into one product: AI companionship, physical embodiment, character affinity, proactivity, daily habit, and willingness to pay $100–200+. The final scorecard revisits them with mixed evidence and unresolved questions. It does not imply a controlled experiment, a verdict per chapter, or that all six questions were conclusively answered.
+- Fourteen chronological chapters retain the existing horizontal format, archival media, and navigation. Copy is replaced and shortened to make room for the learnings. Broken equivalences use `≠` instead of crossing out whole beliefs.
+- The character chapter distinguishes preference and attraction from recurring need. Daily frequency must fit a use case; the daily-companion examples are reflections rather than a population statistic. Community devotion remains meaningful without serving as proof of a route to broader demand.
+- Research puts responsibility on our questions and interpretation. The full notes distinguish observed beta problems and changes from what Yan would do next: reserve time to interpret data, begin with a clear intent, and retain memory that changes how the product helps. The unsupported universal “No. 1 reason people stop using most devices” battery claim is removed.
+- The hardware and production story connects manufacturing commitments to the cost of unresolved product questions. Inference cost is a lesson to account for earlier, not a newly asserted cause of the wind-down.
+- The ending retains the distinction between making something people want and helping them become who they want to be. “The path I’d test next” follows: help with one thing → earn the right to help with another → learn through shared experience → become personal. This is a revised working hypothesis, not a proven formula.
+
+Both scorecards link to the relevant chapter. A jump transfers focus to that chapter so keyboard reading continues there; the beta-to-research link uses the same behavior. Existing fragment aliases and fourteen-chapter navigation are preserved.
+
+Validation: TypeScript and the isolated production build pass. All fourteen natural chapter heights fit the desktop stage at 1280×800, 1440×900, and 1536×864. Upward wheel navigation works without an inner scrollbar. The opening and closing scorecard links reach their chapters; Enter followed by Tab stays in the destination. At 390×844 and 320×740, the ending and scorecard remain readable with no horizontal overflow; the four-step path stacks vertically. The research archive fits a 320px viewport, and Escape restores opener focus. The finished page reports no browser errors. Shorter windows retain the existing document-scrolling fallback rather than clipping content.
+
 ## December 5: what we believed, and what happened
 
 Yan asked for a work log that shows growth and leaves readers lessons, with every chapter revisiting a hypothesis. Branch `claude/babymilu-hypotheses`, based on `main` at e8f0b02.

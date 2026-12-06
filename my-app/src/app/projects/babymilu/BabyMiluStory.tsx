@@ -17,10 +17,10 @@ const StoryEvidence = dynamic(() => import("./StoryEvidence"), {
 const chapters = [
   { id: "overview", label: "How could AI be welcome?", date: "2025–2026" },
   { id: "beginning", label: "Will people want a character?", date: "July 2025" },
-  { id: "zero", label: "Can it go everywhere?", date: "August–October 2025" },
+  { id: "zero", label: "Does it belong in every day?", date: "August–October 2025" },
   { id: "factory", label: "Can we rush the factory?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
-  { id: "research", label: "What is it actually for?", date: "The beta, looking back" },
+  { id: "research", label: "Were we asking the right questions?", date: "The beta, looking back" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
   { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
@@ -33,15 +33,44 @@ const chapters = [
 // Chapters that were merged keep their old links working.
 const aliases: Record<string, string> = { forward: "ending", "app-world": "listening", shipping: "demand" };
 
+// Retrospective questions, not six independently controlled experiments.
+const hypotheses = [
+  { question: "Do people want an AI companion?", chapter: "research", status: "Mixed", note: "Attachment was real; a recurring need remained unclear." },
+  { question: "Does a physical body matter?", chapter: "zero", status: "Not isolated", note: "We never separated the body’s value from the rest." },
+  { question: "Do anime characters make people want AI more?", chapter: "beginning", status: "Partly supported", note: "Character preference ≠ a need for ongoing companionship." },
+  { question: "Does proactivity matter?", chapter: "beta", status: "Not isolated", note: "Useful reminders didn’t settle the broader question." },
+  { question: "Can it become a daily habit?", chapter: "zero", status: "Mixed", note: "Weekly value ≠ a daily habit." },
+  { question: "Will people pay $100–200+?", chapter: "demand", status: "Unresolved", note: "Interest didn’t establish repeatable demand at this price." },
+];
+
+function Scorecard({ reviewed = false, onChapter }: { reviewed?: boolean; onChapter: (id: string) => void }) {
+  return <section className={s.scorecard} data-reviewed={reviewed} aria-label={reviewed ? "Six questions, revisited" : "Six questions we bundled together"}>
+    <span className={s.scorecardLabel}>{reviewed ? "Six questions, revisited" : "Six questions, one product"}</span>
+    <ol>
+      {hypotheses.map((item, index) => <li key={item.question}>
+        <button className={s.scorecardQuestion} onClick={() => onChapter(item.chapter)}>
+          <span className={s.questionNumber} aria-hidden="true">0{index + 1}</span>
+          <span>{item.question}</span>
+          {!reviewed && <span aria-hidden="true">↗</span>}
+        </button>
+        {reviewed && <>
+          <span className={s.scorecardStatus} data-unresolved={item.status === "Not isolated" || item.status === "Unresolved"}>{item.status}</span>
+          <p className={s.scorecardNote}>{item.note}</p>
+        </>}
+      </li>)}
+    </ol>
+  </section>;
+}
+
 /** What the beta broke first (Yan's account). */
 const failures = [
   {
     title: "Milu ran out of battery.",
-    body: "A dead battery turned out to be the No. 1 reason people stop using most devices. We added battery and charging reports with reminders in the app, and redesigned the packaging into a nightstand home where Milu charges while it rests.",
+    body: "Charging data helped explain why some users went quiet. We added app reminders and redesigned the packaging into a nightstand home where Milu charges.",
   },
   {
     title: "Reminders went missing.",
-    body: "Most missed reminders came from devices that had accidentally gone offline. We added a real-time clock to the board so alarms could run offline, which opened a distributed-systems problem full of edge cases.",
+    body: "Devices went offline and missed alarms. We added a real-time clock for offline alarms, then had to work through the distributed-systems edge cases.",
   },
 ];
 
@@ -85,7 +114,7 @@ function Copy({ label, title, children }: { label: string; title: ReactNode; chi
 }
 
 type Verdict = "held" | "partly" | "wrong";
-const verdictWords: Record<Verdict, string> = { held: "Held up", partly: "Partly right", wrong: "Proved wrong" };
+const verdictWords: Record<Verdict, string> = { held: "Held up", partly: "Partly right", wrong: "Reconsidered" };
 
 /** The belief a chapter tested, with what became of it. */
 function Belief({ verdict, note, children }: { verdict: Verdict; note?: string; children: ReactNode }) {
@@ -119,6 +148,14 @@ export default function BabyMiluStory() {
     if (!el) return;
     const next = Math.max(0, Math.min(index, chapters.length - 1));
     el.scrollTo({ left: next * el.clientWidth, behavior: readingRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" as ScrollBehavior : "smooth" });
+  };
+
+  const goToQuestion = (id: string) => {
+    const index = chapters.findIndex(chapter => chapter.id === id);
+    if (index < 0) return;
+    go(index);
+    // Keep keyboard reading in the destination, not an offscreen scorecard.
+    (viewport.current?.children[index] as HTMLElement | undefined)?.focus({ preventScroll: true });
   };
 
   useEffect(() => {
@@ -326,50 +363,54 @@ export default function BabyMiluStory() {
 
       <div ref={viewport} className={s.sequence} onScroll={onScroll} onKeyDown={onKeys}
         tabIndex={0} role="region" aria-label={reading ? "BabyMilu story. Swipe sideways or use left and right arrow keys to move between chapters. Scroll the page to read." : "BabyMilu story. Scroll down or up, or use left and right arrow keys, to move between chapters."}>
-        <section id="overview" className={`${s.panel} ${s.overview}`} aria-label="The question we started with">
+        <section id="overview" tabIndex={-1} className={`${s.panel} ${s.overview}`} aria-label="The question we started with">
           <div className={s.spread}>
             <div className={s.copy}>
               <span className={s.label}>The question we started with</span>
               <h1>How could AI become a <em>welcome</em> part of someone’s day?</h1>
-              <p>My cofounder and I set out to bring AI to everyday consumers and wonder how that could help people become who they want to become. We started with bringing a character into ordinary life: a talking plush with a screen for a face, and an app.</p>
-              <p>I led interaction, full-stack engineering including hardware, and manufacturing with our team: from a GoPro inside a Kuromi to 100 hand-built beta units and shipments across 40 states.</p>
-              <p>What we believed, and what each belief ran into. One held; most didn’t.</p>
+              <p>My cofounder and I built a talking plush and an app. I led interaction, engineering, and manufacturing: from a GoPro inside a Kuromi to 100 hand-built beta units and shipments across 40 states.</p>
+              <p>Looking back, we bundled six questions into one product. When something worked—or didn’t—we couldn’t always tell which assumption was responsible.</p>
+              <Lesson>Isolate the assumption that could break the product before making it expensive to change.</Lesson>
               <span className={s.status}>Cofounder & CTO · Wound down November 2026</span>
               <div className={s.invitation}>
                 <button className={s.start} onClick={() => go(1)}>See and wonder with us <span aria-hidden="true">→</span></button>
                 <span>Milu echoes Japanese <i lang="ja-Latn">miru</i> (見る), “to see,” and Latin <i lang="la">mirari</i>, “to wonder at.”</span>
               </div>
             </div>
-            <Photo file="hero.webp" alt="Two finished BabyMilu plush companions, one white and one blue" caption="The finished Milus. This story begins with something much less polished." eager />
+            <div className={s.openingQuestions}>
+              <img className={s.openingPhoto} src="/babymilu/hero.webp" alt="Two finished BabyMilu plush companions, one white and one blue" />
+              <Scorecard onChapter={goToQuestion} />
+            </div>
           </div>
         </section>
 
-        <section id="beginning" className={s.panel} aria-label="July 2025: Will people want a character?">
+        <section id="beginning" tabIndex={-1} className={s.panel} aria-label="July 2025: Will people want a character?">
           <div className={s.spread}>
             <Copy label="July 2025 · Will people want a character?" title={<>A GoPro. A Kuromi.<br />A question.</>}>
-              <Belief verdict="held" note="It held to the end: people preferred an assistant with a character.">People want a character, not a bland agent. A familiar one gives a reminder weight.</Belief>
-              <p>I’d seen friends follow a reminder from me because they didn’t want to let me down. So we put my GoPro inside a Kuromi, simulated the face, and interviewed strangers in Japantown. Our character-alarm TikToks, posted despite the cringe, brought our first backers.</p>
-              <Lesson>Fake it before you build it. A GoPro in a Kuromi tested the invitation before I wrote any firmware.</Lesson>
+              <Belief verdict="partly" note="Attraction didn’t establish a recurring need.">People would come for the cuteness and stay for the personal AI.</Belief>
+              <p>We put my GoPro inside a Kuromi, simulated the face, and interviewed strangers in Japantown. Our character-alarm TikToks brought our first backers before I wrote firmware.</p>
+              <p>People we heard from preferred a character. But “I love Gojo” ≠ needing him in my life. They could want stories; we were building an assistant.</p>
+              <Lesson>The prototype tested attraction. We still needed to find a job in someone’s day.</Lesson>
               {archive("tiktok", "Watch the early TikToks")}
             </Copy>
             <Photo file="prototype.webp" alt="A dismantled Kuromi plush with a GoPro fitted into its face" caption="July 2025 · The animation was simulated. The GoPro was mine." />
           </div>
         </section>
 
-        <section id="zero" className={s.panel} aria-label="August to October 2025: Can it go everywhere?">
+        <section id="zero" tabIndex={-1} className={s.panel} aria-label="August to October 2025: Does it belong in every day?">
           <div className={s.spread}>
-            <Copy label="August–October 2025 · Can it go everywhere with you?" title={<>The shape changed<br />when making got real.</>}>
-              <Belief verdict="partly" note="Seeing it often mattered, but its real home turned out to be the nightstand.">Bonding comes from frequency (陪伴经济). A Labubu-sized Milu you carry everywhere gets seen all day.</Belief>
-              <p>I had never developed production hardware. I carried a huge backpack through Shenzhen, learning from vendors and mechanical collaborators.</p>
-              <p>That size squeezed everything. The oval face became round for the mold, and the first interior was too small and ran hot. For the finish, I looked to cosmetics, not alarm clocks.</p>
-              <Lesson>Design for where people will actually keep it.</Lesson>
+            <Copy label="August–October 2025 · Does it belong in every day?" title={<>Small enough to carry.<br />A reason to return?</>}>
+              <Belief verdict="partly">A small body, carried everywhere, would turn frequency into a bond (陪伴经济).</Belief>
+              <p>In Shenzhen, that size squeezed everything. The oval face became round for the mold; the first interior ran hot. We were designing for constant presence before understanding the routine.</p>
+              <p>Looking back: a better weekly product ≠ a daily one. A 饭搭子 (meal buddy) or 学习搭子 (study partner) shares an activity. What activity earned Milu that place?</p>
+              <Lesson>Daily interaction is a tax. Companionship grows through experiences worth sharing.</Lesson>
               <div className={s.links}>{archive("prototypes", "The prototypes & the first time it spoke")}{archive("materials", "My material and color references")}</div>
             </Copy>
             <Photo file="proto-three-dvts.webp" alt="Three design-validation prototypes with a rectangular, oval, and circular enclosure" caption="Three early enclosures, side by side. The mold decided the shape." />
           </div>
         </section>
 
-        <section id="factory" className={`${s.panel} ${s.dark}`} aria-label="October to November 2025: Can we rush the factory?">
+        <section id="factory" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="October to November 2025: Can we rush the factory?">
           <div className={s.spread}>
             <Copy label="October–November 2025 · Can we rush the factory?" title={<>Our first sample<br />had a very big butt.</>}>
               <Belief verdict="wrong">The factory could make our first units fast enough for a beta.</Belief>
@@ -385,15 +426,16 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="beta" className={s.panel} aria-label="Late 2025 to early 2026: How fast can we learn?">
+        <section id="beta" tabIndex={-1} className={s.panel} aria-label="Late 2025 to early 2026: How fast can we learn?">
           <div className={s.spread}>
             <Copy label="Late 2025–early 2026 · How fast can we learn?" title={<>Through my<br />own hands.</>}>
               <Belief verdict="partly" note="Speed found our failures fast. It never asked what Milu was for.">Iteration speed is everything: build, ship, listen, and change, every week.</Belief>
-              <p>Print the parts, assemble the boards, connect the sensors, then test each device with our voice server and app. We shipped a hundred beta units in about two months, while I supported people through calls and Discord.</p>
-              <Lesson>Speed only helps when it’s pointed at the right question. We were too busy delivering to ask the most important one: what do people actually use Milu for?</Lesson>
+              <p>Print, assemble, connect, test. We shipped a hundred beta units in about two months while I supported people through calls and Discord.</p>
+              <p>Hardware, firmware, cloud, AI, app, brand, manufacturing, logistics. Keeping everything moving left too little time to ask what mattered.</p>
+              <Lesson>Speed only helps when it’s pointed at the right question: what do people actually use Milu for?</Lesson>
               <div className={s.links}>
                 {archive("beta", "More from the beta workbench")}
-                <button className={s.textButton} onClick={() => go(chapters.findIndex(({ id }) => id === "research"))}>Next: your users would lie to you →</button>
+                <button className={s.textButton} onClick={() => goToQuestion("research")}>What were we learning? →</button>
               </div>
             </Copy>
             <div className={s.betaSide}>
@@ -409,17 +451,17 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="research" className={s.panel} aria-label="Looking back at the beta: What is it actually for?">
+        <section id="research" tabIndex={-1} className={s.panel} aria-label="Looking back at the beta: Were we asking the right questions?">
           <div className={s.spread}>
-            <Copy label="The beta, looking back · What is Milu actually for?" title={<>Your users<br />would lie to you.</>}>
-              <Belief verdict="wrong">If we asked people what they wanted, they would tell us.</Belief>
-              <p>Not on purpose. Our Discord was loud, loving, and full of requests, but what people did kept telling a different story. This is how I’d run research now:</p>
+            <Copy label="The beta, looking back · What is Milu actually for?" title={<>Were we asking<br />the right questions?</>}>
+              <Belief verdict="wrong">Asking what people wanted would tell us what to build.</Belief>
+              <p>Our Discord was loving and full of requests. Making sense of what people did took far more work than collecting their words. This is how I’d run research now:</p>
               <ol className={s.rules}>
-                <li><strong>Ask about yesterday, not someday.</strong> One person’s real morning showed us where Milu belonged.</li>
-                <li><strong>Watch what people do,</strong> not what they say they’ll do.</li>
-                <li><strong>Instrument the product.</strong> Charging data told us why some people stopped.</li>
-                <li><strong>Affection isn’t usage.</strong> People can love Milu and still not need it every day.</li>
-                <li><strong>Keep one question above the roadmap:</strong> what do people actually use it for?</li>
+                <li><strong>Ask about yesterday.</strong> Start with a real routine.</li>
+                <li><strong>Watch behavior.</strong> Affection ≠ daily use.</li>
+                <li><strong>Instrument a question.</strong> Collect data that can change a decision.</li>
+                <li><strong>Budget time to make sense of it.</strong> Collection is only the start.</li>
+                <li><strong>Protect one question:</strong> what is Milu actually for?</li>
               </ol>
               {archive("research", "Read my full notes on user research")}
             </Copy>
@@ -435,7 +477,7 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="workshop" className={`${s.panel} ${s.dark}`} aria-label="February 2026: Is working the same as ready?">
+        <section id="workshop" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="February 2026: Is working the same as ready?">
           <div className={s.spread}>
             <Copy label="February 2026 · Is working the same as ready?" title={<>A working prototype<br />was only a beginning.</>}>
               <Belief verdict="wrong">A working prototype is most of the way to a product.</Belief>
@@ -448,7 +490,7 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="cad" className={s.panel} aria-label="April to May 2026: Can soft and hard be designed apart?">
+        <section id="cad" tabIndex={-1} className={s.panel} aria-label="April to May 2026: Can soft and hard be designed apart?">
           <div className={s.spread}>
             <Copy label="April–May 2026 · Can soft and hard be designed apart?" title={<>The little<br />carrying loop.</>}>
               <Belief verdict="wrong">The soft body and the hard core could be designed separately.</Belief>
@@ -464,12 +506,13 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="production" className={s.panel} aria-label="June 2026: Can one become many?">
+        <section id="production" tabIndex={-1} className={s.panel} aria-label="June 2026: Can one become many?">
           <div className={s.spread}>
             <Copy label="June 2026 · Can one become many?" title={<>A product<br />in a box.</>}>
-              <p>Eventually the parts, software, fabric, assembly, and inspection came together in a production run.</p>
+              <Belief verdict="wrong">We could scale the body while still discovering the value inside it.</Belief>
               <p>The first time I saw the finished product in its box, I pretty much cried. “Our baby is ready to see the world.”</p>
-              <Lesson>What looked like one little companion contained the work of a lot of people.</Lesson>
+              <p>Looking back, we scaled the container too early. Manufacturing, inventory, certification, and price locked in before we had found the recurring experience.</p>
+              <Lesson>Hardware shrinks your margin for error—including which experiments you can afford to run next.</Lesson>
               <div className={s.links}>{archive("production", "More photographs & films from production")}{archive("credits", "Meet the people who made it possible")}</div>
             </Copy>
             <div className={s.photoPair}>
@@ -479,13 +522,13 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="community" className={`${s.panel} ${s.family}`} aria-label="Life with Milu: Will they make it theirs?">
+        <section id="community" tabIndex={-1} className={`${s.panel} ${s.family}`} aria-label="Life with Milu: Will they make it theirs?">
           <div className={s.spread}>
             <Copy label="Life with Milu · Will they make it theirs?" title={<>You made<br />room for Milu.</>}>
-              <Belief verdict="held">Milu should be an act of self-expression, something people make their own.</Belief>
+              <Belief verdict="held" note="For some people. We hadn’t found how that devotion would extend to more.">People would make Milu their own.</Belief>
               <p>At lunch. Beside a dog. In a little sweater someone found just for him. People made a world around Milu that we could never have designed on our own.</p>
-              <p>Your patience, inventions, bug reports, and excitement shaped the next version. Being loved didn’t excuse the things that broke; it made fixing them matter more.</p>
-              <Lesson>Leave room for people to make it theirs. They’ll design the parts you can’t.</Lesson>
+              <p>Your patience, inventions, and bug reports shaped the next version. Thank you. These were our most devoted users; their experience wasn’t everyone’s.</p>
+              <Lesson>Depth of love ≠ a path to growth. Both deserved our attention.</Lesson>
               {archive("community", "Open the family album & community shrine")}
             </Copy>
             <div className={s.communityGrid}>
@@ -497,13 +540,13 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="listening" className={s.panel} aria-label="Spring to summer 2026: How much can we ask of people?">
+        <section id="listening" tabIndex={-1} className={s.panel} aria-label="Spring to summer 2026: How much can we ask of people?">
           <div className={s.spread}>
-            <Copy label="Spring–summer 2026 · How much can we ask of people?" title={<>Getting to know you<br />shouldn’t be homework.</>}>
-              <Belief verdict="wrong">To really help, Milu should ask people to log the little details of their day.</Belief>
-              <p>The small moments mattered: how you wake up can shape your whole day. But logging your life so Milu had enough context was too taxing.</p>
-              <p>So we made it a game. Magic Camera brought your character into your photos. Cosmic Draw gave Milu a daily draw, a new chance to get to know you, the way you get to know a good friend. Our app’s daily active users soared.</p>
-              <Lesson>Every question you ask costs people something; make sharing feel like play. It worked almost too well, and that led to our hardest question.</Lesson>
+            <Copy label="Spring–summer 2026 · How much can we ask of people?" title={<>More context.<br />Better help?</>}>
+              <Belief verdict="wrong">If Milu knew enough about someone, it would know how to help.</Belief>
+              <p>We carried phone habits into a companion: people still set reminders in the app. Then we asked for more context. Magic Camera and Cosmic Draw made sharing playful, and daily active use grew.</p>
+              <p>But we accumulated an insane amount of conversation data that led nowhere. More context ≠ clearer intent.</p>
+              <Lesson>Start with what someone wants help doing. Memory matters when it changes what the product does.</Lesson>
             </Copy>
             <div className={s.appScreens}>
               <figure className={s.photo}>
@@ -522,11 +565,11 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="demand" className={s.panel} aria-label="August 2026: Will they pay?">
+        <section id="demand" tabIndex={-1} className={s.panel} aria-label="August 2026: Will they pay?">
           <div className={s.spread}>
             <Copy label="August 2026 · Will they pay?" title={<>Affection was real.<br />Demand was<br />a different question.</>}>
               <Belief verdict="wrong">Affection and attention would turn into demand.</Belief>
-              <p>At Anime NYC, by my count, about 5,000 people walked past our booth. Fewer than ten seriously considered buying; fewer than thirty wanted to try the app. The self-care companion we set out to build had too small a market.</p>
+              <p>At Anime NYC, by my count, about 5,000 people passed our booth. Fewer than ten seriously considered buying; fewer than thirty wanted to try the app. That challenged our confidence in demand; it didn’t isolate price, audience, or the offer.</p>
               <p>When the hardware couldn’t carry another funding round, I still insisted we ship every unit we had promised: ten at a time, in my orange duffel, from our attic to USPS.</p>
               <Lesson>Test whether people will pay early, with money, not likes.</Lesson>
             </Copy>
@@ -547,46 +590,54 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="fork" className={`${s.panel} ${s.dark}`} aria-label="Late 2026: Should we chase a bigger market?">
+        <section id="fork" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="Late 2026: Should we chase a bigger market?">
           <div className={s.spread}>
             <Copy label="Late 2026 · Should we chase a bigger market?" title={<>Where wanting and<br />helping pulled apart.</>}>
               <Belief verdict="wrong">Growing the business and helping people would point the same way.</Belief>
-              <p>Our original design had too small a market. To succeed as a business, we’d have to gamify further, and we tried with an app-only version. The daily draw had shown how well a game brings people back.</p>
-              <p>Followed to the end, the bigger market led to AI entertainment: one more product built to absorb people’s attention. We didn’t believe in building that.</p>
-              <p>So we stopped here, and kept BabyMilu where it started: a physical companion that grounds you in your day and nudges you toward a better self.</p>
-              <Lesson>Decide what you won’t build before the numbers ask you to.</Lesson>
+              <p>We hadn’t found enough demand for our original design. We tried an app-only version; the daily draw had shown how games could bring people back.</p>
+              <p>The direction we saw led toward AI entertainment and more time in the product. We chose to stop rather than keep building toward that.</p>
+              <p>Next time, I’d account for inference cost from day one. It shapes which behaviors we can afford to encourage.</p>
+              <Lesson>Choose which behaviors are worth encouraging before optimizing their frequency.</Lesson>
             </Copy>
             <div className={s.fork}>
-              <p className={s.forkStart}><span>Where we stood</span>The original design: loved, with a small market.</p>
+              <p className={s.forkStart}><span>Where we stood</span>Loved by some. Repeatable demand still unresolved.</p>
               <span className={s.forkSplit} aria-hidden="true" />
               <div className={s.forkPaths}>
                 <div className={s.forkAway}>
-                  <span>The bigger market</span>
+                  <span>The direction we explored</span>
                   <strong>Gamify further</strong>
                   <em>We tried: an app-only version.</em>
                   <strong className={s.notTaken}>AI entertainment</strong>
-                  <em>Another attention absorber. We stopped before this.</em>
+                  <em>More time in the product. We stopped here.</em>
                 </div>
                 <div className={s.forkHome}>
                   <span>Where we started</span>
-                  <strong>A physical companion that grounds you in your day</strong>
-                  <em>We chose this, and stopped the company here.</em>
+                  <strong>Help people in their lives beyond the product</strong>
+                  <em>The aim we kept. The company we wound down.</em>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="ending" className={`${s.panel} ${s.ending}`} aria-label="November 2026: What do we owe them?">
+        <section id="ending" tabIndex={-1} className={`${s.panel} ${s.ending}`} aria-label="November 2026: What do we owe them?">
           <div className={s.spread}>
-            <Copy label="November 2026 · What do we owe them?" title={<>What do we owe people who welcome our AI into their lives?</>}>
-              <p>Once people welcomed Milu into their routines, a missed reminder or an unreliable voice became personal. Their affection made me more accountable for what we were asking them to trust.</p>
-              <p>Lora and I wound BabyMilu down in November 2026. We shipped the hardware we had promised, and we’re gradually open-sourcing the project so BabyMilu can keep serving the people who need it. Thank you to everyone who believed in us.</p>
-            </Copy>
+            <div className={`${s.copy} ${s.closingQuestions}`}>
+              <span className={s.label}>November 2026 · Looking back</span>
+              <h2>What we learned.<br />What’s still open.</h2>
+              <Scorecard reviewed onChapter={goToQuestion} />
+            </div>
             <div className={s.reflection}>
-              <p>One belief held from start to finish: people want a character, not a bland agent. Most of our other beliefs broke, and each break taught me something. What stays with me is a belief I hold more firmly than ever:</p>
+              <span className={s.label}>What do we owe the people who welcomed Milu?</span>
+              <p>Lora and I wound down in November 2026. We shipped the promised hardware and are gradually open-sourcing the work. Thank you to everyone who helped make Milu real.</p>
               <blockquote className={s.lesson}><p>Making something people want is not the same as making something that helps them become who they want to be.</p></blockquote>
-              <p>As a builder and a dream maker, I see a harder responsibility: to question what we guide people to want, and to check whether what we build serves their lives beyond the product.</p>
+              <span className={s.pathLabel}>The path I’d test next</span>
+              <ol className={s.personalPath} aria-label="The path I’d test next toward personal AI">
+                <li>Help with one thing</li>
+                <li>Earn the right to help with another</li>
+                <li>Learn through shared experience</li>
+                <li>Become personal</li>
+              </ol>
               <Link href="/projects">Back to the collection of questions</Link>
             </div>
           </div>
