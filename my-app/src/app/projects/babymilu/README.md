@@ -2,6 +2,82 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 5 follow-up: Milu’s industrial design and beta results
+
+The browser tab is titled **Milu**. The opening heading asks “How could AI become a welcome part of someone’s day?” The opening invites readers into the story. The short retrospective is accessible from the ending. Chapters pair the original assumption with observations and first-person reflections.
+
+The `#beginning` chapter traces the first character hypothesis to the friend who followed Yan’s reminders. It credits Lora for the animated face shown on Yan’s GoPro and describes the Japantown interviews and TikToks that followed.
+
+The `#zero` playground shows Yan’s white oval (“My concept”), the plush form, the orange-rimmed DVT model, and the final assembly together. The production enclosure uses six mold-confirmation parts in their assembled positions. The following `#factory` chapter pairs the October 28 first plush sample with the finished plush’s 360° film so readers can compare their proportions.
+
+Six cosmetic packaging references from Yan’s beauty-store photos appear beside the CAD studies in the same workbench. The photo strip opens the draggable material board in place. Yan’s account of Rare Beauty’s matte dusty rose and the thumb-shaped dent in a Glossier bottle explains the color and feel she wanted for Milu.
+
+The `#beta` chapter opens with the battery and missed-alarm failures. The assembly film sits to the left of the unfolded nightstand home. The closed box overlaps the room, with Tammy Chen’s and Carnia’s design sheets layered in front. “View packaging” opens the four images individually at a larger size.
+
+The next chapter, `#beta-results`, asks what people loved doing with Milu. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
+
+## December 5 follow-up: a larger product opening
+
+The opening leads with a large, uncropped photograph of the finished plush companions beside the introduction. The opening six-question list and “Six questions, one product” paragraph are removed. The concluding scorecard and optional short retrospective remain. This supersedes earlier notes about scorecards at both ends. On mobile, the product photo uses its full available width and original proportions.
+
+Validation: TypeScript and the isolated production build pass. All sixteen chapters still fit the desktop stage at 1451×791 and 1280×800 without an inner scrollbar. The opening photo remains uncropped at 390×844 and 320×740, with no horizontal page overflow.
+
+## December 5 follow-up: corrected evidence, evaluation, and engineering
+
+The `#cloud` chapter follows Milu’s voice and memory across conversations, from streaming audio to selecting sourced memories and checking a prepared greeting. The exam example illustrates a design question. The chapter links to the technical details of both systems. “How much can we ask of people?” revisits memory from the product side, and the evaluation chapter credits Lora’s work.
+
+- The June 2026 memo supersedes the pitch deck’s unlabeled retention figures. Plush D30 is 79.4% rolling (77/97) versus 22.7% exact-day (22/97); D7 is 86% rolling versus 25% exact-day (both out of 100). The main chapter dates and labels its beta snapshot. The optional table preserves app and plush definitions and denominators. App data also covers beta users only. The memo does not specify the qualifying event, day-zero rule, or query cutoff; these are not presented as a controlled test of the body or proof of daily use.
+- Demand is acknowledged: the December 20, 2025 preorder batch of 100 at $129 sold out in 21 minutes. The payment scorecard supports early buyers at $129 while leaving broader demand and $200+ unresolved. Three batches total 238 preordered units; 13 subsequent payments were separate $29 deposits. Tipping was unavailable in the sellout batch. April’s tipping figure is 32/79 buyers (40.5%, median $25). The vending experiment records 40 orders at $32.11 average order value, not 40 unique repeat buyers. No preorder totals are described as shipments.
+- June 3–9 engagement is confined to that window. Four is the median count of configured reminders and alarms, not successful interventions. Offline timing motivated the RTC change; delivery and usefulness remained separate questions. The unsupported two-month duration for all 100 beta shipments is removed because the memo shows staggered cohorts.
+- Lora (Lanruo Xie) receives explicit evaluation-design credit in the chapter, detail view, and credits. Human annotations were made before revealing model or peer judgments. A documented comparison across 351 turns and seven rounds improved its combined score while the assistant-like-behavior score worsened. The active judge was not calibrated against human labels. This is a score-level finding, not a demonstrated change in user experience. The memory usage scenarios were designed but had not yet been run.
+- Yan’s cloud and memory contributions are described with team credit: connection-specific decoding, leased/reset speech-detection state, bounded blocking provider work, selective background memory, source references, and prepared greetings with runtime checks/fallback. Diagrams are simplified reconstructions of implementation. They do not assert latency gains, unlimited capacity, or validated user benefit.
+
+Evidence comes from Yan’s supplied June memo and the historical evaluation, voice-server, and backend implementation reviewed locally. Private document/repository URLs and participant conversations are not published. The current summary replaces “affection as demand” with the unresolved reach beyond early buyers. The ending retains the four-step path toward personal AI.
+
+Validation: TypeScript and the isolated production build pass. All sixteen natural chapter heights fit the desktop stage at 1451×791, 1280×800, and 1440×900, with no inner vertical scrollbar. At 390×844 and 320×740, the main content, metrics table, and technical views have no horizontal overflow. All four new evidence views load; Close/Escape restore opener focus. Wheel navigation crosses the new cloud chapter in both directions. The scorecards, summary, credits, and new chapter links are checked in the browser. No browser errors are reported.
+
+## December 5 follow-up: the original ambition and a short version
+
+The opening now uses Yan’s description of the aim: bring AI to everyday consumers and explore how it could help people become who they want to be. It identifies her scope as interaction, full-stack engineering including hardware, and manufacturing with the team.
+
+“What we got wrong · the short version” opens an optional four-point retrospective from the introduction. It covers bundled hypotheses, affection versus demand, context before intent, and premature manufacturing commitments. Each point includes a next-time practice and a link into the existing story. The six-question scorecard still records what remains known or unresolved; the summary describes mistakes in how the team learned and committed. The chronological sequence remains fourteen chapters.
+
+The summary replaces the opening’s standalone lesson rather than adding another mandatory chapter. It reuses the archive dialog: Escape and Close return focus to the opener, while a chapter link closes the dialog and transfers focus to the destination chapter. Summary points use two columns on desktop and one on phones. The opening’s heading and spacing adapt on 801–900px-tall laptops without shrinking body text or reintroducing an inner scrollbar.
+
+Validation: TypeScript and the isolated production build pass. All fourteen chapters fit at 1451×791, 1280×800, 1440×900, and 1536×864. All four summary links reach and focus their chapters; Tab continues within the destination. Escape restores the opener. At 390×844 and 320×740 the summary has no horizontal overflow, and the last chapter link remains accessible.
+
+## December 5 follow-up: six questions, including what stayed unresolved
+
+Yan approved a second editorial pass grounded in her BabyMilu learning notes. This section supersedes the editorial descriptions below; earlier notes remain as revision history.
+
+- The opening introduces six questions bundled into one product: AI companionship, physical embodiment, character affinity, proactivity, daily habit, and willingness to pay $100–200+. The final scorecard revisits them with mixed evidence and unresolved questions. It does not imply a controlled experiment, a verdict per chapter, or that all six questions were conclusively answered.
+- Fourteen chronological chapters retain the existing horizontal format, archival media, and navigation. Copy is replaced and shortened to make room for the learnings. Broken equivalences use `≠` instead of crossing out whole beliefs.
+- The character chapter distinguishes preference and attraction from recurring need. Daily frequency must fit a use case; the daily-companion examples are reflections rather than a population statistic. Community devotion remains meaningful without serving as proof of a route to broader demand.
+- Research puts responsibility on our questions and interpretation. The full notes distinguish observed beta problems and changes from what Yan would do next: reserve time to interpret data, begin with a clear intent, and retain memory that changes how the product helps. The unsupported universal “No. 1 reason people stop using most devices” battery claim is removed.
+- The hardware and production story connects manufacturing commitments to the cost of unresolved product questions. Inference cost is a lesson to account for earlier, not a newly asserted cause of the wind-down.
+- The ending retains the distinction between making something people want and helping them become who they want to be. “The path I’d test next” follows: help with one thing → earn the right to help with another → learn through shared experience → become personal. This is a revised working hypothesis, not a proven formula.
+
+Both scorecards link to the relevant chapter. A jump transfers focus to that chapter so keyboard reading continues there; the beta-to-research link uses the same behavior. Existing fragment aliases and fourteen-chapter navigation are preserved.
+
+Validation: TypeScript and the isolated production build pass. All fourteen natural chapter heights fit the desktop stage at 1280×800, 1440×900, and 1536×864. Upward wheel navigation works without an inner scrollbar. The opening and closing scorecard links reach their chapters; Enter followed by Tab stays in the destination. At 390×844 and 320×740, the ending and scorecard remain readable with no horizontal overflow; the four-step path stacks vertically. The research archive fits a 320px viewport, and Escape restores opener focus. The finished page reports no browser errors. Shorter windows retain the existing document-scrolling fallback rather than clipping content.
+
+## December 5: what we believed, and what happened
+
+Yan asked for a work log that shows growth and leaves readers lessons, with every chapter revisiting a hypothesis. Branch `claude/babymilu-hypotheses`, based on `main` at e8f0b02.
+
+- **Chapter tabs are questions** ("Will people want a character?", "Can we rush the factory?", "Will they pay?"...). Old links still work: `#app-world` opens "How much can we ask of people?", `#shipping` opens "Will they pay?", and `#forward` opens the ending.
+- **Each chapter tests a belief.** `Belief` shows what we believed, with a status (Held up / Partly right / Proved wrong; wrong beliefs are struck through), and `Lesson` closes the chapter with "What I learned". "One into many" is a milestone and has a lesson but no belief.
+- **Beliefs from Yan (December 5):** characters over bland agents held to the end; Labubu-sized, carry-everywhere bonding through frequency (陪伴经济); manufacturing runs on wall-clock time, so the beta was hand-made; iteration speed was the beta's one bet, and it crowded out the question of what people use Milu for; asking people to log their day was too taxing, so Magic Camera and Cosmic Draw made it a game, and the daily draw drove very high app DAU; the bigger market pointed toward gamification and AI entertainment, so BabyMilu stopped and stays a physical companion.
+- **Beliefs drafted for chapters Yan has not reviewed yet:** "a working prototype is most of the way to a product", "soft and hard could be designed separately", "affection and attention would turn into demand", "growing the business and helping people would point the same way", and the nightstand note on the carry-everywhere belief (from Yan's "nightstand discovery").
+- **New chapter, "Your users would lie to you"** (after the beta): the four beta observations from the December 1 version, plus charging data, and five research rules. "Read my full notes on user research" opens a longer reflection (`StoryEvidence` kind `research`).
+- **New chapter, "Should we chase a bigger market?"**: where wanting and helping pulled apart (the app-only version, AI entertainment, and the decision to stop), with a fork diagram.
+- **Beta failures** (Yan): devices running out of battery (battery and charging reports, app reminders, packaging redesigned as a nightstand home that charges Milu) and missed reminders from devices that had gone offline (a real-time clock on the board, then a distributed-systems problem).
+- **Merged:** "Ten at a time" into "Will they pay?" (the orange duffel now illustrates shipping every promised unit; the old copy called these beta units) and "A little home" into "How much can we ask of people?" (the home-room screenshot is no longer on the page).
+- **Removed hedges:** "not a record of that exact first-box moment", "one experiment, not proof of understanding", "not a measured conversion funnel" (now "by my count"), and "an early working belief, reconsidered…".
+- **Credit:** the opening says "my cofounder and I" (Yan's wording, December 5); Lora is named in the wind-down ("Lora and I") and in the credits as Lanruo Xie, cofounder and CEO. Shared beliefs say "we", Yan's own calls say "I".
+- **Opening copy (Yan, December 5):** "My cofounder and I set out to bring AI to everyday consumers and wonder how that could help people become who they want to become…" and "I led interaction, full-stack engineering including hardware, and manufacturing with our team…".
+- **Fit:** every chapter fits one screen at 1440×900, 1536×864, and 1280×800 (the page previously switched to scrolling at 1536×864).
+
 ## December 4: production and the later app
 
 The production chapter now leads with Yan’s full-frame photograph of Milus across the workshop table. An on-demand production archive contains both original photographs and three full-length, click-to-play films. Four supplied MP4s contain three distinct clips: the two 7277 files have identical video and audio payloads. Photos lack capture metadata and video day tags conflict, so captions do not assert a precise capture date or invent assembly/testing steps. See [production provenance](../../../../public/babymilu/production/README.md).
@@ -95,7 +171,8 @@ Added Yan’s three supplied films beside the hand-built beta story. The 17-seco
 - `IMG_1435.MOV` → `beta-assembly-closeup.mp4` (about 1.2 MB).
 - `IMG_1436.MOV` → `beta-workbench.mp4` (about 1.2 MB).
 - Browser copies use portrait 720×1280 H.264/AAC MP4, with fast-start metadata and JPEG posters. The two iPhone HDR clips were converted to SDR BT.709 with AVFoundation before compression. Original files remain untouched.
-- `PlayOnDemandClip` renders only a poster and accessible Play button initially. The video element and source are mounted after that button is activated; opening the gallery alone does not load the two new videos. Native controls support pause, seeking, and fullscreen. Closing the disclosure unmounts its players.
+- On the main chapter, the assembly film loops silently while visible. A play/pause button gives the reader control, and reduced-motion or data-saving preferences start it paused. Opening an archive pauses the inline film.
+- In the workbench archive, `PlayOnDemandClip` mounts each video on request. Native controls support pause, seeking, and fullscreen. Closing the archive unmounts its players.
 
 Validation: TypeScript and the isolated production build pass (image-optimization warnings only). Browser checks confirmed each new film decodes and plays, no beta video sources exist before activation, and closing the gallery removes its players. Mobile layout has no horizontal overflow.
 
@@ -284,11 +361,11 @@ The [requested Website v3 canvas](https://www.figma.com/design/zpqkQTMVaesnnxu3R
 
 The three scenes are tied to ordinary document scrolling, with direct scene buttons and a skip-to-story link. Only the selected video plays, films pause offscreen, and the pause preference persists across scenes. Reduced motion renders still images and disables animated scrolling. Films are silent; no soundtrack starts automatically. The train and garden scenes illustrate the historical product invitation and are not documentary footage or claimed user research.
 
-The original daily-life sequence and documentary chapters remain. The factory chapter uses a darker background as a visual transition into the making process. Existing dates, evidence qualifications, and Tammy Chen’s app-design credit are preserved.
+The original daily-life sequence and documentary chapters remain. The factory chapter uses the same warm beige background as the surrounding chapters. Existing dates, evidence qualifications, and Tammy Chen’s app-design credit are preserved.
 
 ## Team and supporter credits
 
-The footer lists Lanruo Xie first as Cofounder & CEO, then Yán Fēng as Cofounder & CTO, Tammy Chen for App design, Jackson Xie for Engineering, and Blossom Okonkwo for Marketing
+“Made together” lists Lanruo Xie first as Cofounder & CEO, then Yán Fēng as Cofounder & CTO, Tammy Chen for app and first packaging design, Carnia for the final nightstand packaging, Jackson Xie for engineering, and Blossom Okonkwo for marketing.
 The supporter thank-you names Gopal, Evan, Lizz, Joy, Miffy, Jiayue, Aaron, Anwei, Charlotte, David, and Elaina as supplied by Yan
 The display name follows the homepage’s family-name-first order consistently
 

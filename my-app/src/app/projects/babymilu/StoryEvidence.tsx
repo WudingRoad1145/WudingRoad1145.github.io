@@ -2,27 +2,30 @@
 
 import { useRef } from "react";
 import CadViewer from "./CadViewer";
-import MoodBoard from "./MoodBoard";
 import CinemaOpening from "./CinemaOpening";
 import BuildFilms, { Clip } from "./BuildFilms";
 import PlayOnDemandClip from "./PlayOnDemandClip";
+import { PackagingDetails } from "./PackagingStudy";
 import Community from "./Community";
 import TikTokVideos from "./TikTokVideos";
 import EnclosurePhoto from "./EnclosurePhoto";
+import LearningEvidence, { type LearningEvidenceKind } from "./LearningEvidence";
 import s from "./story.module.css";
 import d from "./edit.module.css";
 
 export type EvidenceKind =
+  | LearningEvidenceKind
   | "tiktok"
   | "prototypes"
-  | "materials"
   | "beta"
+  | "packaging"
   | "factory"
   | "production"
   | "cad"
   | "community"
   | "website"
-  | "credits";
+  | "credits"
+  | "research";
 
 const asset = (name: string) => `/babymilu/${name}`;
 
@@ -106,7 +109,7 @@ const lineage = [
     image: "proto-three-dvts.webp", w: 1050, h: 1400,
     date: "The decision",
     question: "Round, not oval",
-    note: "Our first three DVTs, side by side. I realized how hard the mold would be for an irregular shape, so the face became a circle.",
+    note: "Three early enclosures side by side, including my oval prototype.",
     alt: "Three enclosures side by side on a desk: a white dev-kit device, a lavender printed oval shell, and a white printed round shell",
   },
   {
@@ -158,6 +161,11 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
   };
 
   switch (kind) {
+    case "metrics":
+    case "evaluation":
+    case "cloud":
+    case "memory":
+      return <LearningEvidence kind={kind} />;
     case "tiktok":
       return <TikTokVideos />;
     case "prototypes":
@@ -175,12 +183,12 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
           <Clip src="/babymilu/build/app-online.mp4" poster="/babymilu/build/app-online.jpg" label="The BabyMilu app connecting to the device and choosing a character" title="The first app connection" meta="October 21, 2025 · Sped up 1.5×" />
         </div>
       </>;
-    case "materials":
-      return <MoodBoard />;
+    case "packaging":
+      return <PackagingDetails />;
     case "beta":
       return <>
         <div className={d.betaClips}>
-          <PlayOnDemandClip name="beta-assembly-timelapse" title="A weekend making beta Milus" caption="One long assembly session, sped up · 17 seconds." alt="Assembling BabyMilu beta units at a worktable, with blue plushes waiting beside the parts" />
+          <PlayOnDemandClip name="beta-assembly-timelapse" title="A weekend making beta Milus" alt="Assembling BabyMilu beta units at a worktable, with blue plushes waiting beside the parts" />
           <PlayOnDemandClip name="beta-assembly-closeup" title="Working on the electronic core" caption="Working on the electronic core · 8 seconds." alt="Hands working on the electronics inside a BabyMilu enclosure" />
           <PlayOnDemandClip name="beta-workbench" title="Parts, plushes, and a very full table" caption="Parts, plushes, and a very full table · 6 seconds." alt="Blue plushes, printed enclosures, tools, and partly assembled BabyMilus on the worktable" />
         </div>
@@ -208,7 +216,7 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
               <div><dt>Screw tightness</dt><dd>How tight should every screw be?</dd></div>
               <div><dt>Drop testing</dt><dd>How far could Milu fall and still survive?</dd></div>
               <div><dt>Button life</dt><dd>How many presses could a button take and still feel crisp?</dd></div>
-              <div><dt>Child safety</dt><dd>We designed for adults, but children were drawn to Milu too. That had to shape our safety testing.</dd></div>
+              <div><dt>Child safety</dt><dd>We never sold to children, but Milu was too cute. Kids are easily drawn to it, so it had to pass children’s safety tests.</dd></div>
             </dl>
           </div>
           <Clip src="/babymilu/build/shell-closeup.mp4" poster="/babymilu/build/shell-closeup.jpg" label="A new white shell showing the speaker grille, buttons, and USB-C port" title="A new shell, up close" meta="November 8, 2025 · At the factory" />
@@ -243,6 +251,17 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
           </div>)}
         </div>
       </>;
+    case "research":
+      return <div className={d.notes}>
+        <p>We ran the beta like a sprint: new hardware every week, support over calls and Discord, fixes in the next batch. We learned fast what broke. Understanding what Milu was for took much longer. Looking back, this is how I’d do the research differently.</p>
+        <dl className={d.questions}>
+          <div><dt>Ask about yesterday, not someday</dt><dd>One participant walked us through her morning routine and showed us a place for Milu: waking up. I’d ask for more of those concrete days before turning requests into a roadmap.</dd></div>
+          <div><dt>Watch what affection becomes</dt><dd>Another participant kept Milu beside her bed but didn’t know what to say to it. We gave interactions a purpose: an alarm, a reminder, a goodnight. Liking a character ≠ needing an ongoing conversation. It was our job to understand the difference.</dd></div>
+          <div><dt>Instrument the failures you can act on</dt><dd>Battery and charging reports helped us notice when Milu had run out of power. We added charging reminders in the app and redesigned the packaging as a nightstand home where Milu could charge. That data pointed to a concrete change.</dd></div>
+          <div><dt>Budget time to make sense of it</dt><dd>We accumulated an insane amount of conversation data that led nowhere. Collecting it was easier than understanding it. Next time I’d protect time each week to interpret what we collected and decide what it should change.</dd></div>
+          <div><dt>Start with a job, then ask what to remember</dt><dd>Context without clear intent gave us little direction. I’d start with one thing someone wanted help with, then ask which memories would change how the product helps. Memory matters when it changes behavior; knowing more isn’t an outcome by itself.</dd></div>
+        </dl>
+      </div>;
     case "credits":
       return <div className={s.footer}>
         <div>
@@ -251,9 +270,10 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
         </div>
         <div>
           <p>
-            <strong>Lanruo Xie</strong> · Cofounder & CEO<br />
-            <strong>Yán Fēng</strong> · Cofounder & CTO<br />
-            <strong>Tammy Chen</strong> · App design<br />
+            <strong>Lanruo (Lora) Xie</strong> · Cofounder & CEO · Product and evaluation design<br />
+            <strong>Yán Fēng</strong> · Cofounder & CTO · Interaction, cloud, memory, hardware, and manufacturing<br />
+            <strong>Tammy Chen</strong> · App design and first packaging design<br />
+            <strong>Carnia</strong> · Final packaging design, Milu’s nightstand home<br />
             <strong>Jackson Xie</strong> · Engineering<br />
             <strong>Blossom Okonkwo</strong> · Marketing
           </p>
