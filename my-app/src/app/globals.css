@@ -239,13 +239,66 @@ p {
 .project-card:hover .project-image img {
   transform: scale(1.025);
 }
-.project-milu .project-image {
-  background: #f1f0f3;
+.project-milu {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
 }
-.project-milu .project-image img {
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  padding: 15px;
+.milu-feature-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #eeedf0;
+}
+.milu-feature-photo img {
+  object-fit: cover;
+  object-position: 50% 65%;
+}
+.milu-feature-copy {
+  max-width: 520px;
+  padding-block: 12px;
+}
+.milu-feature-copy .milu-feature-byline {
+  color: var(--muted);
+  font-size: 14px;
+}
+.milu-feature-byline strong {
+  margin-right: 3px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.milu-feature-copy h2 {
+  margin: 14px 0;
+  font: 400 clamp(32px, 3.65vw, 56px)/1.06 Georgia, serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.milu-feature-copy p {
+  max-width: 41ch;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.milu-feature-link {
+  display: inline-block;
+  margin-top: 22px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  font-size: 15px;
+}
+.project-milu:hover .milu-feature-link,
+.project-milu:focus-visible .milu-feature-link {
+  color: var(--accent);
+}
+@media (max-width: 700px) {
+  .project-milu {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .milu-feature-copy { padding: 0; }
+  .milu-feature-copy h2 { margin: 8px 0 12px; }
+  .milu-feature-link { margin-top: 14px; }
 }
 .project-rabbit .project-image {
   background: #30343c;

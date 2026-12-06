@@ -5,6 +5,7 @@
 .origin { max-width: 560px; }
 .intro { font-size: 16px; line-height: 1.65; color: #53574f; }
 .intro + .intro { margin-top: 12px; }
+.miluIntroLink { display: none; }
 .current { padding-left: clamp(24px, 3vw, 40px); border-left: 1px solid var(--line); }
 .current > span { font-size: 12px; }
 .current h2 { margin: 12px 0 16px; font-size: clamp(25px, 2.25vw, 32px); line-height: 1.2; font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
@@ -16,6 +17,13 @@
   .heading h1 { font-size: clamp(35px, 7vw, 48px); margin-bottom: 20px; }
   .introduction { grid-template-columns: 1fr; gap: 28px; }
   .origin { max-width: 640px; }
+  .miluIntroLink {
+    display: inline-block;
+    margin-top: 14px;
+    padding-block: 4px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
   .current { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; }
   .current h2 { max-width: 650px; font-size: clamp(25px, 4.7vw, 31px); }
 }

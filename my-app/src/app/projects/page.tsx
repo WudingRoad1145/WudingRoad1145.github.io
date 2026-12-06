@@ -18,6 +18,7 @@ export default function ProjectsPage() {
               Eventually, I found questions my parents, teachers, and textbooks
               couldn’t answer for me. So I started building things to explore them :)
             </p>
+            <Link className={s.miluIntroLink} href="/projects/babymilu">Start with BabyMilu <span aria-hidden="true">→</span></Link>
           </div>
           <section className={s.current} aria-labelledby="current-question">
             <span className="small-label">Question lingering in my head somewhere</span>
