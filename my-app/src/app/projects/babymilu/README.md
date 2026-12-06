@@ -2,6 +2,12 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 5 follow-up: a larger product opening
+
+The opening leads with a large, uncropped photograph of the finished plush companions beside the introduction. The opening six-question list and “Six questions, one product” paragraph are removed. The concluding scorecard and optional short retrospective remain. This supersedes earlier notes about scorecards at both ends. On mobile, the product photo uses its full available width and original proportions.
+
+Validation: TypeScript and the isolated production build pass. All sixteen chapters still fit the desktop stage at 1451×791 and 1280×800 without an inner scrollbar. The opening photo remains uncropped at 390×844 and 320×740, with no horizontal page overflow.
+
 ## December 5 follow-up: corrected evidence, evaluation, and engineering
 
 The story now has sixteen chapters. Two short interludes cover the cloud voice runtime and the evaluation project; memory remains within “How much can we ask of people?” Existing chapter IDs, fragment aliases, scorecard links, media, and navigation remain intact. Optional evidence dialogs hold the fuller metrics, evaluation, cloud, and memory explanations.
