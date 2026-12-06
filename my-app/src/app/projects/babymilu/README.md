@@ -14,7 +14,7 @@ Six cosmetic packaging references from Yan’s beauty-store photos appear beside
 
 The `#beta` chapter opens with the battery and missed-alarm failures. The assembly film sits to the left of the unfolded nightstand home. The closed box overlaps the room, with Tammy Chen’s and Carnia’s design sheets layered in front. “View packaging” opens the four images individually at a larger size.
 
-The next chapter, `#beta-results`, asks what people loved doing with Milu. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
+The next chapter, `#beta-results`, pairs the experiences of 100 paid beta users with five community photos from the seed deck. Yan recalls how failed hardware affected the team’s reading of returns and why exact-day retention became their north star. “The numbers & their limits” gives the June figures, definitions, denominators, and caveats. The memo does not specify how it treated failed devices. The daily-habit question in the closing scorecard links here.
 
 `#small-moments` follows the beta results and precedes the research chapter. The illustration comes from the “Little Sparks usage pattern” slide in the team’s seed deck. Its orange marks show where the team imagined brief interactions fitting into a day. The battery limit in the beta chapter is Yan’s recollection of the family’s trip. The first 100-unit preorder sellout mentioned in Concept Debut took place that December.
 

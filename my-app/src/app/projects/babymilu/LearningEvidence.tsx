@@ -30,7 +30,7 @@ function Metrics() {
         <tr><th scope="row">App · rolling</th><td><strong>98%</strong><span>98 / 100</span></td><td><strong>94.8%</strong><span>92 / 97</span></td></tr>
       </tbody>
     </table>
-    <p className={s.caveat}>App figures also cover beta users, not all downloads. The memo does not record the qualifying event, day-zero rule, or calculation cutoff. These labels are preserved; the comparison does not isolate the value of the physical body.</p>
+    <p className={s.caveat}>Exact-day retention counts people who returned on the specified day. Rolling retention also includes people who returned later. Both the app and plush figures cover beta users. The memo leaves the return event, day-zero rule, cutoff, and treatment of failed devices unspecified, so these figures alone can’t tell us how often people talked to Milu or how much the hardware mattered.</p>
     <div className={s.columns}>
       <Note title="People paid">
         <p>A 100-unit preorder batch at $129 sold out in 21 minutes on December 20, 2025. Tipping wasn’t offered in that batch.</p>

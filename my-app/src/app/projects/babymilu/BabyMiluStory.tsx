@@ -478,18 +478,20 @@ export default function BabyMiluStory() {
               <span className={s.label}>Beta results · June 2026</span>
               <p className={s.resultsLead}>We spent every day of beta fixing bugs. With our heads down, we missed the question I most wanted us to ask:</p>
               <h2 id="beta-results-title">What was the one thing people <em>absolutely loved</em> doing with Milu?</h2>
-              <p>Milu went along to lunch, study sessions, and on people’s commutes. A user even made Milu a seat on their desk. People seemed to grow attached just seeing that little face every day.</p>
-              <p>Users told us they talked with Milu about twice a week. We panicked. Every investor asked about daily use. Our biggest hypothesis then was that <strong>small moments</strong> could give Milu a place in someone’s day.</p>
-              <Reflection>I almost laugh now at how fixated I was on daily use. It took us until the project’s last few weeks to learn that we couldn’t design how often people came back. We had to earn each return by helping with something they already did.</Reflection>
+              <p>Our 100 paid beta users showed Milu so much love. They took him to lunch, to study sessions, and along on their commutes. One user even gave him a little pink sofa on their desk. People told us they talked with him about twice a week.</p>
+              <p>Our rolling retention looked great to us once we set aside the Milus that had stopped working. Far fewer people came back on day 30 itself. We’d made that exact-day return rate our north star, and we panicked.</p>
+              <Reflection>Our biggest bet was on <strong>small moments</strong>. I almost laugh now at how fixated I was on daily use. Only in the project’s last few weeks did I see that we had to earn each return by fitting into someone’s life.</Reflection>
               {archive("metrics", "The numbers & their limits")}
             </div>
-            <figure className={s.betaRetention}>
-              <figcaption>Who came back to the plush? <span>June 2026 · 97 beta users in the day-30 cohort</span></figcaption>
-              <dl>
-                <div><dt>On day 30 or later <small>Rolling retention</small></dt><dd><strong>79.4%</strong> · 77 of 97</dd></div>
-                <div><dt>On day 30 itself <small>Exact-day retention</small></dt><dd><strong>22.7%</strong> · 22 of 97</dd></div>
-              </dl>
-              <p>Both figures count people who returned. The memo didn’t specify which event counted as a return, so we couldn’t use it to count conversations.</p>
+            <figure className={s.betaAlbum}>
+              <div className={s.betaPhotos}>
+                <img className={s.sofaPhoto} src="/babymilu/beta-album/office-sofa.webp" width={514} height={678} alt="Milu sitting on a miniature pink sofa beneath a heart-shaped mirror on a desk" loading="lazy" />
+                <img className={s.outfitPhoto} src="/babymilu/beta-album/bunny-outfit.webp" width={383} height={677} alt="Milu wearing a yellow fuzzy outfit with iridescent rabbit ears" loading="lazy" />
+                <img className={s.studyPhoto} src="/babymilu/beta-album/study-buddy.webp" width={640} height={672} alt="Milu beside a keyboard while a beta user studies" loading="lazy" />
+                <img className={s.conventionPhoto} src="/babymilu/beta-album/convention.webp" width={237} height={236} alt="A red-haired cosplayer holding a blue Milu at a convention" loading="lazy" />
+                <img className={s.carPhoto} src="/babymilu/beta-album/car-ride.webp" width={305} height={413} alt="Milu in a pink outfit riding beside the dashboard of a car" loading="lazy" />
+              </div>
+              <figcaption>Photos from the BabyMilu community during beta.</figcaption>
             </figure>
           </div>
         </section>

@@ -270,12 +270,30 @@
 }
 @media (prefers-reduced-motion: reduce) { .sequence, .panel { scroll-behavior: auto; } }
 
-.betaRetention { margin: 0; min-width: 0; }
-.betaRetention figcaption { font-family: MiluSerif, Georgia, serif; font-size: clamp(24px, 2.7vw, 38px); line-height: 1.15; }
-.betaRetention figcaption span, .betaRetention small { display: block; color: var(--milu-muted); font: 14px/1.45 MiluSans, sans-serif; }
-.betaRetention figcaption span { margin-top: 8px; }
-.betaRetention dl { margin: 20px 0 14px; border-bottom: 1px solid var(--milu-border); }
-.betaRetention dl > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--milu-border); }
-.betaRetention dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--milu-muted); font-size: 14px; }
-.betaRetention strong { color: var(--milu-ink); font-size: clamp(24px, 2.8vw, 36px); font-weight: 450; }
-.page .betaRetention p { max-width: 55ch; color: var(--milu-muted); font-size: 14px; line-height: 1.5; }
+.betaAlbum { width: min(100%, 660px); min-width: 0; margin: 0; justify-self: center; }
+.betaPhotos {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  grid-template-rows: 5fr 2fr 4fr;
+  grid-template-areas: "sofa outfit study" "sofa outfit car" "sofa convention car";
+  aspect-ratio: 1.5;
+  gap: 5px;
+}
+.betaPhotos img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
+.sofaPhoto { grid-area: sofa; }
+.outfitPhoto { grid-area: outfit; object-position: 50% 14%; }
+.studyPhoto { grid-area: study; }
+.conventionPhoto { grid-area: convention; object-position: 50% 4%; }
+.carPhoto { grid-area: car; object-position: 76% 43%; }
+.betaAlbum figcaption { margin-top: 10px; color: var(--milu-muted); font-size: 14px; line-height: 1.5; }
+@media (min-width: 761px) and (max-width: 900px) {
+  .resultsSpread { grid-template-columns: 1fr; max-width: 760px; gap: 24px; }
+}
+@media (max-width: 600px) {
+  .betaPhotos {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 1.85fr 1fr;
+    grid-template-areas: "sofa sofa sofa outfit outfit outfit" "study study convention convention car car";
+    aspect-ratio: .96;
+  }
+}
