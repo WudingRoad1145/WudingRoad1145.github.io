@@ -57,7 +57,8 @@
 .materialStrip:focus-visible, .materialsPanel:focus-visible { outline: 2px solid #863e64; outline-offset: -2px; }
 .samples {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   align-items: center;
   gap: 4px;
   width: 65%;
