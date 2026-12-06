@@ -424,7 +424,7 @@ export default function BabyMiluStory() {
             <div className={s.copy}>
               <span className={s.label}>Designing a companion</span>
               <h2 id="character-title">So who is Milu?<br />What should they do?</h2>
-              <p>We pictured people holding the same plush and creating very different characters. One Milu might be mischievous, another soft-spoken. Underneath either voice, I wanted the same warmth and curiosity. When I told Milu about my day, I wanted to hear what they made of it.</p>
+              <p>One Milu might be mischievous, another soft-spoken. Either way, I wanted a good conversation to end with you putting Milu down, ready to do something you cared about. Maybe you’d call someone you missed. Maybe you’d open the application you’d been putting off and think, “I can write the first line.”</p>
               <p>With our team, I built the cloud voice server and the memory system behind those conversations. Between chats, a worker could pick out an unfinished plan and prepare a greeting in that character’s voice.</p>
               <div className={s.links}>
                 {archive("memory", "Inside memory & prepared greetings")}
