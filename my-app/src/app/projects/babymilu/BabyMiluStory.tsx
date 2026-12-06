@@ -501,7 +501,7 @@ export default function BabyMiluStory() {
           <div className={`${s.spread} ${s.resultsSpread}`}>
             <div className={s.copy}>
               <span className={s.label}>Beta results · June 2026</span>
-              <p className={s.resultsLead}>Fixing bugs kept us from asking this sooner.</p>
+              <p className={s.resultsLead}>We were too busy fixing bugs to ask.</p>
               <h2 id="beta-results-title">What did people <em>love</em> doing with Milu?</h2>
               <p>Our 100 paid beta users took Milu to lunch and study sessions. One gave him a little pink sofa at work. People told us they talked with him about twice a week. Just having him there seemed to mean something, too.</p>
               <p>Rolling retention looked strong to us once we set aside failed devices. Far fewer people returned on day 30 itself. We’d made exact-day return our north star, and we panicked. Only in our last few weeks did I see how much it had steered us.</p>

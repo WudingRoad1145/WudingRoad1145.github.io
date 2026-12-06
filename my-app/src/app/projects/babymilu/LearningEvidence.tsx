@@ -33,7 +33,7 @@ function Metrics() {
     <p className={s.caveat}>Exact-day retention counts people who returned on the specified day. Rolling retention also includes people who returned later. Both the app and plush figures cover beta users. The memo leaves the return event, day-zero rule, cutoff, and treatment of failed devices unspecified, so these figures alone can’t tell us how often people talked to Milu or how much the hardware mattered.</p>
     <div className={s.columns}>
       <Note title="People paid">
-        <p>The December preorder price was $129. Across three batches, buyers preordered 238 units. We recorded another 13 payments as $29 deposits.</p>
+        <p>December buyers paid $129 with no option to tip. The preorder records cover 238 units across three batches. We recorded a further 13 payments as $29 deposits.</p>
         <p>In April’s batch, 32 of 79 buyers tipped (40.5%; median $25). The vending experiment recorded 40 orders at $32.11 average order value—not necessarily 40 different buyers.</p>
       </Note>
       <Note title="Activity wasn’t the outcome">
