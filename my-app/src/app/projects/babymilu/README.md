@@ -4,7 +4,7 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 ## December 5 follow-up: Milu’s industrial design and beta results
 
-The page and browser tab are titled **Milu**. The opening invites readers into the story. The short retrospective is accessible from the ending. Chapters pair the original assumption with observations and first-person reflections.
+The browser tab is titled **Milu**. The opening heading asks “How could AI become a welcome part of someone’s day?” The opening invites readers into the story. The short retrospective is accessible from the ending. Chapters pair the original assumption with observations and first-person reflections.
 
 The `#zero` chapter follows Yan’s concept illustration, oval prototype, the plush form, the October 23 working assembly, and the production assembly finalized with a structural engineer. Each of the five CAD files has a selectable, rotatable web model and a static preview. The gallery also includes the supplied 360° film.
 
