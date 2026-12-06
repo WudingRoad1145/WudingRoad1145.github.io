@@ -103,6 +103,7 @@ const evidenceTitles: Record<StoryDialog, string> = {
   research: "Notes on user research, from the beta",
   metrics: "What the June 2026 numbers measured",
   evaluation: "Inside the evaluation project · Led by Lora",
+  designReferences: "Design references",
   cloud: "Inside the cloud voice server",
   memory: "Inside memory & prepared greetings",
 };
@@ -429,6 +430,7 @@ export default function BabyMiluStory() {
               <div className={s.links}>
                 {archive("memory", "Inside memory & prepared greetings")}
                 {archive("cloud", "Inside the cloud server")}
+                {archive("designReferences", "Design references")}
               </div>
             </div>
             <figure className={s.systemSketch} aria-labelledby="character-example">
