@@ -33,8 +33,7 @@ function Metrics() {
     <p className={s.caveat}>Exact-day retention counts people who returned on the specified day. Rolling retention also includes people who returned later. Both the app and plush figures cover beta users. The memo leaves the return event, day-zero rule, cutoff, and treatment of failed devices unspecified, so these figures alone can’t tell us how often people talked to Milu or how much the hardware mattered.</p>
     <div className={s.columns}>
       <Note title="People paid">
-        <p>A 100-unit preorder batch at $129 sold out in 21 minutes on December 20, 2025. Tipping wasn’t offered in that batch.</p>
-        <p>Three batches totaled 238 units preordered; another 13 payments were $29 deposits. These figures do not count shipments.</p>
+        <p>The December preorder price was $129. Across three batches, buyers preordered 238 units. We recorded another 13 payments as $29 deposits.</p>
         <p>In April’s batch, 32 of 79 buyers tipped (40.5%; median $25). The vending experiment recorded 40 orders at $32.11 average order value—not necessarily 40 different buyers.</p>
       </Note>
       <Note title="Activity wasn’t the outcome">
@@ -64,7 +63,7 @@ function Evaluation() {
         <p>That usage suite was designed but had not yet been run. A fact being correct did not make mentioning it helpful.</p>
       </Note>
     </div>
-    <p className={s.takeaway}>Next time: define the behavior that must improve, then check that an overall score isn’t hiding its regression.</p>
+    <p className={s.takeaway}>Next time I’d name the behavior that needs to improve and track it alongside the overall score.</p>
   </div>;
 }
 
@@ -88,7 +87,7 @@ function Cloud() {
         <p>Isolation and timeouts gave us clearer failure boundaries. They did not establish a measured latency improvement or unlimited capacity.</p>
       </Note>
     </div>
-    <p className={s.takeaway}>Reliability belongs in the interaction design: decide what someone experiences when a dependency is late or unavailable.</p>
+    <p className={s.takeaway}>I’d test the conversation with a slow provider and listen to what the person holding the plush hears while they wait.</p>
   </div>;
 }
 
@@ -112,7 +111,7 @@ function Memory() {
         <p>I’d start with one intent, then ask which remembered fact should change the response—and which should stay out.</p>
       </Note>
     </div>
-    <p className={s.takeaway}>The engineering can make memory available. The product still has to earn a reason to use it.</p>
+    <p className={s.takeaway}>I’d try each greeting in the situation it was written for and listen for whether it helped the person pick up where they left off.</p>
   </div>;
 }
 
