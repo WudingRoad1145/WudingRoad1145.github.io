@@ -17,7 +17,7 @@ const StoryEvidence = dynamic(() => import("./StoryEvidence"), {
 
 const chapters = [
   { id: "overview", label: "How could AI be welcome?", date: "2025–2026" },
-  { id: "beginning", label: "Will people want a character?", date: "July 2025" },
+  { id: "beginning", label: "Will people want a cold agent or a character?", date: "July 2025" },
   { id: "zero", label: "What fits in your palm?", date: "August–October 2025" },
   { id: "factory", label: "Can we rush the factory?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
@@ -388,22 +388,23 @@ export default function BabyMiluStory() {
               <span className={s.status}>Cofounder & CTO · Wound down November 2026</span>
               <div className={s.invitation}>
                 <button className={s.start} onClick={() => go(1)}>See and wonder with us <span aria-hidden="true">→</span></button>
-                <span>Milu echoes Japanese <i lang="ja-Latn">miru</i> (見る), “to see,” and Latin <i lang="la">mirari</i>, “to wonder at.”</span>
+                <span>Milu echoes Japanese <i lang="ja-Latn">miru</i>, “to see,” and Latin <i lang="la">mirari</i>, “to wonder at.”</span>
               </div>
             </div>
-            <img className={s.openingPhoto} src="/babymilu/hero.webp" alt="Two finished BabyMilu plush companions, one white and one blue" />
+            <a className={s.openingPhoto} href="https://babymilu.com/" aria-label="Visit BabyMilu.com">
+              <img src="/babymilu/hero.webp" width={1600} height={1600} alt="Two finished BabyMilu plush companions, one white and one blue" />
+            </a>
           </div>
         </section>
 
-        <section id="beginning" tabIndex={-1} className={s.panel} aria-label="July 2025: Will people want a character?">
+        <section id="beginning" tabIndex={-1} className={s.panel} aria-label="July 2025: Will people want a cold agent or a character?">
           <div className={s.spread}>
-            <Copy label="July 2025 · Concept Debut" title="Will people want a character?">
+            <Copy label="July 2025 · Concept Debut" title="Will people want a cold agent or a character?">
               <Belief>People don’t want AI. People want character.</Belief>
               <p>A friend stuck with a habit when I reminded him because he didn’t want to let me down. I wondered if he’d feel that pull from a favorite character, too.</p>
-              <p>I put my GoPro inside Kuromi to give Milu an animated face Lora designed. We interviewed strangers in Japantown, then filmed our character alarms and interactions for TikTok.</p>
-              <p>People liked hearing from a favorite character. I’d assumed a Gojo fan would also want him to get them out of bed.</p>
-              <Reflection>Looking back from 2026, I’d ask a fan to walk me through yesterday. Was there a moment they’d have welcomed a nudge from Gojo? That would have told me more than a like on TikTok.</Reflection>
-              {archive("tiktok", "Watch us cringe our way to our first backers on TikTok")}
+              <p>Lora designed Milu’s animated face, and I put my GoPro inside a Kuromi plush to bring it to life. We took it to Japantown to interview strangers, then filmed our character alarms and conversations. {archive("tiktok", "Watch us cringe our way to our first backers on TikTok")}</p>
+              <p>People liked the idea of a character who cared about them. I figured a Gojo fan would want to wake up to his voice. Surely that beat BEEP BEEP BEEP and three seconds of wondering whether to evacuate.</p>
+              <Reflection>Looking back from 2026, I’d ask a fan to walk me through yesterday. When would they have welcomed a nudge from Gojo? Their answer would tell me more than a like on TikTok.</Reflection>
             </Copy>
             <Photo file="prototype.webp" alt="A dismantled Kuromi plush with a GoPro fitted into its face" caption="I took apart a poor Kuromi I bought in Chinatown. The idea went viral on TikTok before I’d written a single line of code." />
           </div>
@@ -412,9 +413,9 @@ export default function BabyMiluStory() {
         <section id="zero" tabIndex={-1} className={s.panel} aria-label="Designing a palm-sized companion">
           <div className={s.spread}>
             <Copy label="August–October 2025 · From idea to first prototype" title="Small enough to carry. Cute like a Labubu. A reason to return?">
-              <Belief>We thought AI was already smart enough to help. What it lacked was context. I wanted people to be able to reach for Milu wherever they were.</Belief>
+              <Belief>We thought AI was smart enough to help. What it lacked was context. If people could take Milu anywhere and share what was happening, we thought it could learn when to offer a hand.</Belief>
               <p>Seeing people carry Labubus on their bags gave me a starting point. I wanted Milu to fit in my palm and feel fluffy, soothing, and familiar before it ever spoke.</p>
-              <p>I taught myself CAD to sketch the shape and prototype an oval face. By October 23 we had a working assembly that fit inside the plush. We hired a structural engineer to finish the production CAD.</p>
+              <p>I taught myself CAD to prototype the oval face. By October 23, our first engineering verification prototype showed that the working assembly fit inside the plush. We then hired a structural engineer to finish the production CAD.</p>
               {archive("prototypes", "My early prototypes & first demos")}
             </Copy>
             <div className={s.designStudy}>
@@ -425,23 +426,26 @@ export default function BabyMiluStory() {
         </section>
 
         <section id="factory" tabIndex={-1} className={s.panel} aria-label="October to November 2025: Can we rush the factory?">
-          <div className={s.spread}>
-            <Copy label="October–November 2025 · Can we rush the factory?" title={<>Our first sample<br />had a very big butt.</>}>
-              <Belief>We thought we had to sell 10,000+ Milus to make the hardware business work. To raise our next round, we needed units in people’s hands fast.</Belief>
-              <p>The community had voted out our original design. After a 14-hour flight, I almost fainted when I saw our first plush in person. His butt was HUGE! Holding him, I finally saw how far our drawing was from a finished toy. That night I assembled the updated parts in my hotel room.</p>
-              <p>At the factory I could see a fix the next day. Getting a whole production run through quality control and compliance checks took longer. Working alongside the crew taught me to respect the time each check took.</p>
-              <Reflection>We decided to build all 100 units by hand.</Reflection>
-              {archive("factory", "Open the factory films & production details")}
+          <div className={`${s.spread} ${s.factorySpread}`}>
+            <Copy label="October–November 2025 · Can we rush the factory?" title="Our first sample had a very big butt.">
+              <Belief>We thought success meant selling 10,000+ Milus. To raise our next round, we needed them in people’s hands fast.</Belief>
+              <p>Our community voted out the original design, so we hired our plush partner to make the new sample. One 14-hour flight later, I held him and nearly fainted. His butt was HUGE! I finally saw how far a drawing was from a finished product. That night in my hotel room, I fitted the new parts and tried off-the-shelf doll clothes to even out his proportions.</p>
+              <p>Working alongside the factory crew, I could see a fix the next day. Quality control and compliance checks on a full run took even longer. I learned to respect that wall-clock time.</p>
+              <p>As a first-time founder, I couldn’t afford a shipment that didn’t match the approved sample. To ship something I’d be proud of, I had to understand and own every part on our bill of materials.</p>
+              <Reflection>We built all 100 beta units by hand to learn the assembly ourselves and save time and money on factory revisions. Yes, it was brutal.</Reflection>
             </Copy>
-            <div className={s.filmPair} role="group" aria-label="Compare the first sample and the finished plush">
-              <figure>
-                <video controls playsInline preload="none" src="/babymilu/build/first-sample.mp4" poster="/babymilu/build/first-sample.jpg" aria-label="First plush sample with its oversized back" />
-                <figcaption>First plush sample · October 28, 2025</figcaption>
-              </figure>
-              <figure>
-                <video controls playsInline preload="none" src="/babymilu/design-iterations/turntable.mp4" poster="/babymilu/design-iterations/turntable.webp" aria-label="360-degree view of the finished Milu plush" />
-                <figcaption>Finished Milu · 360° view</figcaption>
-              </figure>
+            <div>
+              <div className={s.filmPair} role="group" aria-label="Compare the first sample and the finished plush">
+                <figure>
+                  <video controls playsInline preload="none" src="/babymilu/build/first-sample.mp4" poster="/babymilu/build/first-sample.jpg" aria-label="First plush sample with its oversized back" />
+                  <figcaption>First plush sample · October 28, 2025</figcaption>
+                </figure>
+                <figure>
+                  <video controls playsInline preload="none" src="/babymilu/design-iterations/turntable.mp4" poster="/babymilu/design-iterations/turntable.webp" aria-label="360-degree view of the finished Milu plush" />
+                  <figcaption>Finished Milu · 360° view</figcaption>
+                </figure>
+              </div>
+              {archive("factory", "Open the factory films & production details")}
             </div>
           </div>
         </section>

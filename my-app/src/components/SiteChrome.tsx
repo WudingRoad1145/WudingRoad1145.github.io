@@ -39,7 +39,7 @@ export default function SiteChrome({
       </a>
       <header className="site-header">
         <HomeLink className="wordmark" aria-label="Yán Fēng, home">
-          Yán Fēng <span lang="zh">颜丰</span>
+          Yán Fēng {!milu && <span lang="zh">颜丰</span>}
         </HomeLink>
         <button
           className="menu-toggle"
