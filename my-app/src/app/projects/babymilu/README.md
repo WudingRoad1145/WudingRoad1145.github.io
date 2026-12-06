@@ -4,7 +4,7 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 ## December 5 follow-up: six questions, including what stayed unresolved
 
-Yan approved a second editorial pass grounded in [what we learned from BabyMilu](https://thread-snow-256.notion.site/what-we-learned-from-BabyMilu-3bd2b144ff4c8054a2fcf7c51f2612f8?pvs=73). This section supersedes the editorial descriptions below; earlier notes remain as revision history.
+Yan approved a second editorial pass grounded in her BabyMilu learning notes. This section supersedes the editorial descriptions below; earlier notes remain as revision history.
 
 - The opening introduces six questions bundled into one product: AI companionship, physical embodiment, character affinity, proactivity, daily habit, and willingness to pay $100–200+. The final scorecard revisits them with mixed evidence and unresolved questions. It does not imply a controlled experiment, a verdict per chapter, or that all six questions were conclusively answered.
 - Fourteen chronological chapters retain the existing horizontal format, archival media, and navigation. Copy is replaced and shortened to make room for the learnings. Broken equivalences use `≠` instead of crossing out whole beliefs.
