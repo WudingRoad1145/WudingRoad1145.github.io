@@ -4,10 +4,10 @@ Yan supplied these original CAD files and the turntable film for the portfolio. 
 
 | Web model | Original file | Identification supplied by Yan | Triangles |
 | --- | --- | --- | ---: |
-| oval.glb | Integrated V0.obj | Yan’s assembled early oval prototype | 18,378 |
-| concept.glb | BabyMilu外观调整.step | Yan’s exterior concept illustration | 73,851 |
+| oval.glb | Integrated V0.obj | Yan’s oval concept, shown assembled | 18,378 |
+| concept.glb | BabyMilu外观调整.step | Orange-rimmed DVT model | 73,851 |
 | plushie.glb | plushie V1.4.obj | Plush form study | 65,297 |
-| working.glb | 玩具总装10.23.stp | First working prototype that fit inside the plush | 79,960 |
+| working.glb | 玩具总装10.23.stp | Archived October 23 working prototype that fit inside the plush | 79,960 |
 | final.glb | 开模确认拆件 2 (six STEP solids) | Assembled enclosure from the mold confirmation parts | 64,146 |
 
 The final model combines the front shell, rear shell, PCB holder, button, magnet retainer, and top cover. The January 26 exports have exploded coordinates. Matching features in the assembled January 28 revision supplied the six translations. Each placement matched at least 66 original CAD vertices within 0.005 mm, distributed across three dimensions. The web model uses the January 26 surfaces and colors.

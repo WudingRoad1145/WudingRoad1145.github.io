@@ -17,14 +17,13 @@
 .canvas:focus-visible { outline: 2px solid #863e64; outline-offset: -3px; }
 .posters {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   padding: 12px;
   background: #f0ecee;
 }
-.posters > div { grid-column: span 2; min-height: 0; display: flex; flex-direction: column; align-items: center; }
-.posters > div:nth-child(4) { grid-column: 2 / span 2; }
+.posters > div { min-height: 0; display: flex; flex-direction: column; align-items: center; }
 .gallery .posters img { width: 100%; min-height: 0; flex: 1; object-fit: contain; }
 .posters span, .gallery .labels button { font-size: 12px; line-height: 1.35; }
 .labels { pointer-events: none; }
