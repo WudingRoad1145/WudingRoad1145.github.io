@@ -109,7 +109,7 @@ const lineage = [
     image: "proto-three-dvts.webp", w: 1050, h: 1400,
     date: "The decision",
     question: "Round, not oval",
-    note: "Our first three DVTs, side by side. I realized how hard the mold would be for an irregular shape, so the face became a circle.",
+    note: "Three early enclosures side by side, including my oval prototype.",
     alt: "Three enclosures side by side on a desk: a white dev-kit device, a lavender printed oval shell, and a white printed round shell",
   },
   {

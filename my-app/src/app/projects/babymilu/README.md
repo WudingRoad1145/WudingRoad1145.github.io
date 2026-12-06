@@ -2,6 +2,14 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 5 follow-up: Milu’s industrial design and beta results
+
+The page and browser tab are titled **Milu**. The opening invites readers into the story. The short retrospective is accessible from the ending. Chapters pair the original assumption with observations and first-person reflections.
+
+The `#zero` chapter follows Yan’s concept illustration, oval prototype, the plush form, the October 23 working assembly, and the production assembly finalized with a structural engineer. Each of the five CAD files has a selectable, rotatable web model and a static preview. The gallery also includes the supplied 360° film.
+
+The new `#beta-results` chapter follows the beta workbench. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
+
 ## December 5 follow-up: a larger product opening
 
 The opening leads with a large, uncropped photograph of the finished plush companions beside the introduction. The opening six-question list and “Six questions, one product” paragraph are removed. The concluding scorecard and optional short retrospective remain. This supersedes earlier notes about scorecards at both ends. On mobile, the product photo uses its full available width and original proportions.
