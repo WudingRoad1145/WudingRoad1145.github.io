@@ -5,6 +5,7 @@ import CadViewer from "./CadViewer";
 import CinemaOpening from "./CinemaOpening";
 import BuildFilms, { Clip } from "./BuildFilms";
 import PlayOnDemandClip from "./PlayOnDemandClip";
+import { PackagingDetails } from "./PackagingStudy";
 import Community from "./Community";
 import TikTokVideos from "./TikTokVideos";
 import EnclosurePhoto from "./EnclosurePhoto";
@@ -17,6 +18,7 @@ export type EvidenceKind =
   | "tiktok"
   | "prototypes"
   | "beta"
+  | "packaging"
   | "factory"
   | "production"
   | "cad"
@@ -181,10 +183,12 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
           <Clip src="/babymilu/build/app-online.mp4" poster="/babymilu/build/app-online.jpg" label="The BabyMilu app connecting to the device and choosing a character" title="The first app connection" meta="October 21, 2025 · Sped up 1.5×" />
         </div>
       </>;
+    case "packaging":
+      return <PackagingDetails />;
     case "beta":
       return <>
         <div className={d.betaClips}>
-          <PlayOnDemandClip name="beta-assembly-timelapse" title="A weekend making beta Milus" caption="One long assembly session, sped up · 17 seconds." alt="Assembling BabyMilu beta units at a worktable, with blue plushes waiting beside the parts" />
+          <PlayOnDemandClip name="beta-assembly-timelapse" title="A weekend making beta Milus" alt="Assembling BabyMilu beta units at a worktable, with blue plushes waiting beside the parts" />
           <PlayOnDemandClip name="beta-assembly-closeup" title="Working on the electronic core" caption="Working on the electronic core · 8 seconds." alt="Hands working on the electronics inside a BabyMilu enclosure" />
           <PlayOnDemandClip name="beta-workbench" title="Parts, plushes, and a very full table" caption="Parts, plushes, and a very full table · 6 seconds." alt="Blue plushes, printed enclosures, tools, and partly assembled BabyMilus on the worktable" />
         </div>
@@ -268,7 +272,8 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
           <p>
             <strong>Lanruo (Lora) Xie</strong> · Cofounder & CEO · Product and evaluation design<br />
             <strong>Yán Fēng</strong> · Cofounder & CTO · Interaction, cloud, memory, hardware, and manufacturing<br />
-            <strong>Tammy Chen</strong> · App design<br />
+            <strong>Tammy Chen</strong> · App design and first packaging design<br />
+            <strong>Carnia</strong> · Final packaging design, Milu’s nightstand home<br />
             <strong>Jackson Xie</strong> · Engineering<br />
             <strong>Blossom Okonkwo</strong> · Marketing
           </p>

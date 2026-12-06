@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import PlayOnDemandClip from "./PlayOnDemandClip";
+import BetaAssemblyFilm from "./BetaAssemblyFilm";
 import DesignIterations from "./DesignIterations";
+import PackagingStudy from "./PackagingStudy";
 import type { EvidenceKind } from "./StoryEvidence";
 import base from "./story.module.css";
 import d from "./edit.module.css";
@@ -20,8 +21,8 @@ const chapters = [
   { id: "zero", label: "What fits in your palm?", date: "August–October 2025" },
   { id: "factory", label: "Can we rush the factory?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
-  { id: "beta-results", label: "How often did people talk to Milu?", date: "The beta · June 2026 snapshot" },
-  { id: "research", label: "Were we asking the right questions?", date: "The beta, looking back" },
+  { id: "beta-results", label: "What did people love doing with Milu?", date: "The beta · June 2026 snapshot" },
+  { id: "research", label: "Users could lie to you", date: "The beta, looking back" },
   { id: "cloud", label: "What makes a voice reliable?", date: "Building the cloud runtime" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
   { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
@@ -76,11 +77,11 @@ function Scorecard({ reviewed = false, onChapter }: { reviewed?: boolean; onChap
 const failures = [
   {
     title: "Milu ran out of battery.",
-    body: "Charging data helped explain why some users went quiet. We added app reminders and redesigned the packaging into a nightstand home where Milu charges.",
+    body: "Charging logs explained why some Milus went quiet. We added reminders and gave Milu a place to charge on the nightstand.",
   },
   {
     title: "Reminders went missing.",
-    body: "June snapshot: median four reminders and alarms configured. Offline devices missed alarms. We added a real-time clock; setting one still didn’t guarantee help.",
+    body: "Alarms depended on a connection. We added a real-time clock so Milu could keep time offline.",
   },
 ];
 
@@ -98,6 +99,7 @@ const evidenceTitles: Record<StoryDialog, string> = {
   tiktok: "The early TikToks",
   prototypes: "Prototype history & first working demos",
   beta: "From the beta workbench",
+  packaging: "Milu’s packaging",
   factory: "Factory films & production details",
   production: "One into many · Production photographs & films",
   cad: "The top cover & carrying loop",
@@ -396,9 +398,10 @@ export default function BabyMiluStory() {
         <section id="beginning" tabIndex={-1} className={s.panel} aria-label="July 2025: Will people want a character?">
           <div className={s.spread}>
             <Copy label="July 2025 · Concept Debut" title="Will people want a character?">
-              <Belief>We thought people who loved a character would want its help getting through the day.</Belief>
-              <p>I put my GoPro inside Kuromi to give Milu an animated face that Lora designed. We took Kuromi to Japantown to interview strangers, then filmed TikToks showing our character alarms and how we interacted with Milu.</p>
-              <p>People liked the idea of hearing from a favorite character. I’d assumed that someone who loved Gojo would also want him to remind them to get out of bed. Those were two different wishes.</p>
+              <Belief>People don’t want AI. People want character.</Belief>
+              <p>A friend stuck with a habit when I reminded him because he didn’t want to let me down. I wondered if he’d feel that pull from a favorite character, too.</p>
+              <p>I put my GoPro inside Kuromi to give Milu an animated face Lora designed. We interviewed strangers in Japantown, then filmed our character alarms and interactions for TikTok.</p>
+              <p>People liked hearing from a favorite character. I’d assumed a Gojo fan would also want him to get them out of bed.</p>
               <Reflection>Looking back from 2026, I’d ask a fan to walk me through yesterday. Was there a moment they’d have welcomed a nudge from Gojo? That would have told me more than a like on TikTok.</Reflection>
               {archive("tiktok", "Watch us cringe our way to our first backers on TikTok")}
             </Copy>
@@ -425,9 +428,9 @@ export default function BabyMiluStory() {
           <div className={s.spread}>
             <Copy label="October–November 2025 · Can we rush the factory?" title={<>Our first sample<br />had a very big butt.</>}>
               <Belief>We thought we had to sell 10,000+ Milus to make the hardware business work. To raise our next round, we needed units in people’s hands fast.</Belief>
-              <p>The community had voted out our original design. After a 14-hour international flight, I almost fainted when I saw our V0 plush case in person. His butt was HUGE! That night I assembled updated components in my hotel room.</p>
-              <p>Onsite, I could see a fix the next day. A whole manufacturing cycle took longer, and no hustle could rush it. Working alongside the factory crew taught me to respect that pace and the patience the work took.</p>
-              <Reflection>For beta, we had to get hacky. We’d build all 100 units by hand.</Reflection>
+              <p>The community had voted out our original design. After a 14-hour flight, I almost fainted when I saw our first plush in person. His butt was HUGE! Holding him, I finally saw how far our drawing was from a finished toy. That night I assembled the updated parts in my hotel room.</p>
+              <p>At the factory I could see a fix the next day. Getting a whole production run through quality control and compliance checks took longer. Working alongside the crew taught me to respect the time each check took.</p>
+              <Reflection>We decided to build all 100 units by hand.</Reflection>
               {archive("factory", "Open the factory films & production details")}
             </Copy>
             <div className={s.filmPair} role="group" aria-label="Compare the first sample and the finished plush">
@@ -446,17 +449,6 @@ export default function BabyMiluStory() {
         <section id="beta" tabIndex={-1} className={s.panel} aria-label="Late 2025 to early 2026: How fast can we learn?">
           <div className={s.spread}>
             <Copy label="Late 2025–early 2026 · Beta program" title={<>Through my own hands<br />How fast can we learn?</>}>
-              <Belief>Ship weekly.</Belief>
-              <p>Print, assemble, connect, test. We hand-built a hundred beta units while I supported people through calls and Discord.</p>
-              <p>We were juggling hardware, firmware, cloud, AI, the app, branding, manufacturing, and logistics all at once.</p>
-              <Reflection>Beta turned up so many bugs that we spent every day with our heads down fixing them. We missed the most important question. What was the one thing people absolutely loved doing with Milu?</Reflection>
-              <div className={s.links}>
-                {archive("beta", "More from the beta workbench")}
-                <button className={s.textButton} onClick={() => goToQuestion("beta-results")}>What did people do with their Milus? →</button>
-              </div>
-            </Copy>
-            <div className={s.betaSide}>
-              <div className={s.singleFilm}><PlayOnDemandClip name="beta-assembly-timelapse" title="A weekend making beta Milus" caption="One long assembly session, sped up · 17 seconds." alt="Assembling beta units with blue plushes and components spread across a worktable" /></div>
               <ol className={s.failures} aria-label="What the beta broke first">
                 {failures.map((failure, index) => <li key={failure.title}>
                   <span>Failure {index + 1}</span>
@@ -464,18 +456,31 @@ export default function BabyMiluStory() {
                   <p>{failure.body}</p>
                 </li>)}
               </ol>
+              <p>We printed, assembled, connected, and tested 100 Milus. Between builds, I took support calls and answered people on Discord.</p>
+              <p>We were juggling hardware, firmware, cloud, AI, the app, branding, manufacturing, and logistics all at once.</p>
+              <div className={s.links}>
+                {archive("beta", "More from the beta workbench")}
+                <button className={s.textButton} onClick={() => goToQuestion("beta-results")}>What did people do with their Milus? →</button>
+              </div>
+            </Copy>
+            <div className={s.betaSide}>
+              <BetaAssemblyFilm active={chapters[active].id === "beta" && !evidence} />
+              <PackagingStudy onOpen={() => openEvidence("packaging")} />
             </div>
           </div>
         </section>
 
-        <section id="beta-results" tabIndex={-1} className={s.panel} aria-label="Beta results: How often did people talk to Milu?">
+        <section id="beta-results" tabIndex={-1} className={s.panel} aria-labelledby="beta-results-title">
           <div className={s.spread}>
-            <Copy label="Beta results · June 2026" title="Someone gave Milu a seat at work.">
-              <p>People told us Milu came along to lunch, study sessions, and their commute. One person even made a seat for Milu on their desk. Being small and cute got Milu through the door. Seeing that little face every day seemed to help people grow attached.</p>
-              <p>From what people told us, talking to Milu seemed to come naturally about twice a week. We panicked. Every investor wanted to know how many people used Milu daily.</p>
-              <Reflection>I wish we’d asked what made someone want to talk on those two days. Counting daily users couldn’t tell us what happened at lunch.</Reflection>
+            <div className={s.copy}>
+              <span className={s.label}>Beta results · June 2026</span>
+              <p className={s.resultsLead}>We spent every day of beta fixing bugs. With our heads down, we missed the question I most wanted us to ask.</p>
+              <h2 id="beta-results-title">What was the one thing people <em>absolutely loved</em> doing with Milu?</h2>
+              <p>Milu went along to lunch, study sessions, and on people’s commutes. One person even made Milu a seat on their desk. People seemed to grow attached just seeing that little face every day.</p>
+              <p>From what people told us, conversations came naturally about twice a week. We panicked. Every investor was asking us about daily use.</p>
+              <Reflection>I wish we’d asked what happened at lunch on the days someone chose to talk.</Reflection>
               {archive("metrics", "The numbers & their limits")}
-            </Copy>
+            </div>
             <figure className={s.betaRetention}>
               <figcaption>Who came back to the plush? <span>June 2026 · 97 beta users in the day-30 cohort</span></figcaption>
               <dl>
@@ -487,9 +492,9 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="research" tabIndex={-1} className={s.panel} aria-label="Looking back at the beta: Were we asking the right questions?">
+        <section id="research" tabIndex={-1} className={s.panel} aria-label="Looking back at the beta: Users could lie to you">
           <div className={s.spread}>
-            <Copy label="The beta, looking back · What is Milu actually for?" title={<>Were we asking<br />the right questions?</>}>
+            <Copy label="The beta, looking back · What is Milu actually for?" title="Users could lie to you">
               <Belief>Asking what people wanted would tell us what to build.</Belief>
               <p>Our Discord was loving and full of requests. Making sense of what people did took far more work than collecting their words. This is how I’d run research now:</p>
               <ol className={s.rules}>

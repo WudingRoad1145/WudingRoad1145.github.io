@@ -50,14 +50,9 @@
 .dark .copy .aside { color: #e7c4d6; border-color: #d68db2; }
 .dark .photo img { background: #3b343a; }
 .filmPair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-width: 0; align-items: start; }
-.page .filmPair figure, .page .singleFilm figure { width: 100%; max-width: none; }
-.page .singleFilm figure > div { aspect-ratio: auto; background: none; }
-.page .filmPair video, .page .singleFilm img, .page .singleFilm video { width: 100%; height: min(48vh, 520px); object-fit: contain; background: #211e21; }
-.page .filmPair video { display: block; }
-.page .filmPair figcaption { margin-top: 8px; }
-.page .singleFilm button { height: auto; }
-.page .filmPair figcaption, .page .singleFilm figcaption { font-size: 14px; color: var(--milu-muted); }
-.singleFilm { max-width: 340px; width: 100%; margin: auto; }
+.page .filmPair figure { width: 100%; max-width: none; }
+.page .filmPair video { display: block; width: 100%; height: min(48vh, 520px); object-fit: contain; background: #211e21; }
+.page .filmPair figcaption { margin-top: 8px; font-size: 14px; color: var(--milu-muted); }
 .photoPair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
 .photoPair .photo img { height: min(42vh, 430px); }
 .shippingPhotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
@@ -109,15 +104,14 @@
 .dark .belief { background: #ffffff0a; }
 .beliefLabel { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--milu-muted); margin-right: 4px; }
 
-/* How fast can we learn: the film beside what the beta broke. */
-.betaSide { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 20px; align-items: center; min-width: 0; }
-.page .betaSide .singleFilm { max-width: none; margin: 0; }
-.page .betaSide .singleFilm img, .page .betaSide .singleFilm video { height: min(44vh, 460px); }
-.failures { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.failures li { padding: 13px 16px 14px; border: 1px solid var(--milu-border); border-radius: 10px; background: #fff; }
+.betaSide { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 28px); align-items: center; min-width: 0; }
+.failures { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.failures li { padding-top: 10px; border-top: 1px solid var(--milu-border); }
 .failures span { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9e456c; }
 .page .failures h3 { font-size: 18px; line-height: 1.3; margin: 4px 0 6px; font-weight: 500; letter-spacing: -.01em; }
 .page .failures p { font-size: 14px; line-height: 1.5; color: #4f474c; margin: 0; }
+.page .resultsLead { margin-top: 12px; }
+.copy h2 em { color: #85506b; font-family: MiluSerif, Georgia, serif; font-weight: 400; }
 
 /* Research observations and the practice Yan would use next time. */
 .rules { margin: 12px 0 0; padding: 0 0 0 20px; display: grid; gap: 5px; list-style: decimal; }
@@ -191,7 +185,6 @@
   .page .heard .said { font-size: 15px; }
   .page .heard .meant { font-size: 13px; }
   .page .failures p { font-size: 13px; }
-  .failures li { padding: 10px 14px 11px; }
   .scorecard li { padding-block: 8px; }
   .scorecard[data-reviewed="true"] li { padding-block: 6px; }
   .page .scorecardQuestion { font-size: 14px; }
@@ -233,7 +226,6 @@
   .page .photo img, .page .photo svg { height: 300px; max-height: 300px; }
   .page .photoPair .photo img { height: 220px; }
   .page .filmPair video { height: 280px; }
-  .page .singleFilm img, .page .singleFilm video { height: 370px; }
   .photoPair, .filmPair { gap: 14px; }
   .page .communityGrid img { height: 220px; }
   .reflection { border-left: 0; border-top: 1px solid var(--milu-border); padding: 28px 0 0; }

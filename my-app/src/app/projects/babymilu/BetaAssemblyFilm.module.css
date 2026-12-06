@@ -1,0 +1,43 @@
+.film {
+  position: relative;
+  width: min(100%, 26svh, 260px);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 5% 3% 6% 2% / 3% 5% 2% 6%;
+  mask-image:
+    linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+
+.film .toggle {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+  background: #292a25da;
+  color: #fffce8;
+  font: 21px/1 sans-serif;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .toggle[data-playing="true"] { opacity: 0; }
+  .film:hover .toggle, .film .toggle:focus-visible { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  .film { width: min(100%, 240px); }
+}
