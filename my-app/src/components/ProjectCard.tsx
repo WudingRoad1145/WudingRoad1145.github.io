@@ -9,9 +9,32 @@ export default function ProjectCard({
   project: Project;
   priority?: boolean;
 }) {
+  if (project.slug === "babymilu")
+    return (
+      <Link
+        href={`/projects/${project.slug}`}
+        className="project-card project-milu"
+        aria-labelledby="milu-feature-link milu-feature-question"
+      >
+        <div className="milu-feature-photo">
+          <Image
+            src={project.image}
+            alt={project.alt}
+            fill
+            sizes="(max-width: 700px) 88vw, (max-width: 1440px) 50vw, 720px"
+            priority={priority}
+          />
+        </div>
+        <div className="milu-feature-copy">
+          <p className="milu-feature-byline"><strong>{project.subtitle}</strong> · {project.category}</p>
+          <h2 id="milu-feature-question">{project.title}</h2>
+          <p>{project.description}</p>
+          <span id="milu-feature-link" className="milu-feature-link">Read the BabyMilu story <span aria-hidden="true">→</span></span>
+        </div>
+      </Link>
+    );
   const invitations: Record<string, string> = {
     robotics: "wanna collab?",
-    babymilu: "greet milu",
     wiser: "a formative story",
     bridge: "a little closer",
     "multi-agent": "let’s brainstorm",

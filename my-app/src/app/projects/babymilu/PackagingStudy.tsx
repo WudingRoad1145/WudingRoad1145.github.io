@@ -40,6 +40,7 @@ export default function PackagingStudy({ onOpen }: { onOpen: () => void }) {
   const [closed, unfolded] = photos;
   const [first, final] = designs;
   return <figure className={s.study}>
+    <p className={s.evolution}>Our shipping box became a nightstand home. A fitted seat holds Milu steady, with a charging port at the back. Users told us they tucked Milu in before bed so they could recharge together.</p>
     <div className={s.collage}>
       <PackagingImage {...unfolded} className={s.unfolded} />
       <PackagingImage {...closed} className={s.closed} />
@@ -58,7 +59,7 @@ export default function PackagingStudy({ onOpen }: { onOpen: () => void }) {
 
 export function PackagingDetails() {
   return <div className={s.details}>
-    <p>Tammy Chen designed our first box around a violet planet. In Carnia’s final design, the sides unfold into a little room where Milu can sit and charge on your nightstand.</p>
+    <p>Tammy Chen put a violet planet on our first shipping box. Carnia designed the final box to unfold into a room for Milu. The fitted base keeps Milu upright, and the port at the back lets you plug him in for the night.</p>
     <div className={s.designs}>
       {designs.map(({ title, designer, ...image }) => (
         <figure key={image.file}>

@@ -8,13 +8,17 @@ The browser tab is titled **Milu**. The opening heading asks “How could AI bec
 
 The `#beginning` chapter traces the first character hypothesis to the friend who followed Yan’s reminders. It credits Lora for the animated face shown on Yan’s GoPro and describes the Japantown interviews and TikToks that followed.
 
-The `#zero` playground shows Yan’s white oval (“My concept”), the plush form, the orange-rimmed DVT model, and the final assembly together. The production enclosure uses six mold-confirmation parts in their assembled positions. The following `#factory` chapter pairs the October 28 first plush sample with the finished plush’s 360° film so readers can compare their proportions.
+The `#zero` playground shows Yan’s white oval (“My concept”), the plush form, the orange-rimmed DVT model, and the final assembly together. The production enclosure uses six mold-confirmation parts in their assembled positions. The `#factory` chapter pairs the October 28 first plush sample with the finished plush’s 360° film so readers can compare their proportions.
 
 Six cosmetic packaging references from Yan’s beauty-store photos appear beside the CAD studies in the same workbench. The photo strip opens the draggable material board in place. Yan’s account of Rare Beauty’s matte dusty rose and the thumb-shaped dent in a Glossier bottle explains the color and feel she wanted for Milu.
 
 The `#beta` chapter opens with the battery and missed-alarm failures. The assembly film sits to the left of the unfolded nightstand home. The closed box overlaps the room, with Tammy Chen’s and Carnia’s design sheets layered in front. “View packaging” opens the four images individually at a larger size.
 
-The next chapter, `#beta-results`, asks what people loved doing with Milu. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
+The retired `#community` link opens `#beta-results`. In the 17-chapter story, production leads directly into listening.
+
+The `#beta-results` chapter pairs the experiences of 100 paid beta users with Yan’s original community montage. Selecting the montage opens it at a larger size alongside all 14 original source images from the seed-deck slide. Multi-photo posts retain their full panels. The chapter reflects on how the choice of exact-day retention shaped design decisions. “The numbers & their limits” gives the June figures, definitions, denominators, and caveats. The memo does not specify how it treated failed devices.
+
+`#small-moments` follows the beta results. “Small moments?” pairs the character wake-up alarm with the original Little Sparks sketch and revisits what makes a conversation matter. The text-only research chapter follows one user’s account alongside a month without recorded interactions. Yan had already checked the log. Asking a supporter to reconcile her account with it felt like putting her on the spot. The research notes offer anonymous feedback, an interviewer outside the founding team, and a walkthrough of a morning when Milu stayed off. The battery limit in the beta chapter is Yan’s recollection of the family’s trip. The first 100-unit preorder sellout mentioned in Concept Debut took place that December.
 
 ## December 5 follow-up: a larger product opening
 
@@ -24,7 +28,7 @@ Validation: TypeScript and the isolated production build pass. All sixteen chapt
 
 ## December 5 follow-up: corrected evidence, evaluation, and engineering
 
-The `#cloud` chapter follows Milu’s voice and memory across conversations, from streaming audio to selecting sourced memories and checking a prepared greeting. The exam example illustrates a design question. The chapter links to the technical details of both systems. “How much can we ask of people?” revisits memory from the product side, and the evaluation chapter credits Lora’s work.
+The `#cloud` chapter now sits between the palm-sized prototype and the factory visit. “So who is Milu? What should they do?” uses an imagined exam to show how a character might respond, what memory could carry forward, and when Milu should ask before arranging a check-in. The two engineering links document the voice server and background memory worker. The chapter shows three illustrated references inline and links directly to all four sources. The local WebP thumbnails come from the expression study in [Tolan’s character essay](https://www.tolans.com/relay/designing-tolan-part-1-characters), the video-call illustration in [Duolingo’s Lily article](https://blog.duolingo.com/ai-and-video-call/), and the two-bird detail from [Finch’s Goal Buddies invitation](https://help.finchcare.com/hc/en-us/articles/37936388919693-Goal-Buddies). “How much can we ask of people?” revisits memory from the product side, and the evaluation chapter credits Lora’s work.
 
 - The June 2026 memo supersedes the pitch deck’s unlabeled retention figures. Plush D30 is 79.4% rolling (77/97) versus 22.7% exact-day (22/97); D7 is 86% rolling versus 25% exact-day (both out of 100). The main chapter dates and labels its beta snapshot. The optional table preserves app and plush definitions and denominators. App data also covers beta users only. The memo does not specify the qualifying event, day-zero rule, or query cutoff; these are not presented as a controlled test of the body or proof of daily use.
 - Demand is acknowledged: the December 20, 2025 preorder batch of 100 at $129 sold out in 21 minutes. The payment scorecard supports early buyers at $129 while leaving broader demand and $200+ unresolved. Three batches total 238 preordered units; 13 subsequent payments were separate $29 deposits. Tipping was unavailable in the sellout batch. April’s tipping figure is 32/79 buyers (40.5%, median $25). The vending experiment records 40 orders at $32.11 average order value, not 40 unique repeat buyers. No preorder totals are described as shipments.
@@ -65,7 +69,7 @@ Validation: TypeScript and the isolated production build pass. All fourteen natu
 
 Yan asked for a work log that shows growth and leaves readers lessons, with every chapter revisiting a hypothesis. Branch `claude/babymilu-hypotheses`, based on `main` at e8f0b02.
 
-- **Chapter tabs are questions** ("Will people want a character?", "Can we rush the factory?", "Will they pay?"...). Old links still work: `#app-world` opens "How much can we ask of people?", `#shipping` opens "Will they pay?", and `#forward` opens the ending.
+- **Chapter tabs are questions** ("Will people want a cold agent or a character?", "Can we rush the factory?", "Will they pay?"...). Old links still work: `#app-world` opens "How much can we ask of people?", `#shipping` opens "Will they pay?", and `#forward` opens the ending.
 - **Each chapter tests a belief.** `Belief` shows what we believed, with a status (Held up / Partly right / Proved wrong; wrong beliefs are struck through), and `Lesson` closes the chapter with "What I learned". "One into many" is a milestone and has a lesson but no belief.
 - **Beliefs from Yan (December 5):** characters over bland agents held to the end; Labubu-sized, carry-everywhere bonding through frequency (陪伴经济); manufacturing runs on wall-clock time, so the beta was hand-made; iteration speed was the beta's one bet, and it crowded out the question of what people use Milu for; asking people to log their day was too taxing, so Magic Camera and Cosmic Draw made it a game, and the daily draw drove very high app DAU; the bigger market pointed toward gamification and AI entertainment, so BabyMilu stopped and stays a physical companion.
 - **Beliefs drafted for chapters Yan has not reviewed yet:** "a working prototype is most of the way to a product", "soft and hard could be designed separately", "affection and attention would turn into demand", "growing the business and helping people would point the same way", and the nightstand note on the carry-everywhere belief (from Yan's "nightstand discovery").
@@ -130,7 +134,7 @@ Earlier gesture validation (superseded by the no-nested-scroll behavior above): 
 
 ## December 1: manufacturing-led portfolio edit
 
-### Community thank-you
+### Community thank-you (archived version)
 
 The closing `#community` section thanks the BabyMilu family with four everyday-life photographs, three verbatim excerpts attributed to the display names in Yan’s supplied Discord screenshots, and an optional 16-item photo/message album. The thank-you preserves Yan’s “lucid dream” wording. The selection includes outfits, shared meals, gaming, and community-made accessories; duplicate screenshots and standalone bug reports are omitted from this thank-you.
 

@@ -1,5 +1,17 @@
 export const projects = [
   {
+    slug: "babymilu",
+    title: "What do we owe people who welcome our AI into their lives?",
+    subtitle: "BabyMilu",
+    description:
+      "I started with a GoPro inside a plush. Our team hand-built 100 Milus and learned from the people who took them home.",
+    image: "/babymilu/hero.webp",
+    alt: "Two BabyMilu companions in soft white and blue plush bodies",
+    category: "Cofounder & CTO",
+    medium: "Hardware · Interaction · Systems",
+    tone: "milu",
+  },
+  {
     slug: "robotics",
     title: "When should a robot refuse to obey?",
     subtitle: "Robotics",
@@ -10,18 +22,6 @@ export const projects = [
     category: "Ongoing exploration",
     medium: "Robotics · Learning · Safety",
     tone: "robotics",
-  },
-  {
-    slug: "babymilu",
-    title: "What do we owe people who welcome our AI into their lives?",
-    subtitle: "BabyMilu",
-    description:
-      "An AI companion, from a GoPro in a plushie to the factory floor A story of everyday interactions and keeping a promise",
-    image: "/babymilu/hero.webp",
-    alt: "Two BabyMilu companions in soft white and blue plush bodies",
-    category: "Cofounder & CTO",
-    medium: "Hardware · Interaction · Systems",
-    tone: "milu",
   },
   {
     slug: "wiser",
