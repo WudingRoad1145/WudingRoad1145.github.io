@@ -39,7 +39,7 @@ function Metrics() {
       </Note>
       <Note title="Activity wasn’t the outcome">
         <p>June 3–9: median session length was 3 minutes; active users averaged 8.25 sessions that week. An average does not establish daily use.</p>
-        <p>Users had a median of four reminders and alarms configured. Offline devices and missed interactions meant setting one did not guarantee receiving help.</p>
+        <p>Users had a median of four reminders and alarms configured.</p>
       </Note>
     </div>
   </div>;

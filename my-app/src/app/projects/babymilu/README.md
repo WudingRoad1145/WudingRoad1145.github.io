@@ -6,13 +6,15 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 The browser tab is titled **Milu**. The opening heading asks “How could AI become a welcome part of someone’s day?” The opening invites readers into the story. The short retrospective is accessible from the ending. Chapters pair the original assumption with observations and first-person reflections.
 
-The `#beginning` chapter credits Lora for the animated face shown on Yan’s GoPro and describes the Japantown interviews and the character-alarm and interaction TikToks that followed.
+The `#beginning` chapter traces the first character hypothesis to the friend who followed Yan’s reminders. It credits Lora for the animated face shown on Yan’s GoPro and describes the Japantown interviews and TikToks that followed.
 
 The `#zero` playground shows Yan’s white oval (“My concept”), the plush form, the orange-rimmed DVT model, and the final assembly together. The production enclosure uses six mold-confirmation parts in their assembled positions. The following `#factory` chapter pairs the October 28 first plush sample with the finished plush’s 360° film so readers can compare their proportions.
 
 Six cosmetic packaging references from Yan’s beauty-store photos appear beside the CAD studies in the same workbench. The photo strip opens the draggable material board in place. Yan’s account of Rare Beauty’s matte dusty rose and the thumb-shaped dent in a Glossier bottle explains the color and feel she wanted for Milu.
 
-The new `#beta-results` chapter follows the beta workbench. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
+The `#beta` chapter opens with the battery and missed-alarm failures. Next to the assembly film, the packaging study pairs Tammy Chen’s first box artwork with Carnia’s nightstand home. Cropped photographs show the final box closed and unfolded. “View packaging” opens the larger images.
+
+The next chapter, `#beta-results`, asks what people loved doing with Milu. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
 
 ## December 5 follow-up: a larger product opening
 
@@ -169,7 +171,8 @@ Added Yan’s three supplied films beside the hand-built beta story. The 17-seco
 - `IMG_1435.MOV` → `beta-assembly-closeup.mp4` (about 1.2 MB).
 - `IMG_1436.MOV` → `beta-workbench.mp4` (about 1.2 MB).
 - Browser copies use portrait 720×1280 H.264/AAC MP4, with fast-start metadata and JPEG posters. The two iPhone HDR clips were converted to SDR BT.709 with AVFoundation before compression. Original files remain untouched.
-- `PlayOnDemandClip` renders only a poster and accessible Play button initially. The video element and source are mounted after that button is activated; opening the gallery alone does not load the two new videos. Native controls support pause, seeking, and fullscreen. Closing the disclosure unmounts its players.
+- On the main chapter, the assembly film loops silently while visible. A play/pause button gives the reader control, and reduced-motion or data-saving preferences start it paused. Opening an archive pauses the inline film.
+- In the workbench archive, `PlayOnDemandClip` mounts each video on request. Native controls support pause, seeking, and fullscreen. Closing the archive unmounts its players.
 
 Validation: TypeScript and the isolated production build pass (image-optimization warnings only). Browser checks confirmed each new film decodes and plays, no beta video sources exist before activation, and closing the gallery removes its players. Mobile layout has no horizontal overflow.
 
@@ -362,7 +365,7 @@ The original daily-life sequence and documentary chapters remain. The factory ch
 
 ## Team and supporter credits
 
-The footer lists Lanruo Xie first as Cofounder & CEO, then Yán Fēng as Cofounder & CTO, Tammy Chen for App design, Jackson Xie for Engineering, and Blossom Okonkwo for Marketing
+“Made together” lists Lanruo Xie first as Cofounder & CEO, then Yán Fēng as Cofounder & CTO, Tammy Chen for app and first packaging design, Carnia for the final nightstand packaging, Jackson Xie for engineering, and Blossom Okonkwo for marketing.
 The supporter thank-you names Gopal, Evan, Lizz, Joy, Miffy, Jiayue, Aaron, Anwei, Charlotte, David, and Elaina as supplied by Yan
 The display name follows the homepage’s family-name-first order consistently
 

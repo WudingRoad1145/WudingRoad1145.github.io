@@ -5,7 +5,7 @@ import styles from "./PlayOnDemandClip.module.css";
 
 export default function PlayOnDemandClip({
   name, title, caption, alt,
-}: { name: string; title: string; caption: string; alt: string }) {
+}: { name: string; title: string; caption?: string; alt: string }) {
   const [requested, setRequested] = useState(false);
   const base = `/babymilu/build/${name}`;
 
@@ -21,7 +21,7 @@ export default function PlayOnDemandClip({
           </button>
         )}
       </div>
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }
