@@ -2,6 +2,16 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 5 follow-up: the original ambition and a short version
+
+The opening now uses Yan’s description of the aim: bring AI to everyday consumers and explore how it could help people become who they want to be. It identifies her scope as interaction, full-stack engineering including hardware, and manufacturing with the team.
+
+“What we got wrong · the short version” opens an optional four-point retrospective from the introduction. It covers bundled hypotheses, affection versus demand, context before intent, and premature manufacturing commitments. Each point includes a next-time practice and a link into the existing story. The six-question scorecard still records what remains known or unresolved; the summary describes mistakes in how the team learned and committed. The chronological sequence remains fourteen chapters.
+
+The summary replaces the opening’s standalone lesson rather than adding another mandatory chapter. It reuses the archive dialog: Escape and Close return focus to the opener, while a chapter link closes the dialog and transfers focus to the destination chapter. Summary points use two columns on desktop and one on phones. The opening’s heading and spacing adapt on 801–900px-tall laptops without shrinking body text or reintroducing an inner scrollbar.
+
+Validation: TypeScript and the isolated production build pass. All fourteen chapters fit at 1451×791, 1280×800, 1440×900, and 1536×864. All four summary links reach and focus their chapters; Tab continues within the destination. Escape restores the opener. At 390×844 and 320×740 the summary has no horizontal overflow, and the last chapter link remains accessible.
+
 ## December 5 follow-up: six questions, including what stayed unresolved
 
 Yan approved a second editorial pass grounded in her BabyMilu learning notes. This section supersedes the editorial descriptions below; earlier notes remain as revision history.
