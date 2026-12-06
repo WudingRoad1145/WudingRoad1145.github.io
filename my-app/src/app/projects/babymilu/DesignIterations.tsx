@@ -9,7 +9,7 @@ const studies = [
   { id: "oval", label: "My concept", detail: "I taught myself CAD to model this oval shape for Milu’s face.", position: [-0.78, 0.68, -0.12], yaw: -40, pitch: 9 },
   { id: "plushie", label: "Plush form", detail: "The soft body, modeled around Milu’s face.", position: [0.78, 0.68, -0.12], yaw: 174, pitch: 12 },
   { id: "concept", label: "DVT", detail: "Our enclosure for design validation testing (DVT).", position: [-0.78, -0.62, 0.12], yaw: 22, pitch: 15 },
-  { id: "final", label: "Final assembly", detail: "We hired a structural engineer to finalize the CAD. These are the six parts from mold confirmation.", position: [0.78, -0.62, 0.12], yaw: -53, pitch: 48 },
+  { id: "final", label: "Final assembly", detail: "We hired a structural engineer to finalize the CAD. These are the six parts from mold confirmation.", position: [0.78, -0.62, 0.12], yaw: 90, pitch: 110 },
 ] as const;
 type Study = typeof studies[number];
 type Workbench = ReturnType<typeof createWorkbench>;
