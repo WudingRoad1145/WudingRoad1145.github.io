@@ -1,0 +1,28 @@
+.gallery { max-width: 1080px; margin-inline: auto; }
+.gallery a { display: block; cursor: zoom-in; }
+.gallery a:focus-visible { outline: 3px solid #863e64; outline-offset: 4px; }
+.gallery img { display: block; width: 100%; height: auto; }
+.montage { width: min(100%, 920px); margin: 0 auto 32px; }
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The wedding message is a wide screenshot of a single post. */
+.posts li:last-child { grid-column: span 2; }
+
+@media (max-width: 860px) {
+  .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 580px) {
+  .montage { margin-bottom: 24px; }
+  .posts { grid-template-columns: 1fr; gap: 16px; }
+  .posts li:last-child { grid-column: auto; }
+}

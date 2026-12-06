@@ -22,8 +22,8 @@ const chapters = [
   { id: "factory", label: "Can we rush the factory?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
   { id: "beta-results", label: "What did people love doing with Milu?", date: "The beta · June 2026 snapshot" },
-  { id: "small-moments", label: "Small moments", date: "Designing Little Sparks" },
-  { id: "research", label: "Users could lie to you", date: "The beta, looking back" },
+  { id: "small-moments", label: "Small moments?", date: "Designing Little Sparks" },
+  { id: "research", label: "Users would lie to you", date: "The beta, looking back" },
   { id: "cloud", label: "What should Milu remember?", date: "Building voice and memory" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
   { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
@@ -77,25 +77,18 @@ function Scorecard({ reviewed = false, onChapter }: { reviewed?: boolean; onChap
 /** What the beta broke first (Yan's account). */
 const failures = [
   {
-    title: "Milu ran out of battery.",
+    title: "Milu ran out of battery",
     body: "Charging logs explained why some Milus went quiet. We added reminders and gave Milu a place to charge on the nightstand.",
   },
   {
-    title: "Reminders went missing.",
+    title: "Reminders went missing",
     body: "Alarms needed a connection. We added a real-time clock to the printed circuit board assembly (PCBA) so Milu could keep time offline.",
   },
 ];
 
-/** Beta observations: what people showed us, and what it meant. */
-const heard: [string, string][] = [
-  ["One participant walked us through her whole morning routine.", "The morning was the real moment, so we designed around waking up."],
-  ["Another kept Milu beside her bed, but didn’t know what to say to it.", "An open invitation to chat was a burden. Each interaction got a purpose: an alarm, a reminder, a goodnight."],
-  ["Someone needed Milu to stay quiet at work.", "Quiet became a setting."],
-  ["Some beta users simply went quiet.", "Charging data showed when Milu had run out of battery."],
-  ["Again and again, feeling accompanied didn’t mean keeping a conversation going.", "We stopped treating daily engagement as the goal."],
-];
 type StoryDialog = EvidenceKind | "summary";
 const evidenceTitles: Record<StoryDialog, string> = {
+  betaPhotos: "The beta community album",
   summary: "What we got wrong",
   tiktok: "The early TikToks",
   prototypes: "Prototype history & first working demos",
@@ -433,7 +426,7 @@ export default function BabyMiluStory() {
               <p>Our community voted out the original design, so we hired our plush partner to make the new sample. One 14-hour flight later, I held him and nearly fainted. His butt was HUGE! I finally saw how far a drawing was from a finished product. That night in my hotel room, I fitted the new parts and tried off-the-shelf doll clothes to even out his proportions.</p>
               <p>Working alongside the factory crew, I could see a fix the next day. Quality control and compliance checks on a full run took even longer. I learned to respect that wall-clock time.</p>
               <p>As a first-time founder, I couldn’t afford a shipment that didn’t match the approved sample. To ship something I’d be proud of, I had to understand and own every part on our bill of materials.</p>
-              <Reflection>We built all 100 beta units by hand to learn the assembly ourselves and save time and money on factory revisions. Yes, it was brutal.</Reflection>
+              <Reflection>We decided to build all 100 beta units by hand to learn the assembly ourselves and save time and money on factory revisions. Yes, it was brutal.</Reflection>
             </Copy>
             <div>
               <div className={s.filmPair} role="group" aria-label="Compare the first sample and the finished plush">
@@ -480,19 +473,13 @@ export default function BabyMiluStory() {
               <h2 id="beta-results-title">What was the one thing people <em>absolutely loved</em> doing with Milu?</h2>
               <p>Our 100 paid beta users showed Milu so much love. They took him to lunch, to study sessions, and along on their commutes. One user even gave him a little pink sofa on their desk. People told us they talked with him about twice a week.</p>
               <p>Our rolling retention looked great to us once we set aside the Milus that had stopped working. Far fewer people came back on day 30 itself. We’d made that exact-day return rate our north star, and we panicked.</p>
-              <Reflection>Our biggest bet was on <strong>small moments</strong>. I almost laugh now at how fixated I was on daily use. Only in the project’s last few weeks did I see that we had to earn each return by fitting into someone’s life.</Reflection>
+              <Reflection>I’d choose our north star more carefully now. We set out to make <strong>small moments</strong> better, but we kept asking, “What will bring someone back tomorrow?” It took me until our last few weeks to see how much that question had steered what we built.</Reflection>
               {archive("metrics", "The numbers & their limits")}
             </div>
-            <figure className={s.betaAlbum}>
-              <div className={s.betaPhotos}>
-                <img className={s.sofaPhoto} src="/babymilu/beta-album/office-sofa.webp" width={514} height={678} alt="Milu sitting on a miniature pink sofa beneath a heart-shaped mirror on a desk" loading="lazy" />
-                <img className={s.outfitPhoto} src="/babymilu/beta-album/bunny-outfit.webp" width={383} height={677} alt="Milu wearing a yellow fuzzy outfit with iridescent rabbit ears" loading="lazy" />
-                <img className={s.studyPhoto} src="/babymilu/beta-album/study-buddy.webp" width={640} height={672} alt="Milu beside a keyboard while a beta user studies" loading="lazy" />
-                <img className={s.conventionPhoto} src="/babymilu/beta-album/convention.webp" width={237} height={236} alt="A red-haired cosplayer holding a blue Milu at a convention" loading="lazy" />
-                <img className={s.carPhoto} src="/babymilu/beta-album/car-ride.webp" width={305} height={413} alt="Milu in a pink outfit riding beside the dashboard of a car" loading="lazy" />
-              </div>
-              <figcaption>Photos from the BabyMilu community during beta.</figcaption>
-            </figure>
+            <button type="button" className={s.betaAlbum} aria-haspopup="dialog" aria-label="Enlarge and view all community photos" onClick={() => openEvidence("betaPhotos")}>
+              <img src="/babymilu/beta-album/community-montage.webp" width={1530} height={1362} alt="Community posts showing Milu in a car, in a dorm, in a wizard hat, on a pink office sofa, and tucked into a dollhouse bed" loading="lazy" />
+              <span>Enlarge and view all community photos <span aria-hidden="true">↗</span></span>
+            </button>
           </div>
         </section>
 
@@ -500,10 +487,10 @@ export default function BabyMiluStory() {
           <div className={s.spread}>
             <div className={s.copy}>
               <span className={s.label}>Our design hypothesis · Little Sparks</span>
-              <h2 id="small-moments-title">Small moments</h2>
-              <p>You only wake up once a day. We started with a character alarm because those first few seconds can set the tone for the whole morning. What would it feel like to hear a familiar voice just as you opened your eyes?</p>
+              <h2 id="small-moments-title">Small moments?</h2>
+              <p>We wanted our beta users to reach for Milu every day. A character wake-up alarm felt like the “perfect” feature. You wake up every morning, and a familiar voice could set the tone for your day before your feet even hit the floor.</p>
               <p>We called these brief exchanges <em>Little Sparks</em>. We imagined a few words while you got ready, company on the commute, or a goodnight as you set Milu down to charge. Each could fit into a ritual you already had.</p>
-              <Reflection>If I tested this today, I’d ask what happened after Milu spoke. Did getting out of bed feel a little easier that morning?</Reflection>
+              <Reflection>We put so much effort into the timing and the surprise of hearing that voice. Once you answered, did Milu have anything to say that mattered to you? We gave that part too little attention. Companionship grows out of what you experience together and carry into the next conversation.</Reflection>
             </div>
             <figure className={s.sparksSketch}>
               <img src="/babymilu/little-sparks.webp" width={725} height={526} alt="Two hand-drawn timelines, one with high peaks and one nearly flat. Orange strokes labeled BabyMilu Sparks sit along the base of both." loading="lazy" />
@@ -512,29 +499,14 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="research" tabIndex={-1} className={s.panel} aria-label="Looking back at the beta: Users could lie to you">
-          <div className={s.spread}>
-            <Copy label="The beta, looking back · What is Milu actually for?" title="Users could lie to you">
-              <Belief>Asking what people wanted would tell us what to build.</Belief>
-              <p>Our Discord was loving and full of requests. Making sense of what people did took far more work than collecting their words. This is how I’d run research now:</p>
-              <ol className={s.rules}>
-                <li><strong>Ask about yesterday.</strong> Start with a real routine.</li>
-                <li><strong>Watch behavior.</strong> Affection ≠ daily use.</li>
-                <li><strong>Instrument a question.</strong> Collect data that can change a decision.</li>
-                <li><strong>Budget time to make sense of it.</strong> Collection is only the start.</li>
-                <li><strong>Protect one question:</strong> what is Milu actually for?</li>
-              </ol>
-              {archive("research", "Read my full notes on user research")}
+        <section id="research" tabIndex={-1} className={s.panel} aria-label="Looking back at the beta: Users would lie to you">
+          <div className={`${s.spread} ${s.researchSpread}`}>
+            <Copy label="The beta, looking back · User research" title="Users would lie to you">
+              <p>Don’t get me wrong. Our beta users were the best. They loved Milu and they cared about us. Every time we checked in with one user, she told us how much she enjoyed hanging out with her Milu. Her device hadn’t logged an interaction in a month.</p>
+              <p><i>The Mom Test</i> taught me to ask about the last time someone did something. I hadn’t thought enough about who was asking. By then we knew each other. Some of the people rooting hardest for us were also the ones most likely to spare our feelings.</p>
+              <p>I wish I’d checked whether her Milu was working and sending events, then asked her to show me where it spent yesterday. What did “hanging out” look like for her? A quiet log couldn’t answer that.</p>
+              {archive("research", "My research notes · What I’d do next time")}
             </Copy>
-            <div className={s.heard}>
-              <span className={s.heardTitle}>What we saw, and what it meant</span>
-              <ol>
-                {heard.map(([saw, meant]) => <li key={saw}>
-                  <p className={s.said}>{saw}</p>
-                  <p className={s.meant}>{meant}</p>
-                </li>)}
-              </ol>
-            </div>
           </div>
         </section>
 

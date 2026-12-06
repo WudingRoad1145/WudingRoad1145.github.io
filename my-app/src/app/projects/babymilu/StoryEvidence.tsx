@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import BetaUserPhotos from "./BetaUserPhotos";
 import CadViewer from "./CadViewer";
 import CinemaOpening from "./CinemaOpening";
 import BuildFilms, { Clip } from "./BuildFilms";
@@ -18,6 +19,7 @@ export type EvidenceKind =
   | "tiktok"
   | "prototypes"
   | "beta"
+  | "betaPhotos"
   | "packaging"
   | "factory"
   | "production"
@@ -161,6 +163,8 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
   };
 
   switch (kind) {
+    case "betaPhotos":
+      return <BetaUserPhotos />;
     case "metrics":
     case "evaluation":
     case "cloud":
@@ -254,13 +258,13 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
       </>;
     case "research":
       return <div className={d.notes}>
-        <p>We ran the beta like a sprint: new hardware every week, support over calls and Discord, fixes in the next batch. We learned fast what broke. Understanding what Milu was for took much longer. Looking back, this is how I’d do the research differently.</p>
+        <p>For the next beta, I’d pick one question before writing a dashboard or booking calls. For our character alarm, mine would be “What happened the last morning you slept with Milu beside your bed?” Here’s how I’d follow that morning through.</p>
         <dl className={d.questions}>
-          <div><dt>Ask about yesterday, not someday</dt><dd>One participant walked us through her morning routine and showed us a place for Milu: waking up. I’d ask for more of those concrete days before turning requests into a roadmap.</dd></div>
-          <div><dt>Watch what affection becomes</dt><dd>Another participant kept Milu beside her bed but didn’t know what to say to it. We gave interactions a purpose: an alarm, a reminder, a goodnight. Liking a character ≠ needing an ongoing conversation. It was our job to understand the difference.</dd></div>
-          <div><dt>Instrument the failures you can act on</dt><dd>Battery and charging reports helped us notice when Milu had run out of power. We added charging reminders in the app and redesigned the packaging as a nightstand home where Milu could charge. That data pointed to a concrete change.</dd></div>
-          <div><dt>Budget time to make sense of it</dt><dd>We accumulated an insane amount of conversation data that led nowhere. Collecting it was easier than understanding it. Next time I’d protect time each week to interpret what we collected and decide what it should change.</dd></div>
-          <div><dt>Start with a job, then ask what to remember</dt><dd>Context without clear intent gave us little direction. I’d start with one thing someone wanted help with, then ask which memories would change how the product helps. Memory matters when it changes behavior; knowing more isn’t an outcome by itself.</dd></div>
+          <div><dt>Give people room to disappoint us</dt><dd>I’d invite people whose devices had gone quiet as well as the regulars on Discord. I’d offer a private reply or a conversation with someone who hadn’t built the feature. A user should be able to tell us she turned the alarm off without having to comfort its designer.</dd></div>
+          <div><dt>Follow one alarm all the way through</dt><dd>I’d give each alarm a timeline showing when someone set it, when the device received it, whether it sounded, and whether anyone responded. I’d check a few test alarms against what the dashboard said happened before trusting it with a product decision.</dd></div>
+          <div><dt>Check the device before interpreting silence</dt><dd>Our charging reports once explained why some Milus went quiet. Next time I’d put the last battery reading, connection, and successful upload beside each timeline. If a device stopped reporting, I’d mark that stretch as unknown until we could check it.</dd></div>
+          <div><dt>Let someone walk me through yesterday</dt><dd>One user showed us her morning routine. Another kept Milu by her bed and didn’t know what to say to it. I’d ask where it sat, what else was happening, and what she did next. A device can record that an alarm sounded. Only she can tell me whether it helped her get up.</dd></div>
+          <div><dt>Make time to change a decision</dt><dd>We accumulated an insane amount of conversation data that led nowhere. Each week I’d review a few device timelines alongside interview notes, including days when they seemed to disagree. Sometimes the next step would be a hardware fix. Sometimes it would be another question before we built anything.</dd></div>
         </dl>
       </div>;
     case "credits":

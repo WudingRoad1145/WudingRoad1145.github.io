@@ -126,18 +126,8 @@
 .page .resultsLead { margin-top: 12px; }
 .copy h2 em { color: #85506b; font-family: MiluSerif, Georgia, serif; font-weight: 400; }
 
-/* Research observations and the practice Yan would use next time. */
-.rules { margin: 12px 0 0; padding: 0 0 0 20px; display: grid; gap: 5px; list-style: decimal; }
-.page .rules li { font-size: 15px; line-height: 1.5; padding-left: 2px; }
-.rules li::marker { color: #9e456c; }
-.rules strong { font-weight: 500; }
-.heard { min-width: 0; max-width: 640px; }
-.heardTitle { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--milu-muted); margin-bottom: 10px; }
-.heard ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--milu-border); }
-.heard li { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; padding: 13px 0; border-bottom: 1px solid var(--milu-border); }
-.page .heard .said { font-family: MiluSerif, Georgia, serif; font-size: 17px; line-height: 1.4; margin: 0; }
-.page .heard .meant { font-size: 14px; line-height: 1.5; color: #5d5459; margin: 0; }
-.heard .meant::before { content: "→ "; color: #9e456c; }
+.researchSpread { grid-template-columns: minmax(0, 72ch); justify-content: center; }
+.researchSpread .copy { max-width: none; }
 
 /* Should we chase a bigger market: the fork. */
 .fork { width: 100%; max-width: 620px; justify-self: center; }
@@ -201,10 +191,6 @@
   .page .start, .page .textButton { margin-top: 14px; }
   .sourceNote { margin-top: 12px; }
   .belief { margin-bottom: 12px; padding: 8px 12px 9px; font-size: 14px; line-height: 1.45; }
-  .page .rules li { font-size: 14px; line-height: 1.4; }
-  .heard li { padding: 9px 0; }
-  .page .heard .said { font-size: 15px; }
-  .page .heard .meant { font-size: 13px; }
   .page .failures p { font-size: 13px; }
   .scorecard li { padding-block: 8px; }
   .scorecard[data-reviewed="true"] li { padding-block: 6px; }
@@ -228,7 +214,6 @@
   .personalPath li:not(:last-child)::after { content: "↓"; right: auto; left: 0; top: 0; }
   .betaSide { grid-template-columns: 1fr; align-items: start; container-type: inline-size; max-width: 600px; width: 100%; margin-inline: auto; }
   .betaSide > * { grid-area: 1 / 1; }
-  .heard li { grid-template-columns: 1fr; gap: 6px; }
   .forkPaths { grid-template-columns: 1fr; }
   .forkSplit { display: none; }
   .forkPaths { margin-top: 14px; }
@@ -258,6 +243,7 @@
   .page .transport button { min-height: 40px; padding: 8px 14px; }
   .dialog { width: calc(100vw - 20px); max-height: calc(100svh - 20px); }
   .dialogBody { padding: 16px; }
+  .dialogBody:has(> [data-evidence-kind="betaPhotos"]) { padding-inline: 4px; }
   .dialogHeader { padding: 14px 16px; }
   .page .dialogHeader h2 { font-size: 19px; }
 }
@@ -270,30 +256,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .sequence, .panel { scroll-behavior: auto; } }
 
-.betaAlbum { width: min(100%, 660px); min-width: 0; margin: 0; justify-self: center; }
-.betaPhotos {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr 1fr;
-  grid-template-rows: 5fr 2fr 4fr;
-  grid-template-areas: "sofa outfit study" "sofa outfit car" "sofa convention car";
-  aspect-ratio: 1.5;
-  gap: 5px;
-}
-.betaPhotos img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
-.sofaPhoto { grid-area: sofa; }
-.outfitPhoto { grid-area: outfit; object-position: 50% 14%; }
-.studyPhoto { grid-area: study; }
-.conventionPhoto { grid-area: convention; object-position: 50% 4%; }
-.carPhoto { grid-area: car; object-position: 76% 43%; }
-.betaAlbum figcaption { margin-top: 10px; color: var(--milu-muted); font-size: 14px; line-height: 1.5; }
+.page .betaAlbum { width: min(100%, 63vh, 660px); min-width: 0; justify-self: center; padding: 0; border: 0; background: transparent; text-align: left; cursor: zoom-in; }
+.betaAlbum img { display: block; width: 100%; height: auto; }
+.betaAlbum > span { display: block; margin-top: 8px; color: var(--milu-muted); font-size: 14px; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
+.betaAlbum:focus-visible { outline: 2px solid #9e456c; outline-offset: 4px; }
 @media (min-width: 761px) and (max-width: 900px) {
   .resultsSpread { grid-template-columns: 1fr; max-width: 760px; gap: 24px; }
-}
-@media (max-width: 600px) {
-  .betaPhotos {
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: 1.85fr 1fr;
-    grid-template-areas: "sofa sofa sofa outfit outfit outfit" "study study convention convention car car";
-    aspect-ratio: .96;
-  }
 }
