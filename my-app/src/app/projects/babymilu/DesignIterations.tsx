@@ -1,108 +1,114 @@
 "use client";
 
-import type { ModelViewerElement } from "@google/model-viewer";
-import { createElement, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
+import type { createWorkbench } from "./designWorkbench";
 import s from "./DesignIterations.module.css";
 
-const base = "/babymilu/design-iterations";
 const studies = [
-  { id: "film", label: "360° film", caption: "The finished plush. Choose a CAD model to turn it yourself." },
-  { id: "concept", label: "Concept", caption: "I made this CAD illustration to show how I imagined Milu would look." },
-  { id: "oval", label: "Oval prototype", caption: "My early prototype had an oval face." },
-  { id: "plushie", label: "Plush form", caption: "The shape of the plush, from our 3D model." },
-  { id: "working", label: "First working fit", caption: "Our October 23 prototype was the first working assembly that fit inside the plush." },
-  { id: "final", label: "Final assembly", caption: "We hired a structural engineer to finalize the CAD. This is the resulting assembly." },
+  { id: "concept", label: "Concept", detail: "I made this illustration to show the shape I had in mind.", position: [-1.38, 0.68, -0.12], yaw: 22, pitch: 15 },
+  { id: "oval", label: "Oval assembly", detail: "I prototyped this oval enclosure. Here its front and back fit together.", position: [0, 0.68, -0.12], yaw: -40, pitch: 9 },
+  { id: "plushie", label: "Plush form", detail: "The soft body, modeled around Milu’s face.", position: [1.38, 0.68, -0.12], yaw: 174, pitch: 12 },
+  { id: "working", label: "First working fit", detail: "Our October 23 assembly was the first working prototype that fit inside the plush.", position: [-0.78, -0.62, 0.12], yaw: 22, pitch: 15 },
+  { id: "final", label: "Final assembly", detail: "We hired a structural engineer to finalize the CAD. These are the six parts from mold confirmation.", position: [0.78, -0.62, 0.12], yaw: -53, pitch: 48 },
 ] as const;
+type Study = typeof studies[number];
+type Workbench = ReturnType<typeof createWorkbench>;
 
-type ModelId = Exclude<typeof studies[number]["id"], "film">;
-const initialOrbits: Record<ModelId, string> = {
-  concept: "22deg 75deg 110%",
-  oval: "22deg 75deg 110%",
-  plushie: "174deg 78deg 110%",
-  working: "22deg 75deg 110%",
-  final: "15deg 22deg 110%",
-};
-
-function InteractiveModel({ id, label }: { id: ModelId; label: string }) {
-  const viewer = useRef<ModelViewerElement>(null);
+export default function DesignIterations() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const labels = useRef(new Map<string, HTMLButtonElement>());
+  const bench = useRef<Workbench | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const src = `${base}/${id}.glb${attempt ? `?retry=${attempt}` : ""}`;
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [selected, setSelected] = useState<Study | undefined>();
 
   useEffect(() => {
-    const element = viewer.current;
+    const element = canvas.current;
     if (!element) return;
-    let mounted = true;
-    const ready = () => setStatus("ready");
-    const failed = () => setStatus("error");
-    element.addEventListener("load", ready);
-    element.addEventListener("error", failed);
-    // The library and geometry are requested when someone selects a model.
-    import("@google/model-viewer").then(() => {
-      if (mounted && element.loaded) ready();
-    }).catch(() => {
-      if (mounted) failed();
-    });
+    let canceled = false;
+    let instance: Workbench | undefined;
+    const observer = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting || canceled) return;
+      observer.disconnect();
+      setStatus("loading");
+      try {
+        const { createWorkbench } = await import("./designWorkbench");
+        if (canceled) return;
+        instance = createWorkbench(element, studies, labels.current, (id: string | null) => {
+          setSelected(studies.find(study => study.id === id));
+        });
+        bench.current = instance;
+        await instance.ready;
+        if (!canceled) setStatus("ready");
+      } catch {
+        if (!canceled) {
+          instance?.dispose();
+          instance = undefined;
+          bench.current = null;
+          setStatus("error");
+        }
+      }
+    }, { rootMargin: "120px" });
+    observer.observe(element);
     return () => {
-      mounted = false;
-      element.removeEventListener("load", ready);
-      element.removeEventListener("error", failed);
+      canceled = true;
+      observer.disconnect();
+      instance?.dispose();
+      bench.current = null;
     };
   }, [attempt]);
 
-  function turn(degrees: number) {
-    const element = viewer.current;
-    if (!element) return;
-    const orbit = element.getCameraOrbit();
-    const angle = orbit.theta + degrees * Math.PI / 180;
-    element.cameraOrbit = `${angle}rad ${orbit.phi}rad ${orbit.radius}m`;
-    element.jumpCameraToGoal();
+  const ready = status === "ready";
+  function keydown(event: KeyboardEvent<HTMLCanvasElement>) {
+    if (!ready || event.metaKey || event.ctrlKey || event.altKey) return;
+    const view = bench.current;
+    switch (event.key) {
+      case "ArrowLeft": view?.rotate(-0.22, 0); break;
+      case "ArrowRight": view?.rotate(0.22, 0); break;
+      case "ArrowUp": view?.rotate(0, -0.18); break;
+      case "ArrowDown": view?.rotate(0, 0.18); break;
+      case "+": case "=": view?.zoom(1.25); break;
+      case "-": view?.zoom(0.8); break;
+      case "Escape": case "Home": view?.focus(); break;
+      default: return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
   }
 
-  return <>
-    {createElement("model-viewer", {
-      key: attempt,
-      ref: viewer,
-      class: s.model,
-      src,
-      alt: `Interactive CAD model of Milu’s ${label.toLowerCase()}`,
-      loading: "eager",
-      "camera-controls": "",
-      "camera-orbit": initialOrbits[id],
-      "touch-action": "pan-y",
-      "disable-zoom": "",
-      "disable-pan": "",
-      "interaction-prompt": "none",
-      "interpolation-decay": "0",
-      "shadow-intensity": "0.35",
-    })}
-    {status !== "ready" && <img className={s.poster} src={`${base}/${id}.webp`} alt={`Preview of the ${label.toLowerCase()}`} />}
-    {status === "loading" && <span className={s.notice} role="status">Loading model…</span>}
-    {status === "error" && <div className={s.notice} role="status">
-      The 3D view couldn’t load.{" "}
-      <button type="button" onClick={() => { setStatus("loading"); setAttempt(attempt + 1); }}>Try again</button>
-    </div>}
-    {status === "ready" && <div className={s.turn} role="group" aria-label="Rotate the model">
-      <button type="button" onClick={() => turn(-30)} aria-label="Turn model left">←</button>
-      <span>Drag to turn</span>
-      <button type="button" onClick={() => turn(30)} aria-label="Turn model right">→</button>
-    </div>}
-  </>;
-}
-
-export default function DesignIterations() {
-  const [selected, setSelected] = useState<typeof studies[number]>(studies[0]);
-  return <figure className={s.gallery} aria-label="Industrial design studies">
+  return <figure className={s.gallery} aria-label="Milu CAD workbench">
     <div className={s.frame}>
-      {selected.id === "film" ? (
-        <video controls playsInline preload="none" poster={`${base}/turntable.webp`} src={`${base}/turntable.mp4`} aria-label="360-degree film of the Milu design" />
-      ) : <InteractiveModel key={selected.id} id={selected.id} label={selected.label} />}
+      <canvas ref={canvas} className={s.canvas} tabIndex={ready ? 0 : -1}
+        aria-label="Five Milu models in a shared 3D scene. Arrow keys orbit, plus and minus zoom, Home shows all."
+        onKeyDown={keydown} />
+      {!ready && <div className={s.posters} aria-label="CAD model previews">
+        {studies.map(study => <div key={study.id}>
+          <img src={`/babymilu/design-iterations/${study.id}.webp`} alt={study.detail} loading="lazy" />
+          <span>{study.label}</span>
+        </div>)}
+      </div>}
+      <div className={s.labels} hidden={!ready}>
+        {studies.map(study => <button key={study.id} type="button" aria-label={`Focus on ${study.label.toLowerCase()}`}
+          ref={node => { if (node) labels.current.set(study.id, node); else labels.current.delete(study.id); }}
+          onClick={() => bench.current?.focus(study.id)}>
+          {study.label}
+        </button>)}
+      </div>
     </div>
-    <div className={s.choices} role="group" aria-label="Choose a film or 3D model">
-      {studies.map(study => <button key={study.id} type="button" aria-pressed={study.id === selected.id} onClick={() => setSelected(study)}>
-        {study.label}
-      </button>)}
+    <div className={s.toolbar}>
+      <span aria-live="polite">
+        {ready ? "Drag to orbit. Select a model for a closer look." :
+          status === "error" ? "The 3D scene couldn’t load." :
+          status === "loading" ? "Loading the 3D workbench…" : "Five studies from our workbench."}
+      </span>
+      {ready && <div role="group" aria-label="Camera controls">
+        <button type="button" aria-label="Zoom out" onClick={() => bench.current?.zoom(0.8)}>−</button>
+        <button type="button" aria-label="Zoom in" onClick={() => bench.current?.zoom(1.25)}>+</button>
+        <button type="button" onClick={() => bench.current?.focus()}>Show all</button>
+      </div>}
+      {status === "error" && <button type="button" onClick={() => setAttempt(value => value + 1)}>Try 3D again</button>}
     </div>
-    <figcaption aria-live="polite">{selected.caption}</figcaption>
+    {selected && <figcaption aria-live="polite">{selected.detail}</figcaption>}
   </figure>;
 }
