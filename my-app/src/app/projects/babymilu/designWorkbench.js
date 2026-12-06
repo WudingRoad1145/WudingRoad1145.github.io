@@ -71,7 +71,7 @@ export function createWorkbench(canvas, studies, labels, onFocus) {
     if (!width || !height) return;
     // Frame both rows on narrow phones and on wide laptop stages.
     const aspect = width / height;
-    const heightUnits = Math.max(3.1, 4.55 / aspect);
+    const heightUnits = Math.max(3.1, 3.1 / aspect);
     camera.top = heightUnits / 2;
     camera.bottom = -camera.top;
     camera.right = camera.top * aspect;

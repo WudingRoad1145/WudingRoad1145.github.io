@@ -6,10 +6,9 @@ import type { createWorkbench } from "./designWorkbench";
 import s from "./DesignIterations.module.css";
 
 const studies = [
-  { id: "concept", label: "Concept", detail: "I made this illustration to show the shape I had in mind.", position: [-1.38, 0.68, -0.12], yaw: 22, pitch: 15 },
-  { id: "oval", label: "Oval assembly", detail: "I prototyped this oval enclosure. Here its front and back fit together.", position: [0, 0.68, -0.12], yaw: -40, pitch: 9 },
-  { id: "plushie", label: "Plush form", detail: "The soft body, modeled around Milu’s face.", position: [1.38, 0.68, -0.12], yaw: 174, pitch: 12 },
-  { id: "working", label: "First working fit", detail: "Our October 23 assembly was the first working prototype that fit inside the plush.", position: [-0.78, -0.62, 0.12], yaw: 22, pitch: 15 },
+  { id: "oval", label: "My concept", detail: "I taught myself CAD to model this oval shape for Milu’s face.", position: [-0.78, 0.68, -0.12], yaw: -40, pitch: 9 },
+  { id: "plushie", label: "Plush form", detail: "The soft body, modeled around Milu’s face.", position: [0.78, 0.68, -0.12], yaw: 174, pitch: 12 },
+  { id: "concept", label: "DVT", detail: "Our enclosure for design validation testing (DVT).", position: [-0.78, -0.62, 0.12], yaw: 22, pitch: 15 },
   { id: "final", label: "Final assembly", detail: "We hired a structural engineer to finalize the CAD. These are the six parts from mold confirmation.", position: [0.78, -0.62, 0.12], yaw: -53, pitch: 48 },
 ] as const;
 type Study = typeof studies[number];
@@ -80,7 +79,7 @@ export default function DesignIterations() {
   return <figure className={s.gallery} aria-label="Milu CAD workbench">
     <div className={s.frame}>
       <canvas ref={canvas} className={s.canvas} tabIndex={ready ? 0 : -1}
-        aria-label="Five Milu models in a shared 3D scene. Arrow keys orbit, plus and minus zoom, Home shows all."
+        aria-label="Milu CAD models. Arrow keys orbit, plus and minus zoom, Home shows all."
         onKeyDown={keydown} />
       {!ready && <div className={s.posters} aria-label="CAD model previews">
         {studies.map(study => <div key={study.id}>
@@ -100,7 +99,7 @@ export default function DesignIterations() {
       <span aria-live="polite">
         {ready ? "Drag to orbit. Select a model for a closer look." :
           status === "error" ? "The 3D scene couldn’t load." :
-          status === "loading" ? "Loading the 3D workbench…" : "Five studies from our workbench."}
+          status === "loading" ? "Loading the 3D workbench…" : "Milu design studies"}
       </span>
       {ready && <div role="group" aria-label="Camera controls">
         <button type="button" aria-label="Zoom out" onClick={() => bench.current?.zoom(0.8)}>−</button>
