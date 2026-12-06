@@ -47,11 +47,13 @@
 .dark { background: #302b30; color: #f7f3f4; --milu-muted: #c9bdc6; --milu-border: #625760; }
 .dark .copy .aside { color: #e7c4d6; border-color: #d68db2; }
 .dark .photo img { background: #3b343a; }
-.filmPair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-width: 0; align-items: center; }
+.filmPair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-width: 0; align-items: start; }
 .page .filmPair figure, .page .singleFilm figure { width: 100%; max-width: none; }
-.page .filmPair figure > div, .page .singleFilm figure > div { aspect-ratio: auto; background: none; }
-.page .filmPair img, .page .filmPair video, .page .singleFilm img, .page .singleFilm video { width: 100%; height: min(48vh, 520px); object-fit: contain; background: #211e21; }
-.page .filmPair button, .page .singleFilm button { height: auto; }
+.page .singleFilm figure > div { aspect-ratio: auto; background: none; }
+.page .filmPair video, .page .singleFilm img, .page .singleFilm video { width: 100%; height: min(48vh, 520px); object-fit: contain; background: #211e21; }
+.page .filmPair video { display: block; }
+.page .filmPair figcaption { margin-top: 8px; }
+.page .singleFilm button { height: auto; }
 .page .filmPair figcaption, .page .singleFilm figcaption { font-size: 14px; color: var(--milu-muted); }
 .singleFilm { max-width: 340px; width: 100%; margin: auto; }
 .photoPair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
@@ -228,7 +230,7 @@
   .invitation > span { font-size: 13px; max-width: 43ch; }
   .page .photo img, .page .photo svg { height: 300px; max-height: 300px; }
   .page .photoPair .photo img { height: 220px; }
-  .page .filmPair img, .page .filmPair video { height: 280px; }
+  .page .filmPair video { height: 280px; }
   .page .singleFilm img, .page .singleFilm video { height: 370px; }
   .photoPair, .filmPair { gap: 14px; }
   .page .communityGrid img { height: 220px; }

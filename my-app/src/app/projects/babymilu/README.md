@@ -6,7 +6,9 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 The browser tab is titled **Milu**. The opening heading asks “How could AI become a welcome part of someone’s day?” The opening invites readers into the story. The short retrospective is accessible from the ending. Chapters pair the original assumption with observations and first-person reflections.
 
-The `#zero` chapter follows Yan’s concept illustration, oval prototype, the plush form, the October 23 working assembly, and the production assembly finalized with a structural engineer. Each of the five CAD files has a selectable, rotatable web model and a static preview. The gallery also includes the supplied 360° film.
+The `#beginning` chapter credits Lora for the animated face shown on Yan’s GoPro and describes the Japantown interviews and the character-alarm and interaction TikToks that followed.
+
+The `#zero` chapter brings all five industrial design studies into a shared 3D playground. The production enclosure uses six mold-confirmation parts in their assembled positions. The following `#factory` chapter pairs the October 28 first plush sample with the finished plush’s 360° film so readers can compare their proportions.
 
 The new `#beta-results` chapter follows the beta workbench. It pairs users’ accounts of taking Milu to meals, work, and commutes with the team’s impression of talking about twice a week. The June retention figures have their own definitions and denominator. The daily-habit question in the closing scorecard links here.
 

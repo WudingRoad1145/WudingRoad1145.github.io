@@ -398,7 +398,7 @@ export default function BabyMiluStory() {
           <div className={s.spread}>
             <Copy label="July 2025 · Will people want a character?" title={<>A GoPro. A Kuromi.<br />A question.</>}>
               <Belief>We thought people who loved a character would want its help getting through the day.</Belief>
-              <p>I put my GoPro inside Kuromi to give her a face. Lora and I took her to Japantown to interview strangers. Then we filmed our character-alarm ideas.</p>
+              <p>I put my GoPro inside Kuromi to give Milu an animated face that Lora designed. We took Kuromi to Japantown to interview strangers, then filmed TikToks showing our character alarms and how we interacted with Milu.</p>
               <p>People liked the idea of hearing from a favorite character. I’d assumed that someone who loved Gojo would also want him to remind them to get out of bed. Those were two different wishes.</p>
               <Reflection>Looking back from 2026, I’d ask a fan to walk me through yesterday. Was there a moment they’d have welcomed a nudge from Gojo? That would have told me more than a like on TikTok.</Reflection>
               {archive("tiktok", "Watch us cringe our way to our first backers on TikTok")}
@@ -428,9 +428,15 @@ export default function BabyMiluStory() {
               <Reflection>Being there let me see a fix the next day. I wish I’d allowed for how long it would still take to make a hundred of them.</Reflection>
               {archive("factory", "Open the factory films & production details")}
             </Copy>
-            <div className={s.filmPair}>
-              <PlayOnDemandClip name="first-sample" title="The first plush sample" caption="October 28 · The first sample." alt="The first white plush sample turned around to show its oversized back" />
-              <PlayOnDemandClip name="hotel-assembly" title="Assembly in the hotel" caption="That evening · Back to the components." alt="Hands assembling the electronic components on a hotel table" />
+            <div className={s.filmPair} role="group" aria-label="Compare the first sample and the finished plush">
+              <figure>
+                <video controls playsInline preload="none" src="/babymilu/build/first-sample.mp4" poster="/babymilu/build/first-sample.jpg" aria-label="First plush sample with its oversized back" />
+                <figcaption>First plush sample · October 28, 2025</figcaption>
+              </figure>
+              <figure>
+                <video controls playsInline preload="none" src="/babymilu/design-iterations/turntable.mp4" poster="/babymilu/design-iterations/turntable.webp" aria-label="360-degree view of the finished Milu plush" />
+                <figcaption>Finished Milu · 360° view</figcaption>
+              </figure>
             </div>
           </div>
         </section>
