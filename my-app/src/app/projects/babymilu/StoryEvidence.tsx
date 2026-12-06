@@ -9,10 +9,12 @@ import PlayOnDemandClip from "./PlayOnDemandClip";
 import Community from "./Community";
 import TikTokVideos from "./TikTokVideos";
 import EnclosurePhoto from "./EnclosurePhoto";
+import LearningEvidence, { type LearningEvidenceKind } from "./LearningEvidence";
 import s from "./story.module.css";
 import d from "./edit.module.css";
 
 export type EvidenceKind =
+  | LearningEvidenceKind
   | "tiktok"
   | "prototypes"
   | "materials"
@@ -159,6 +161,11 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
   };
 
   switch (kind) {
+    case "metrics":
+    case "evaluation":
+    case "cloud":
+    case "memory":
+      return <LearningEvidence kind={kind} />;
     case "tiktok":
       return <TikTokVideos />;
     case "prototypes":
@@ -263,8 +270,8 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
         </div>
         <div>
           <p>
-            <strong>Lanruo Xie</strong> · Cofounder & CEO<br />
-            <strong>Yán Fēng</strong> · Cofounder & CTO<br />
+            <strong>Lanruo (Lora) Xie</strong> · Cofounder & CEO · Product and evaluation design<br />
+            <strong>Yán Fēng</strong> · Cofounder & CTO · Interaction, cloud, memory, hardware, and manufacturing<br />
             <strong>Tammy Chen</strong> · App design<br />
             <strong>Jackson Xie</strong> · Engineering<br />
             <strong>Blossom Okonkwo</strong> · Marketing
