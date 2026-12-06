@@ -246,13 +246,13 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
       </>;
     case "research":
       return <div className={d.notes}>
-        <p>We ran the beta like a sprint: a new batch of hardware every week, support over calls and Discord, fixes in the next batch. We learned fast what broke. We learned much more slowly what Milu was for. Looking back, this is how I’d run user research now.</p>
+        <p>We ran the beta like a sprint: new hardware every week, support over calls and Discord, fixes in the next batch. We learned fast what broke. Understanding what Milu was for took much longer. Looking back, this is how I’d do the research differently.</p>
         <dl className={d.questions}>
-          <div><dt>Ask about yesterday, not someday</dt><dd>When one participant walked us through her whole morning routine, we saw where Milu belonged: waking up. A real day is better evidence than a wish list.</dd></div>
-          <div><dt>Watch what people do</dt><dd>Another participant kept Milu beside her bed but didn’t know what to say to it. Liking Milu and using it were different things. An open invitation to chat was a burden, so we gave every interaction a purpose: an alarm, a reminder, a goodnight.</dd></div>
-          <div><dt>Instrument the product</dt><dd>Battery and charging reports let us see when someone stopped because Milu had simply run out of power, so the app could remind them to charge. A dead battery is the No. 1 reason people stop using most devices, and we redesigned the packaging into a nightstand home where Milu charges while it rests.</dd></div>
-          <div><dt>Affection isn’t usage</dt><dd>Our community made clothes for Milu and took it to lunch. That love was real, and it still didn’t tell us whether Milu had a job in someone’s day. Again and again, feeling accompanied didn’t mean keeping a conversation going.</dd></div>
-          <div><dt>Protect the one question</dt><dd>Our weekly loop was built to ship the next batch. It never forced us to answer the most important question: what do people actually use Milu for? I’d put that question at the top of every week, above the roadmap.</dd></div>
+          <div><dt>Ask about yesterday, not someday</dt><dd>One participant walked us through her morning routine and showed us a place for Milu: waking up. I’d ask for more of those concrete days before turning requests into a roadmap.</dd></div>
+          <div><dt>Watch what affection becomes</dt><dd>Another participant kept Milu beside her bed but didn’t know what to say to it. We gave interactions a purpose: an alarm, a reminder, a goodnight. Liking a character ≠ needing an ongoing conversation. It was our job to understand the difference.</dd></div>
+          <div><dt>Instrument the failures you can act on</dt><dd>Battery and charging reports helped us notice when Milu had run out of power. We added charging reminders in the app and redesigned the packaging as a nightstand home where Milu could charge. That data pointed to a concrete change.</dd></div>
+          <div><dt>Budget time to make sense of it</dt><dd>We accumulated an insane amount of conversation data that led nowhere. Collecting it was easier than understanding it. Next time I’d protect time each week to interpret what we collected and decide what it should change.</dd></div>
+          <div><dt>Start with a job, then ask what to remember</dt><dd>Context without clear intent gave us little direction. I’d start with one thing someone wanted help with, then ask which memories would change how the product helps. Memory matters when it changes behavior; knowing more isn’t an outcome by itself.</dd></div>
         </dl>
       </div>;
     case "credits":
