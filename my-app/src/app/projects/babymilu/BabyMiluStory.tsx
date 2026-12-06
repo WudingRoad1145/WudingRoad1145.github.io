@@ -395,7 +395,7 @@ export default function BabyMiluStory() {
 
         <section id="beginning" tabIndex={-1} className={s.panel} aria-label="July 2025: Will people want a character?">
           <div className={s.spread}>
-            <Copy label="July 2025 · Will people want a character?" title={<>A GoPro. A Kuromi.<br />A question.</>}>
+            <Copy label="July 2025 · Concept Debut" title="Will people want a character?">
               <Belief>We thought people who loved a character would want its help getting through the day.</Belief>
               <p>I put my GoPro inside Kuromi to give Milu an animated face that Lora designed. We took Kuromi to Japantown to interview strangers, then filmed TikToks showing our character alarms and how we interacted with Milu.</p>
               <p>People liked the idea of hearing from a favorite character. I’d assumed that someone who loved Gojo would also want him to remind them to get out of bed. Those were two different wishes.</p>
@@ -408,7 +408,7 @@ export default function BabyMiluStory() {
 
         <section id="zero" tabIndex={-1} className={s.panel} aria-label="Designing a palm-sized companion">
           <div className={s.spread}>
-            <Copy label="August–October 2025 · Designing the body" title="Small enough to carry. Cute like a Labubu. A reason to return?">
+            <Copy label="August–October 2025 · From idea to first prototype" title="Small enough to carry. Cute like a Labubu. A reason to return?">
               <Belief>We thought AI was already smart enough to help. What it lacked was context. I wanted people to be able to reach for Milu wherever they were.</Belief>
               <p>Seeing people carry Labubus on their bags gave me a starting point. I wanted Milu to fit in my palm and feel fluffy, soothing, and familiar before it ever spoke.</p>
               <p>I taught myself CAD to sketch the shape and prototype an oval face. By October 23 we had a working assembly that fit inside the plush. We hired a structural engineer to finish the production CAD.</p>
@@ -424,10 +424,10 @@ export default function BabyMiluStory() {
         <section id="factory" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="October to November 2025: Can we rush the factory?">
           <div className={s.spread}>
             <Copy label="October–November 2025 · Can we rush the factory?" title={<>Our first sample<br />had a very big butt.</>}>
-              <Belief>The factory could make our first units fast enough for a beta.</Belief>
-              <p>The community had voted out the original design, and our first sample had a long way to go. That night I assembled updated components in a hotel room.</p>
-              <p>Onsite, a fix could take a day. But the manufacturing cycle ran on wall-clock time, and no hustle could rush it. So we got hacky: we would hand-make all our beta units.</p>
-              <Reflection>Being there let me see a fix the next day. I wish I’d allowed for how long it would still take to make a hundred of them.</Reflection>
+              <Belief>We thought we had to sell 10,000+ Milus to make the hardware business work. To raise our next round, we needed units in people’s hands fast.</Belief>
+              <p>The community had voted out our original design. After a 14-hour international flight, I almost fainted when I saw our V0 plush case in person. His butt was HUGE! That night I assembled updated components in my hotel room.</p>
+              <p>Onsite, I could see a fix the next day. A whole manufacturing cycle took longer, and no hustle could rush it. Working alongside the factory crew taught me to respect that pace and the patience the work took.</p>
+              <Reflection>For beta, we had to get hacky. We’d build all 100 units by hand.</Reflection>
               {archive("factory", "Open the factory films & production details")}
             </Copy>
             <div className={s.filmPair} role="group" aria-label="Compare the first sample and the finished plush">
@@ -445,11 +445,11 @@ export default function BabyMiluStory() {
 
         <section id="beta" tabIndex={-1} className={s.panel} aria-label="Late 2025 to early 2026: How fast can we learn?">
           <div className={s.spread}>
-            <Copy label="Late 2025–early 2026 · How fast can we learn?" title={<>Through my<br />own hands.</>}>
-              <Belief>Iteration speed is everything: build, ship, listen, and change, every week.</Belief>
+            <Copy label="Late 2025–early 2026 · Beta program" title={<>Through my own hands<br />How fast can we learn?</>}>
+              <Belief>Ship weekly.</Belief>
               <p>Print, assemble, connect, test. We hand-built a hundred beta units while I supported people through calls and Discord.</p>
-              <p>Hardware, firmware, cloud, AI, app, brand, manufacturing, logistics. Keeping everything moving left too little time to ask what mattered.</p>
-              <Reflection>I wish I’d followed one reminder all the way through, from the tap on someone’s phone to whether Milu actually spoke when they needed it.</Reflection>
+              <p>We were juggling hardware, firmware, cloud, AI, the app, branding, manufacturing, and logistics all at once.</p>
+              <Reflection>Beta turned up so many bugs that we spent every day with our heads down fixing them. We missed the most important question. What was the one thing people absolutely loved doing with Milu?</Reflection>
               <div className={s.links}>
                 {archive("beta", "More from the beta workbench")}
                 <button className={s.textButton} onClick={() => goToQuestion("beta-results")}>What did people do with their Milus? →</button>
