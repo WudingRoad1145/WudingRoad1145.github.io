@@ -22,7 +22,8 @@ export type EvidenceKind =
   | "cad"
   | "community"
   | "website"
-  | "credits";
+  | "credits"
+  | "research";
 
 const asset = (name: string) => `/babymilu/${name}`;
 
@@ -208,7 +209,7 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
               <div><dt>Screw tightness</dt><dd>How tight should every screw be?</dd></div>
               <div><dt>Drop testing</dt><dd>How far could Milu fall and still survive?</dd></div>
               <div><dt>Button life</dt><dd>How many presses could a button take and still feel crisp?</dd></div>
-              <div><dt>Child safety</dt><dd>We designed for adults, but children were drawn to Milu too. That had to shape our safety testing.</dd></div>
+              <div><dt>Child safety</dt><dd>We never sold to children, but Milu was too cute. Kids are easily drawn to it, so it had to pass children’s safety tests.</dd></div>
             </dl>
           </div>
           <Clip src="/babymilu/build/shell-closeup.mp4" poster="/babymilu/build/shell-closeup.jpg" label="A new white shell showing the speaker grille, buttons, and USB-C port" title="A new shell, up close" meta="November 8, 2025 · At the factory" />
@@ -243,6 +244,17 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
           </div>)}
         </div>
       </>;
+    case "research":
+      return <div className={d.notes}>
+        <p>We ran the beta like a sprint: a new batch of hardware every week, support over calls and Discord, fixes in the next batch. We learned fast what broke. We learned much more slowly what Milu was for. Looking back, this is how I’d run user research now.</p>
+        <dl className={d.questions}>
+          <div><dt>Ask about yesterday, not someday</dt><dd>When one participant walked us through her whole morning routine, we saw where Milu belonged: waking up. A real day is better evidence than a wish list.</dd></div>
+          <div><dt>Watch what people do</dt><dd>Another participant kept Milu beside her bed but didn’t know what to say to it. Liking Milu and using it were different things. An open invitation to chat was a burden, so we gave every interaction a purpose: an alarm, a reminder, a goodnight.</dd></div>
+          <div><dt>Instrument the product</dt><dd>Battery and charging reports let us see when someone stopped because Milu had simply run out of power, so the app could remind them to charge. A dead battery is the No. 1 reason people stop using most devices, and we redesigned the packaging into a nightstand home where Milu charges while it rests.</dd></div>
+          <div><dt>Affection isn’t usage</dt><dd>Our community made clothes for Milu and took it to lunch. That love was real, and it still didn’t tell us whether Milu had a job in someone’s day. Again and again, feeling accompanied didn’t mean keeping a conversation going.</dd></div>
+          <div><dt>Protect the one question</dt><dd>Our weekly loop was built to ship the next batch. It never forced us to answer the most important question: what do people actually use Milu for? I’d put that question at the top of every week, above the roadmap.</dd></div>
+        </dl>
+      </div>;
     case "credits":
       return <div className={s.footer}>
         <div>

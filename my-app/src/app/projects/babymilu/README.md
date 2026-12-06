@@ -2,6 +2,23 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 5: what we believed, and what happened
+
+Yan asked for a work log that shows growth and leaves readers lessons, with every chapter revisiting a hypothesis. Branch `claude/babymilu-hypotheses`, based on `main` at e8f0b02.
+
+- **Chapter tabs are questions** ("Will people want a character?", "Can we rush the factory?", "Will they pay?"...). Old links still work: `#app-world` opens "How much can we ask of people?", `#shipping` opens "Will they pay?", and `#forward` opens the ending.
+- **Each chapter tests a belief.** `Belief` shows what we believed, with a status (Held up / Partly right / Proved wrong; wrong beliefs are struck through), and `Lesson` closes the chapter with "What I learned". "One into many" is a milestone and has a lesson but no belief.
+- **Beliefs from Yan (December 5):** characters over bland agents held to the end; Labubu-sized, carry-everywhere bonding through frequency (陪伴经济); manufacturing runs on wall-clock time, so the beta was hand-made; iteration speed was the beta's one bet, and it crowded out the question of what people use Milu for; asking people to log their day was too taxing, so Magic Camera and Cosmic Draw made it a game, and the daily draw drove very high app DAU; the bigger market pointed toward gamification and AI entertainment, so BabyMilu stopped and stays a physical companion.
+- **Beliefs drafted for chapters Yan has not reviewed yet:** "a working prototype is most of the way to a product", "soft and hard could be designed separately", "affection and attention would turn into demand", "growing the business and helping people would point the same way", and the nightstand note on the carry-everywhere belief (from Yan's "nightstand discovery").
+- **New chapter, "Your users would lie to you"** (after the beta): the four beta observations from the December 1 version, plus charging data, and five research rules. "Read my full notes on user research" opens a longer reflection (`StoryEvidence` kind `research`).
+- **New chapter, "Should we chase a bigger market?"**: where wanting and helping pulled apart (the app-only version, AI entertainment, and the decision to stop), with a fork diagram.
+- **Beta failures** (Yan): devices running out of battery (battery and charging reports, app reminders, packaging redesigned as a nightstand home that charges Milu) and missed reminders from devices that had gone offline (a real-time clock on the board, then a distributed-systems problem).
+- **Merged:** "Ten at a time" into "Will they pay?" (the orange duffel now illustrates shipping every promised unit; the old copy called these beta units) and "A little home" into "How much can we ask of people?" (the home-room screenshot is no longer on the page).
+- **Removed hedges:** "not a record of that exact first-box moment", "one experiment, not proof of understanding", "not a measured conversion funnel" (now "by my count"), and "an early working belief, reconsidered…".
+- **Credit:** the opening says "my cofounder and I" (Yan's wording, December 5); Lora is named in the wind-down ("Lora and I") and in the credits as Lanruo Xie, cofounder and CEO. Shared beliefs say "we", Yan's own calls say "I".
+- **Opening copy (Yan, December 5):** "My cofounder and I set out to bring AI to everyday consumers and wonder how that could help people become who they want to become…" and "I led interaction, full-stack engineering including hardware, and manufacturing with our team…".
+- **Fit:** every chapter fits one screen at 1440×900, 1536×864, and 1280×800 (the page previously switched to scrolling at 1536×864).
+
 ## December 4: production and the later app
 
 The production chapter now leads with Yan’s full-frame photograph of Milus across the workshop table. An on-demand production archive contains both original photographs and three full-length, click-to-play films. Four supplied MP4s contain three distinct clips: the two 7277 files have identical video and audio payloads. Photos lack capture metadata and video day tags conflict, so captions do not assert a precise capture date or invent assembly/testing steps. See [production provenance](../../../../public/babymilu/production/README.md).

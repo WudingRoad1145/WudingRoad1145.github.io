@@ -130,3 +130,12 @@
   .manufacturingStudy > figure { width: min(100%, 260px); margin-inline: auto; }
   .questions > div { grid-template-columns: 100px 1fr; gap: 14px; }
 }
+
+/* Notes on user research (opened from the "Your users would lie to you" chapter). */
+.notes { max-width: 860px; padding-top: 8px; }
+.page .notes > p { font-size: 18px; line-height: 1.6; max-width: 66ch; }
+.notes .questions > div { grid-template-columns: 230px 1fr; gap: 24px; padding: 16px 0; font-size: 16px; line-height: 1.6; }
+.notes .questions dd { color: var(--milu-ink); }
+@media (max-width: 760px) {
+  .notes .questions > div { grid-template-columns: 1fr; gap: 6px; }
+}
