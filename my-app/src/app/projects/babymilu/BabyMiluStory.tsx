@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import PlayOnDemandClip from "./PlayOnDemandClip";
-import EnclosurePhoto from "./EnclosurePhoto";
+import DesignIterations from "./DesignIterations";
 import type { EvidenceKind } from "./StoryEvidence";
 import base from "./story.module.css";
 import d from "./edit.module.css";
@@ -15,11 +15,12 @@ const StoryEvidence = dynamic(() => import("./StoryEvidence"), {
 });
 
 const chapters = [
-  { id: "overview", label: "How could AI be welcome?", date: "2025–2026" },
+  { id: "overview", label: "Milu", date: "2025–2026" },
   { id: "beginning", label: "Will people want a character?", date: "July 2025" },
-  { id: "zero", label: "Does it belong in every day?", date: "August–October 2025" },
+  { id: "zero", label: "What fits in your palm?", date: "August–October 2025" },
   { id: "factory", label: "Can we rush the factory?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
+  { id: "beta-results", label: "How often did people talk to Milu?", date: "The beta · June 2026 snapshot" },
   { id: "research", label: "Were we asking the right questions?", date: "The beta, looking back" },
   { id: "cloud", label: "What makes a voice reliable?", date: "Building the cloud runtime" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
@@ -41,7 +42,7 @@ const hypotheses = [
   { question: "Does a physical body matter?", chapter: "zero", status: "Not isolated", note: "We never separated the body’s value from the rest." },
   { question: "Do anime characters make people want AI more?", chapter: "beginning", status: "Partly supported", note: "Character preference ≠ a need for ongoing companionship." },
   { question: "Does proactivity matter?", chapter: "beta", status: "Not isolated", note: "Useful reminders didn’t settle the broader question." },
-  { question: "Can it become a daily habit?", chapter: "zero", status: "Mixed", note: "Coming back ≠ becoming a daily habit." },
+  { question: "Can it become a daily habit?", chapter: "beta-results", status: "Mixed", note: "Milu joined daily routines. Conversations seemed to happen about twice a week." },
   { question: "Will people pay $100–200+?", chapter: "demand", status: "Early buyers: yes", note: "$129 had buyers. Wider demand and $200+ remained unresolved." },
 ];
 
@@ -115,7 +116,7 @@ function Photo({ file, alt, caption, eager = false }: {
   file: string; alt: string; caption: string; eager?: boolean;
 }) {
   return <figure className={s.photo}>
-    {file === "proto-three-dvts.webp" ? <EnclosurePhoto alt={alt} /> : <img src={`/babymilu/${file}`} alt={alt} loading={eager ? "eager" : "lazy"} />}
+    <img src={`/babymilu/${file}`} alt={alt} loading={eager ? "eager" : "lazy"} />
     <figcaption>{caption}</figcaption>
   </figure>;
 }
@@ -128,21 +129,12 @@ function Copy({ label, title, children }: { label: string; title: ReactNode; chi
   </div>;
 }
 
-type Verdict = "held" | "partly" | "wrong";
-const verdictWords: Record<Verdict, string> = { held: "Held up", partly: "Partly right", wrong: "Reconsidered" };
-
-/** The belief a chapter tested, with what became of it. */
-function Belief({ verdict, note, children }: { verdict: Verdict; note?: string; children: ReactNode }) {
-  return <div className={s.belief} data-verdict={verdict}>
-    <span className={s.verdict} data-verdict={verdict}>{verdictWords[verdict]}</span>
-    <span className={s.beliefLabel}>We believed</span>{" "}
-    <span className={s.beliefText}>{children}</span>
-    {note && <span className={s.beliefNote}>{note}</span>}
-  </div>;
+function Belief({ children }: { children: ReactNode }) {
+  return <div className={s.belief}><span className={s.beliefLabel}>Our starting point</span> {children}</div>;
 }
 
-function Lesson({ children }: { children: ReactNode }) {
-  return <p className={s.aside}><span className={s.lessonLabel}>What I learned</span>{children}</p>;
+function Reflection({ children }: { children: ReactNode }) {
+  return <p className={s.aside}>{children}</p>;
 }
 
 export default function BabyMiluStory() {
@@ -206,7 +198,7 @@ export default function BabyMiluStory() {
       }
       if (nativeGesture || !event.cancelable) return;
       const target = event.target;
-      if (target instanceof Element && target.closest("input, select, textarea, model-viewer, [contenteditable]")) return;
+      if (target instanceof Element && target.closest("input, select, textarea, model-viewer:not([disable-zoom]), [contenteditable]")) return;
 
       // Decide from the gesture, not one noisy diagonal trackpad event.
       const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
@@ -384,14 +376,13 @@ export default function BabyMiluStory() {
 
       <div ref={viewport} className={s.sequence} onScroll={onScroll} onKeyDown={onKeys}
         tabIndex={0} role="region" aria-label={reading ? "BabyMilu story. Swipe sideways or use left and right arrow keys to move between chapters. Scroll the page to read." : "BabyMilu story. Scroll down or up, or use left and right arrow keys, to move between chapters."}>
-        <section id="overview" tabIndex={-1} className={`${s.panel} ${s.overview}`} aria-label="The question we started with">
+        <section id="overview" tabIndex={-1} className={`${s.panel} ${s.overview}`} aria-label="Milu">
           <div className={s.spread}>
             <div className={s.copy}>
-              <span className={s.label}>The question we started with</span>
-              <h1>How could AI become a <em>welcome</em> part of someone’s day?</h1>
+              <h1>Milu</h1>
               <p>My cofounder and I set out to bring AI to everyday consumers, asking how it could help people become who they want to be. We started with a character in ordinary life: a talking plush with a screen for a face, and an app.</p>
               <p>I led interaction, full-stack engineering—from cloud and memory to hardware—and manufacturing with our team: 100 hand-built beta units and shipments across 40 states.</p>
-              {archive("summary", "What we got wrong · the short version ↗")}
+              <p>Come along from our first GoPro experiment to the day we shipped. Looking back, I can see where the people who lived with Milu changed my mind.</p>
               <span className={s.status}>Cofounder & CTO · Wound down November 2026</span>
               <div className={s.invitation}>
                 <button className={s.start} onClick={() => go(1)}>See and wonder with us <span aria-hidden="true">→</span></button>
@@ -405,43 +396,35 @@ export default function BabyMiluStory() {
         <section id="beginning" tabIndex={-1} className={s.panel} aria-label="July 2025: Will people want a character?">
           <div className={s.spread}>
             <Copy label="July 2025 · Will people want a character?" title={<>A GoPro. A Kuromi.<br />A question.</>}>
-              <Belief verdict="partly" note="Attraction didn’t establish a recurring need.">People would come for the cuteness and stay for the personal AI.</Belief>
-              <p>We put my GoPro inside a Kuromi, simulated the face, and interviewed strangers in Japantown. Our character-alarm TikToks brought our first backers before I wrote firmware.</p>
-              <p>People we heard from preferred a character. But “I love Gojo” ≠ needing him in my life. They could want stories; we were building an assistant.</p>
-              <Lesson>The prototype tested attraction. We still needed to find a job in someone’s day.</Lesson>
-              {archive("tiktok", "Watch the early TikToks")}
+              <Belief>We thought people who loved a character would want its help getting through the day.</Belief>
+              <p>I put my GoPro inside Kuromi to give her a face. Lora and I took her to Japantown to interview strangers. Then we filmed our character-alarm ideas.</p>
+              <p>People liked the idea of hearing from a favorite character. I’d assumed that someone who loved Gojo would also want him to remind them to get out of bed. Those were two different wishes.</p>
+              <Reflection>Looking back from 2026, I’d ask a fan to walk me through yesterday. Was there a moment they’d have welcomed a nudge from Gojo? That would have told me more than a like on TikTok.</Reflection>
+              {archive("tiktok", "Watch us cringe our way to our first backers on TikTok")}
             </Copy>
-            <Photo file="prototype.webp" alt="A dismantled Kuromi plush with a GoPro fitted into its face" caption="July 2025 · The animation was simulated. The GoPro was mine." />
+            <Photo file="prototype.webp" alt="A dismantled Kuromi plush with a GoPro fitted into its face" caption="I took apart a poor Kuromi I bought in Chinatown. The idea went viral on TikTok before I’d written a single line of code." />
           </div>
         </section>
 
-        <section id="zero" tabIndex={-1} className={s.panel} aria-label="August to October 2025: Does it belong in every day?">
+        <section id="zero" tabIndex={-1} className={s.panel} aria-label="Designing a palm-sized companion">
           <div className={s.spread}>
-            <Copy label="August–October 2025 · Does it belong in every day?" title={<>Small enough to carry.<br />A reason to return?</>}>
-              <Belief verdict="partly">A small body, carried everywhere, would turn frequency into a bond (陪伴经济).</Belief>
-              <p>In Shenzhen, the oval face became round for the mold; the first interior ran hot. We designed for constant presence before understanding the routine.</p>
-              <p>A 饭搭子 (meal buddy) or 学习搭子 (study partner) shares an activity. What activity earned Milu that place?</p>
-              <Lesson>Coming back ≠ becoming a daily habit. Neither retention figure settled the routine.</Lesson>
-              <div className={s.links}>{archive("metrics", "The numbers & their limits")}{archive("prototypes", "Prototypes & first demos")}{archive("materials", "Material references")}</div>
+            <Copy label="August–October 2025 · Designing the body" title="Small enough to carry. Cute like a Labubu. A reason to return?">
+              <Belief>We thought AI was already smart enough to help. What it lacked was context. I wanted people to be able to reach for Milu wherever they were.</Belief>
+              <p>Seeing people carry Labubus on their bags gave me a starting point. I wanted Milu to fit in my palm and feel fluffy, soothing, and familiar before it ever spoke.</p>
+              <p>I taught myself CAD to sketch the shape and prototype an oval face. By October 23 we had a working assembly that fit inside the plush. We hired a structural engineer to finish the production CAD.</p>
+              <div className={s.links}>{archive("prototypes", "My early prototypes & first demos")}{archive("materials", "The materials I had in mind")}</div>
             </Copy>
-            <div className={s.retentionMedia}>
-              <Photo file="proto-three-dvts.webp" alt="Three design-validation prototypes with a rectangular, oval, and circular enclosure" caption="Three early enclosures, side by side. The mold decided the shape." />
-              <dl className={s.retentionPair} aria-label="June 2026 beta snapshot: plush D30 retention">
-                <div className={s.retentionContext}><dt>June 2026 beta snapshot</dt><dd>Plush retention · D30</dd></div>
-                <div><dt>D30 rolling</dt><dd>79.4% <span>77 / 97</span></dd></div>
-                <div><dt>D30 exact-day</dt><dd>22.7% <span>22 / 97</span></dd></div>
-              </dl>
-            </div>
+            <DesignIterations />
           </div>
         </section>
 
         <section id="factory" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="October to November 2025: Can we rush the factory?">
           <div className={s.spread}>
             <Copy label="October–November 2025 · Can we rush the factory?" title={<>Our first sample<br />had a very big butt.</>}>
-              <Belief verdict="wrong">The factory could make our first units fast enough for a beta.</Belief>
+              <Belief>The factory could make our first units fast enough for a beta.</Belief>
               <p>The community had voted out the original design, and our first sample had a long way to go. That night I assembled updated components in a hotel room.</p>
               <p>Onsite, a fix could take a day. But the manufacturing cycle ran on wall-clock time, and no hustle could rush it. So we got hacky: we would hand-make all our beta units.</p>
-              <Lesson>Standing next to a feedback loop shortens it. Nothing shortens wall-clock time, so plan your learning around the factory’s clock.</Lesson>
+              <Reflection>Being there let me see a fix the next day. I wish I’d allowed for how long it would still take to make a hundred of them.</Reflection>
               {archive("factory", "Open the factory films & production details")}
             </Copy>
             <div className={s.filmPair}>
@@ -454,13 +437,13 @@ export default function BabyMiluStory() {
         <section id="beta" tabIndex={-1} className={s.panel} aria-label="Late 2025 to early 2026: How fast can we learn?">
           <div className={s.spread}>
             <Copy label="Late 2025–early 2026 · How fast can we learn?" title={<>Through my<br />own hands.</>}>
-              <Belief verdict="partly" note="Speed found our failures fast. It never asked what Milu was for.">Iteration speed is everything: build, ship, listen, and change, every week.</Belief>
+              <Belief>Iteration speed is everything: build, ship, listen, and change, every week.</Belief>
               <p>Print, assemble, connect, test. We hand-built a hundred beta units while I supported people through calls and Discord.</p>
               <p>Hardware, firmware, cloud, AI, app, brand, manufacturing, logistics. Keeping everything moving left too little time to ask what mattered.</p>
-              <Lesson>Setting a reminder ≠ receiving help. Instrument the whole interaction, including where it fails.</Lesson>
+              <Reflection>I wish I’d followed one reminder all the way through, from the tap on someone’s phone to whether Milu actually spoke when they needed it.</Reflection>
               <div className={s.links}>
                 {archive("beta", "More from the beta workbench")}
-                <button className={s.textButton} onClick={() => goToQuestion("research")}>What were we learning? →</button>
+                <button className={s.textButton} onClick={() => goToQuestion("beta-results")}>What did people do with their Milus? →</button>
               </div>
             </Copy>
             <div className={s.betaSide}>
@@ -476,10 +459,29 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
+        <section id="beta-results" tabIndex={-1} className={s.panel} aria-label="Beta results: How often did people talk to Milu?">
+          <div className={s.spread}>
+            <Copy label="Beta results · June 2026" title="Someone gave Milu a seat at work.">
+              <p>People told us Milu came along to lunch, study sessions, and their commute. One person even made a seat for Milu on their desk. Being small and cute got Milu through the door. Seeing that little face every day seemed to help people grow attached.</p>
+              <p>From what people told us, talking to Milu seemed to come naturally about twice a week. We panicked. Every investor wanted to know how many people used Milu daily.</p>
+              <Reflection>I wish we’d asked what made someone want to talk on those two days. Counting daily users couldn’t tell us what happened at lunch.</Reflection>
+              {archive("metrics", "The numbers & their limits")}
+            </Copy>
+            <figure className={s.betaRetention}>
+              <figcaption>Who came back to the plush? <span>June 2026 · 97 beta users in the day-30 cohort</span></figcaption>
+              <dl>
+                <div><dt>On day 30 or later <small>Rolling retention</small></dt><dd><strong>79.4%</strong> · 77 of 97</dd></div>
+                <div><dt>On day 30 itself <small>Exact-day retention</small></dt><dd><strong>22.7%</strong> · 22 of 97</dd></div>
+              </dl>
+              <p>Both figures count people who returned. The memo didn’t specify which event counted as a return, so we couldn’t use it to count conversations.</p>
+            </figure>
+          </div>
+        </section>
+
         <section id="research" tabIndex={-1} className={s.panel} aria-label="Looking back at the beta: Were we asking the right questions?">
           <div className={s.spread}>
             <Copy label="The beta, looking back · What is Milu actually for?" title={<>Were we asking<br />the right questions?</>}>
-              <Belief verdict="wrong">Asking what people wanted would tell us what to build.</Belief>
+              <Belief>Asking what people wanted would tell us what to build.</Belief>
               <p>Our Discord was loving and full of requests. Making sense of what people did took far more work than collecting their words. This is how I’d run research now:</p>
               <ol className={s.rules}>
                 <li><strong>Ask about yesterday.</strong> Start with a real routine.</li>
@@ -507,7 +509,7 @@ export default function BabyMiluStory() {
             <Copy label="My engineering work · Cloud voice runtime" title={<>A voice needs more<br />than a model.</>}>
               <p>With our team, I built the cloud voice runtime. Live audio needed its own state; a slow provider couldn’t be allowed to stall the conversation loop.</p>
               <p>I separated connection-specific decoding from reusable speech detection, and moved blocking provider calls off the event loop with bounded waits.</p>
-              <Lesson>Reliability is part of the interaction. Decide what happens when a dependency is slow or capacity runs out.</Lesson>
+              <Reflection>When a provider took too long, someone was holding a plush and waiting for it to answer. That’s the part of server reliability I think about now.</Reflection>
               {archive("cloud", "Inside the cloud server")}
             </Copy>
             <figure className={s.systemSketch}>
@@ -525,10 +527,10 @@ export default function BabyMiluStory() {
         <section id="workshop" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="February 2026: Is working the same as ready?">
           <div className={s.spread}>
             <Copy label="February 2026 · Is working the same as ready?" title={<>A working prototype<br />was only a beginning.</>}>
-              <Belief verdict="wrong">A working prototype is most of the way to a product.</Belief>
+              <Belief>A working prototype is most of the way to a product.</Belief>
               <p>In Dongguan, I ate and slept in the workshop, and saw how laborious the work is for the people who make our things.</p>
               <p>How tight should each screw be? How far could Milu fall? How many presses could a button take and still feel crisp? And though we never sold to children, Milu was too cute for kids to ignore, so it had to pass children’s safety tests.</p>
-              <Lesson>Design for whoever will pick it up, not only for whoever you sell to.</Lesson>
+              <Reflection>I’d put an early unit in the hands of everyone who might pick it up, including the people who never ordered one.</Reflection>
               {archive("factory", "The details we still had to tune")}
             </Copy>
             <Photo file="build/shell-closeup.jpg" alt="A white enclosure showing the speaker grille, buttons, and USB-C port" caption="An earlier shell, November 8, 2025 · Speaker grille, buttons, and USB-C." />
@@ -538,10 +540,10 @@ export default function BabyMiluStory() {
         <section id="cad" tabIndex={-1} className={s.panel} aria-label="April to May 2026: Can soft and hard be designed apart?">
           <div className={s.spread}>
             <Copy label="April–May 2026 · Can soft and hard be designed apart?" title={<>The little<br />carrying loop.</>}>
-              <Belief verdict="wrong">The soft body and the hard core could be designed separately.</Belief>
+              <Belief>The soft body and the hard core could be designed separately.</Belief>
               <p>Pick Milu up by its hanger: the fabric lifts, but the electronic core has weight.</p>
               <p>I worked through mounting approaches with mechanical and factory collaborators. The loop had to carry the load, protect the core, and be sewn into the body while keeping the face usable.</p>
-              <Lesson>Products fail at the joints, between materials and between disciplines. Design the joint early.</Lesson>
+              <Reflection>Next time I’d bring the plush maker and the structural engineer together over the same piece much earlier.</Reflection>
               {archive("cad", "Turn the top cover and loop around in 3D")}
             </Copy>
             <div className={s.photoPair}>
@@ -554,10 +556,10 @@ export default function BabyMiluStory() {
         <section id="production" tabIndex={-1} className={s.panel} aria-label="June 2026: Can one become many?">
           <div className={s.spread}>
             <Copy label="June 2026 · Can one become many?" title={<>A product<br />in a box.</>}>
-              <Belief verdict="wrong">We could scale the body while still discovering the value inside it.</Belief>
+              <Belief>We could scale the body while still discovering the value inside it.</Belief>
               <p>The first time I saw the finished product in its box, I pretty much cried. “Our baby is ready to see the world.”</p>
               <p>Looking back, we scaled the container too early. Manufacturing, inventory, certification, and price locked in before we had found the recurring experience.</p>
-              <Lesson>Hardware shrinks your margin for error—including which experiments you can afford to run next.</Lesson>
+              <Reflection>I’d test what people came back for before ordering hundreds of bodies. Every design change cost more after that order.</Reflection>
               <div className={s.links}>{archive("production", "More photographs & films from production")}{archive("credits", "Meet the people who made it possible")}</div>
             </Copy>
             <div className={s.photoPair}>
@@ -570,10 +572,10 @@ export default function BabyMiluStory() {
         <section id="community" tabIndex={-1} className={`${s.panel} ${s.family}`} aria-label="Life with Milu: Will they make it theirs?">
           <div className={s.spread}>
             <Copy label="Life with Milu · Will they make it theirs?" title={<>You made<br />room for Milu.</>}>
-              <Belief verdict="held" note="For some people. We hadn’t found how that devotion would extend to more.">People would make Milu their own.</Belief>
+              <Belief>People would make Milu their own.</Belief>
               <p>At lunch. Beside a dog. In a little sweater someone found just for him. People made a world around Milu that we could never have designed on our own.</p>
               <p>Your patience, inventions, and bug reports shaped the next version. Thank you. These were our most devoted users; their experience wasn’t everyone’s.</p>
-              <Lesson>Depth of love ≠ a path to growth. Both deserved our attention.</Lesson>
+              <Reflection>The sweaters still mean a lot to me. They tell me what Milu meant to the people who made them. I had far less to go on when I tried to imagine our next hundred customers.</Reflection>
               {archive("community", "Open the family album & community shrine")}
             </Copy>
             <div className={s.communityGrid}>
@@ -588,10 +590,10 @@ export default function BabyMiluStory() {
         <section id="listening" tabIndex={-1} className={s.panel} aria-label="Spring to summer 2026: How much can we ask of people?">
           <div className={s.spread}>
             <Copy label="Spring–summer 2026 · How much can we ask of people?" title={<>More context.<br />Better help?</>}>
-              <Belief verdict="wrong">If Milu knew enough about someone, it would know how to help.</Belief>
+              <Belief>If Milu knew enough about someone, it would know how to help.</Belief>
               <p>People still set reminders in the app. Magic Camera and Cosmic Draw made sharing context playful. I built background memory from conversations, reminders, and Magic Camera: compact facts, open loops, and prepared greetings.</p>
               <p>But we accumulated an insane amount of conversation data that led nowhere. Remembering more ≠ knowing when or how to help.</p>
-              <Lesson>Start with what someone wants help doing. Memory matters when it changes what the product does.</Lesson>
+              <Reflection>Now I’d start with one thing someone wants help doing, then ask what Milu could remember that would change how it helps.</Reflection>
               {archive("memory", "Inside memory & prepared greetings")}
             </Copy>
             <div className={s.appScreens}>
@@ -616,7 +618,7 @@ export default function BabyMiluStory() {
             <Copy label="The evaluation project · Design led largely by Lora" title={<>A better score.<br />A better companion?</>}>
               <p>Lora led much of our evaluation design. Reviewers annotated conversations before seeing model or peer judgments; prompt variants faced the same conversation turns.</p>
               <p>In one documented run, the combined score improved while the assistant-tone score got worse. The active judge still needed calibration against human labels.</p>
-              <Lesson>A better average can hide the behavior you most wanted to fix. Inspect the parts, then check against human judgment.</Lesson>
+              <Reflection>I’d read the replies where the scores disagreed and ask people to judge them before trusting the average.</Reflection>
               {archive("evaluation", "Inside the evaluation work")}
             </Copy>
             <figure className={s.evalSketch}>
@@ -634,10 +636,10 @@ export default function BabyMiluStory() {
         <section id="demand" tabIndex={-1} className={s.panel} aria-label="December 2025 to August 2026: Will they pay?">
           <div className={s.spread}>
             <Copy label="December 2025–August 2026 · Will they pay?" title={<>People paid.<br />Could demand grow?</>}>
-              <Belief verdict="partly" note="$129 had buyers. Wider demand and $200+ were still open.">Early enthusiasm would become repeatable demand.</Belief>
+              <Belief>Early enthusiasm would become repeatable demand.</Belief>
               <p>A 100-unit preorder batch at $129 sold out in 21 minutes. Our vending experiment later recorded 40 orders averaging $32.11. Early demand was real.</p>
               <p>At Anime NYC, by my count, about 5,000 passed our booth; fewer than ten seriously considered buying. That didn’t isolate price, audience, or the offer. We still shipped what we’d promised—ten at a time, in my orange duffel.</p>
-              <Lesson>Early buyers ≠ repeatable growth. Test beyond the first believers before scaling.</Lesson>
+              <Reflection>I knew people would pay $129. I still couldn’t tell who would buy the next batch once we’d reached our first believers.</Reflection>
               {archive("metrics", "Sales, retention & what we counted")}
             </Copy>
             <div className={s.shippingPhotos}>
@@ -660,11 +662,11 @@ export default function BabyMiluStory() {
         <section id="fork" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="Late 2026: Should we chase a bigger market?">
           <div className={s.spread}>
             <Copy label="Late 2026 · Should we chase a bigger market?" title={<>Where wanting and<br />helping pulled apart.</>}>
-              <Belief verdict="wrong">Growing the business and helping people would point the same way.</Belief>
+              <Belief>Growing the business and helping people would point the same way.</Belief>
               <p>We hadn’t found enough demand for our original design. We tried an app-only version; the daily draw had shown how games could bring people back.</p>
               <p>The direction we saw led toward AI entertainment and more time in the product. We chose to stop rather than keep building toward that.</p>
               <p>Next time, I’d account for inference cost from day one. It shapes which behaviors we can afford to encourage.</p>
-              <Lesson>Choose which behaviors are worth encouraging before optimizing their frequency.</Lesson>
+              <Reflection>If I built this again, I’d ask what I hoped someone could do more often in their own life before counting how often they opened our app.</Reflection>
             </Copy>
             <div className={s.fork}>
               <p className={s.forkStart}><span>Where we stood</span>Loved by some. Repeatable demand still unresolved.</p>
@@ -705,7 +707,7 @@ export default function BabyMiluStory() {
                 <li>Learn through shared experience</li>
                 <li>Become personal</li>
               </ol>
-              <Link href="/projects">Back to the collection of questions</Link>
+              <div className={s.links}>{archive("summary", "What I’d do differently")}<Link href="/projects">Back to the collection of questions</Link></div>
             </div>
           </div>
         </section>
@@ -731,7 +733,7 @@ export default function BabyMiluStory() {
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close();
       }}>
       {evidence && <>
-        <div className={s.dialogHeader}><h2 id="evidence-title">{evidenceTitles[evidence]}</h2><button autoFocus onClick={() => dialog.current?.close()}>Close</button></div>
+        <div className={s.dialogHeader} data-summary={evidence === "summary"}><h2 id="evidence-title">{evidenceTitles[evidence]}</h2><button autoFocus onClick={() => dialog.current?.close()}>Close</button></div>
         <div className={s.dialogBody}>{evidence === "summary" ? <div className={s.summary}>
           <p className={s.summaryIntro}>Four things I’d change if I started again. The chapters show how we learned them.</p>
           <ol>
