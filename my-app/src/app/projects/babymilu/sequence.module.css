@@ -86,8 +86,11 @@
 .page .reflection .lesson p { font-family: MiluSerif, Georgia, serif; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.25; letter-spacing: -.025em; }
 .reflection a { display: inline-block; font-size: 15px; margin-top: 24px; text-underline-offset: 5px; }
 .navigation { min-width: 0; border-top: 1px solid var(--milu-border); }
-.chapterStrip { position: relative; display: flex; overflow-x: auto; gap: 24px; padding: 0 4.5%; height: 45px; scrollbar-width: thin; }
-.page .chapterStrip button { flex: 0 0 auto; font-size: 14px; white-space: nowrap; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--milu-muted); padding: 10px 0; }
+.chapterStrip { position: relative; display: flex; overflow-x: auto; gap: 2px; padding: 0 4.5%; height: 45px; scrollbar-width: thin; }
+.page .chapterStrip button { flex: 0 0 auto; font-size: 14px; white-space: nowrap; background: var(--chapter-tint, #f4f1e8); border: 0; border-bottom: 2px solid transparent; color: var(--milu-muted); padding: 10px 12px; }
+.chapterStrip button[aria-controls="the-beta"], .chapterStrip button[aria-controls="the-beta"] ~ button { --chapter-tint: #f3e9e0; }
+.chapterStrip button[aria-controls="production-intro"], .chapterStrip button[aria-controls="production-intro"] ~ button { --chapter-tint: #e7eee6; }
+.chapterStrip button[aria-controls="growth"], .chapterStrip button[aria-controls="growth"] ~ button { --chapter-tint: #eee8f1; }
 .page .chapterStrip button[aria-current] { color: var(--milu-ink); border-color: #9e456c; }
 .transport { display: flex; align-items: center; justify-content: space-between; padding: 8px 4.5%; gap: 14px; min-height: 60px; border-top: 1px solid var(--milu-border); }
 .progress { font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -236,7 +239,7 @@
   .photoPair, .filmPair { gap: 14px; }
   .reflection { border-left: 0; border-top: 1px solid var(--milu-border); padding: 28px 0 0; }
   .page .reflection .lesson p { font-size: 26px; }
-  .chapterStrip { padding-inline: 20px; gap: 22px; }
+  .chapterStrip { padding-inline: 20px; }
   .transport { padding-inline: 20px; gap: 8px; min-height: 56px; }
   .progress > span { display: none; }
   .page .transport button { min-height: 40px; padding: 8px 14px; }
