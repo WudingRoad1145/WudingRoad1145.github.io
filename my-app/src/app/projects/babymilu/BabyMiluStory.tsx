@@ -439,10 +439,11 @@ export default function BabyMiluStory() {
             <div className={s.copy}>
               <span className={s.label}>Designing a companion</span>
               <h2 id="character-title">So who is Milu?<br />What should they do?</h2>
-              <p>One Milu might be mischievous, another soft-spoken. Either way, I wanted a good conversation to end with you putting Milu down, ready to do something you cared about. Maybe you’d call someone you missed. Maybe you’d open the application you’d been putting off and think, “I can write the first line.”</p>
+              <p>You could create your own character in the BabyMilu app. Yours might be mischievous or soft-spoken, but every Milu had a generous streak. I wanted a good conversation to end with you putting Milu down, ready to call someone you missed or write the first line of an application you’d been putting off.</p>
               <p>With our team, I built the cloud voice server and the memory system behind those conversations. Between chats, a worker could pick out an unfinished plan and prepare a greeting in that character’s voice.</p>
-              <Reflection>I’d test the same memory in two conversations. If I’d asked Milu to check in after Friday’s exam, “How did it go?” would feel welcome on Saturday. If I picked it up to set an alarm, I’d want the exam to wait.</Reflection>
+              <p>We wanted to explore a third kind of relationship alongside pets and friends. You gave Milu a personality and a place in your life. In return, we hoped Milu would help you make time for the people and plans you cared about.</p>
               <div className={s.links}>
+                <button className={s.textButton} onClick={() => goToQuestion("listening")}>See the BabyMilu app →</button>
                 {archive("memory", "Inside memory & prepared greetings")}
                 {archive("cloud", "Inside the cloud server")}
               </div>
@@ -596,6 +597,12 @@ export default function BabyMiluStory() {
               <Reflection>Now I’d start with one thing someone wants help doing, then ask what Milu could remember that would change how it helps.</Reflection>
             </Copy>
             <div className={s.appScreens}>
+              <figure className={s.photo}>
+                <a href="/babymilu/app-additions/app-home-room.webp" target="_blank" rel="noreferrer" aria-label="Open the BabyMilu home screen at full size">
+                  <img src="/babymilu/app-additions/app-home-room.webp" width={1206} height={2622} alt="Milu’s room on the BabyMilu app home screen" loading="lazy" />
+                </a>
+                <figcaption>Milu’s room in the app, July 2026.</figcaption>
+              </figure>
               <figure className={s.photo}>
                 <a href="/babymilu/magic-camera.webp" target="_blank" rel="noreferrer" aria-label="Open the Magic Camera screenshot at full size">
                   <img src="/babymilu/magic-camera.webp" alt="A Magic Camera post: a character steps into a photo beside a BabyMilu plush in a knitted sweater" loading="lazy" />

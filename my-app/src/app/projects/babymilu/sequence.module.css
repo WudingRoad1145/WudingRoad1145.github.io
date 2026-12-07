@@ -81,7 +81,7 @@
 .page .shippingPhotos img { display: block; height: min(42vh, 430px); max-height: none; object-fit: contain; }
 .shippingPhotos a { display: block; }
 .shippingPhotos a:focus-visible { outline: 2px solid #9e456c; outline-offset: 4px; }
-.appScreens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.appScreens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .appScreens a { display: block; }
 .appScreens a:focus-visible { outline: 2px solid #9e456c; outline-offset: 4px; }
 .page .appScreens img { display: block; height: min(48vh, 520px); max-height: none; background: transparent; }
