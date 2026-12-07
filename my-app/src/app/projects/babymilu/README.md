@@ -6,11 +6,11 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 The projects card uses the story’s opening question. Visitors arriving from the homepage can return to their spot using “← Back to home” beside “All questions” in the story masthead.
 
-The arrow beside the opening photo leads to `#brand`, the second of 20 chapters. It fades gently twice and stays still for readers who prefer reduced motion. The beta begins at `#the-beta`, production at `#production-intro`, and growth at `#growth`. After the Growth divider, `#listening` introduces Cosmic Draw and daily returns, `#demand` asks how far that interest could grow, and `#fork` describes the decision to stop. The retrospective links its bundled product bets to the beta results.
+The arrow beside the opening photo leads to `#brand`, the second of 20 chapters. It fades gently twice and stays still for readers who prefer reduced motion. The beta begins at `#the-beta`, production at `#production-intro`, and growth at `#growth`. After the Growth divider, `#demand` asks how big the hardware market was. “What if it’s just an App?” (`#listening`) follows the shift to software, daily returns for Cosmic Draw, and the growing use of the app for entertainment. In `#fork`, the founders describe why they stopped. The retrospective links its bundled product bets to the beta results.
 
 The name story sits beside the original lavender launch animation in `public/babymilu/cinema/landing.mp4`. The film loops silently while the chapter is visible. Visitors can pause it or play it from the still poster when they prefer reduced motion.
 
-Pink marginal notes describe what Yan would try today. The engineering pace in the beta chapter is Yan’s recollection. Concept Debut gives the timed sellout, and the context chapter explains what the conversation data failed to tell the team. Beta results holds the June figures and their limits. The character chapter holds the memory and voice-server drawers.
+Pink marginal notes include Yan’s account of assembling samples on the factory floor and what she would measure in a future beta. The interview percentage and quotation in Concept Debut come from Yan’s account of the people the team interviewed. Beta results describes investors’ questions about daily active users and explains why the team paid attention to day-30 return. The character chapter holds the memory and voice-server drawers.
 
 ## December 5 follow-up: Milu’s industrial design and beta results
 

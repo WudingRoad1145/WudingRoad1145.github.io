@@ -35,8 +35,8 @@ const chapters = [
   { id: "cad", label: "Too cute for an adult product?" },
   { id: "production", label: "Can one become many?" },
   { id: "growth", label: "Growth", opensPart: 4 },
-  { id: "listening", label: "How does Milu get to know our users?" },
   { id: "demand", label: "How big is this market?" },
+  { id: "listening", label: "What if it’s just an App?" },
   { id: "fork", label: "Should we chase a bigger market?" },
   { id: "ending", label: "Looking back" },
 ];
@@ -350,7 +350,7 @@ export default function BabyMiluStory() {
             (event.currentTarget.children[active] as HTMLElement).focus({ preventScroll: true });
           }
         }}
-        tabIndex={0} role="region" aria-label={reading ? "BabyMilu story. Scroll within a chapter to read. Swipe sideways or use left and right arrow keys to change chapters." : "BabyMilu story. Scroll down or up, or use left and right arrow keys, to move between chapters."}>
+        tabIndex={0} role="region" aria-label={reading ? "BabyMilu story. Scroll within a chapter to read. Scroll left or right, swipe sideways, or use left and right arrow keys to change chapters." : "BabyMilu story. Scroll right or down to continue, left or up to go back. You can also use the left and right arrow keys."}>
         <section id="overview" tabIndex={-1} className={`${s.panel} ${s.overview}`} aria-labelledby="opening-question">
           <div className={s.spread}>
             <div className={s.copy}>
@@ -394,7 +394,7 @@ export default function BabyMiluStory() {
               <p>A friend stuck with a habit when I reminded him because he didn’t want to let me down. I wondered if he’d feel that pull from a favorite character, too.</p>
               <p>Lora designed Milu’s animated face, and I put my GoPro inside a Kuromi plush to bring it to life. We took it to Japantown to interview strangers, then filmed our character alarms and conversations. {archive("tiktok", "Watch us cringe our way to our first backers on TikTok")}</p>
               <p>People loved the idea that the character they cared about might care about them, too. I figured waking up to Gojo’s voice beat BEEP BEEP BEEP and three seconds of wondering whether to evacuate. That December, our first limited-edition batch of 100 Milus sold out on preorder in 21 minutes.</p>
-              <p>Yes, they do.</p>
+              <p>People love characters. What surprised us was that more than 80% of the people we interviewed weren’t frequent ChatGPT users. Some told us, “I don’t get much help from it for my everyday work.”</p>
             </Copy>
             <Photo file="prototype.webp" alt="A dismantled Kuromi plush with a GoPro fitted into its face" caption="I took apart a poor Kuromi I bought in Chinatown. The idea went viral on TikTok before I’d written a single line of code." />
           </div>
@@ -462,7 +462,7 @@ export default function BabyMiluStory() {
               <Belief>We thought success meant selling 10,000+ Milus. To raise our next round, we needed them in people’s hands fast.</Belief>
               <p>Our community voted out the first design, so we hired our plush partner to make a new sample. After a 14-hour flight, I held him and nearly fainted. His butt was HUGE! It had been hard to get his proportions right while our plush partner and I were working remotely. That night in my hotel room, I fitted the new parts and tried doll clothes to even out his proportions.</p>
               <p>The crew could show me a fix the next day. Quality and compliance checks on a full run took real wall-clock time. I couldn’t afford a shipment that didn’t match the sample, so we decided to build all 100 beta units by hand. Yes, it was brutal.</p>
-              <Reflection>Next time I’d assemble a sample alongside the crew and check every part on the bill of materials before signing off on a production run.</Reflection>
+              <Reflection>I had to set my pride aside and learn manufacturing from the ground up. I went through every item on the bill of materials and assembled samples with the factory crew so I’d know firsthand what could go wrong before I signed off on a run.</Reflection>
             </Copy>
             <div>
               <div className={s.filmPair} role="group" aria-label="Compare the first sample and the finished plush">
@@ -483,9 +483,9 @@ export default function BabyMiluStory() {
         <section id="beta" tabIndex={-1} className={s.panel} aria-label="Late 2025 to early 2026: How fast can we learn?">
           <div className={`${s.spread} ${s.betaSpread}`}>
             <Copy label="Late 2025–early 2026 · Beta program" title={<>Through my own hands<br />How fast can we learn?</>}>
-              <ol className={s.failures} aria-label="What the beta broke first">
+              <ol className={s.failures} aria-label="Major beta fixes">
                 {failures.map((failure, index) => <li key={failure.title}>
-                  <span>Failure {index + 1}</span>
+                  <span>Major Fix {index + 1}</span>
                   <h3>{failure.title}</h3>
                   <p>{failure.body}</p>
                 </li>)}
@@ -505,11 +505,11 @@ export default function BabyMiluStory() {
           <div className={`${s.spread} ${s.resultsSpread}`}>
             <div className={s.copy}>
               <span className={s.label}>Beta results · June 2026</span>
-              <p className={s.resultsLead}>We were too busy fixing bugs to ask.</p>
+              <p className={s.resultsLead}>The hardware was finally stable. We’d been too busy fixing bugs to ask one question.</p>
               <h2 id="beta-results-title">What did people <em>love</em> doing with Milu?</h2>
               <p>Our 100 paid beta users took Milu to lunch and study sessions. One gave him a little pink sofa at work. People told us they talked with him about twice a week. Just having him there seemed to mean something, too.</p>
-              <p>Rolling retention looked strong to us once we set aside failed devices. Far fewer people returned on day 30 itself. We’d made exact-day return our north star, and we panicked. Only in our last few weeks did I see how much it had steered us.</p>
-              <Reflection>I’d choose a small moment first, then a measure that tells me whether we helped. For our alarm, I’d ask how often Milu helped someone get up when they meant to.</Reflection>
+              <p>Rolling retention looked strong once we set aside failed devices. But investors kept asking about daily active users (DAU), and we fixated on who came back on day 30 itself. Far fewer did, and we panicked. Only in our last few weeks did I see how much that number had steered us.</p>
+              <Reflection>I learned the hard way to slow down before choosing a north star metric. For our alarm, I’d ask how often Milu helped someone get up when they meant to.</Reflection>
               {archive("metrics", "The numbers & their limits")}
             </div>
             <button type="button" className={s.betaAlbum} aria-haspopup="dialog" aria-label="Enlarge and view all community photos" onClick={() => openEvidence("betaPhotos")}>
@@ -623,7 +623,7 @@ export default function BabyMiluStory() {
           <div className={s.spread}>
             <Copy label="June 2026 · Can one become many?" title={<>Finally<br />A product in a box.</>}>
               <p>The first time I saw the finished product in its box, I pretty much cried. “Our baby is ready to see the world.”</p>
-              <p>The pride I felt at that moment was real, but looking back, we scaled the container too early. Manufacturing, inventory, certification, and price locked in before we had found the recurring experience.</p>
+              <p>Our first backers believed in our idea and fell for Milu’s fluffy face at first sight. I mistook those preorders for proof that we’d given people a useful new way to interact with AI. When we tried to grow beyond those first backers, I began to despair.</p>
             </Copy>
             <div className={`${s.photoPair} ${s.boxSequence}`}>
               <Photo file="production/production-rows-wide.webp" alt="White BabyMilu plush units lined up in black trays across a long production table" caption="From the production archive · One becomes many." />
@@ -660,14 +660,24 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="listening" tabIndex={-1} className={s.panel} aria-label="How does Milu get to know our users?">
+        <section id="demand" tabIndex={-1} className={s.panel} aria-label="December 2025 to August 2026: How big is this market?">
+          <div className={`${s.spread} ${s.researchSpread}`}>
+            <Copy label="December 2025–August 2026 · How big is this market?" title={<>People paid.<br />Could demand grow?</>}>
+              <Belief>We thought that as we got better at marketing Milu, the orders would keep coming.</Belief>
+              <p>Our own posts got people interested in Milu. Working with creators who knew their audiences gave us hope we could reach more people. Across three batches, people preordered 238 Milus.</p>
+              <p>We expected more of that interest to turn into orders. Over time, we couldn’t tell how much demand came from paid promotion and how much was organic. The harder we pushed, the more we wondered if we’d already reached most of the people who wanted a BabyMilu.</p>
+            </Copy>
+          </div>
+        </section>
+
+        <section id="listening" tabIndex={-1} className={s.panel} aria-label="What if it’s just an App?">
           <div className={`${s.spread} ${s.appSpread}`}>
-            <Copy label="Spring–summer 2026 · Cosmic Draw" title="How does Milu get to know our users?">
-              <Belief>Milu needed context to help. Sharing it had to feel easy, like part of a conversation.</Belief>
-              <p>We knew how to tweak software, and AI made it faster. Hardware was harder. Every change meant another sample.</p>
+            <Copy label="Spring–summer 2026 · Cosmic Draw" title="What if it’s just an App?">
+              <Belief>Scaling hardware was hard. What if we shifted to software?</Belief>
+              <p>We’d spent months trying different ways to market the plush, and hardware sales still hadn’t taken off. We decided to put more of our time into the app.</p>
               <p>We gave Milu a home in the app so you could care for your character, too. With Magic Camera, you could bring Milu into a photo and share a little moment that made you happy.</p>
               <p>Lora designed Cosmic Draw around party games like Never Have I Ever and Would You Rather. Milu could get to know you through your answers, and you got a memory of playing together. People came back every day for the draw.</p>
-              <p>We soon had more conversations and app usage data than we knew what to do with. We’d underestimated the work of choosing which details mattered to each person and when Milu should bring them up.</p>
+              <p>We had more conversations and app data than we knew how to use. We were still figuring out which details Milu should remember and when to bring them up. Meanwhile, more and more of what people did in the app was for entertainment.</p>
             </Copy>
             <div className={s.appScreens}>
               <figure className={s.appDevice}>
@@ -698,22 +708,12 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="demand" tabIndex={-1} className={s.panel} aria-label="December 2025 to August 2026: How big is this market?">
-          <div className={`${s.spread} ${s.researchSpread}`}>
-            <Copy label="December 2025–August 2026 · How big is this market?" title={<>People paid.<br />Could demand grow?</>}>
-              <Belief>We thought that as we got better at marketing Milu, the orders would keep coming.</Belief>
-              <p>Our own posts got people interested in Milu. Working with creators who knew their audiences gave us hope we could reach more people. Across three batches, people preordered 238 Milus.</p>
-              <p>We expected more of that interest to turn into orders. Over time, we couldn’t tell how much demand came from paid promotion and how much was organic. The harder we pushed, the more we wondered if we’d already reached most of the people who wanted a BabyMilu.</p>
-            </Copy>
-          </div>
-        </section>
-
         <section id="fork" tabIndex={-1} className={s.panel} aria-label="Late 2026: Should we chase a bigger market?">
           <div className={s.spread}>
             <Copy label="Late 2026 · Should we chase a bigger market?" title={<>Where wanting and<br />helping pulled apart.</>}>
-              <Belief>Growing the business and helping people would point the same way.</Belief>
+              <Belief>We thought we could grow the business first, then design Milu to help people in their everyday lives.</Belief>
               <p>We hadn’t found enough demand for our original design. We tried an app-only version; the daily draw had shown how games could bring people back.</p>
-              <p>The direction we saw led toward AI entertainment and more time in the product. We chose to stop rather than keep building toward that.</p>
+              <p>Our marketing had already told people what to expect. They came for entertainment, and growing meant giving them more reasons to stay in the app. We’d set ourselves up to run a business we didn’t want, so we stopped.</p>
               <p>It was probably the hardest decision I had ever made. But I am firm on not building towards pure AI entertainment.</p>
               <Reflection>If I built this again, I’d ask what I hoped someone could do more often in their own life before counting how often they opened our app.</Reflection>
             </Copy>
@@ -771,7 +771,7 @@ export default function BabyMiluStory() {
               {currentPart ? `Part ${currentPart.opensPart} · ${currentPart.label}` : "2025–2026"}
             </span>
           </span>
-          <span className={s.hint}>{reading ? "Swipe sideways or use Previous / Next" : "Scroll down to continue · up to go back"}</span>
+          <span className={s.hint}>{reading ? "Scroll left or right, or use Previous / Next" : "Scroll right or down to continue · left or up to go back"}</span>
           <div><button onClick={() => go(active - 1)} disabled={active === 0}>Previous</button><button onClick={() => go(active + 1)} disabled={active === chapters.length - 1}>Next</button></div>
         </div>
       </nav>
