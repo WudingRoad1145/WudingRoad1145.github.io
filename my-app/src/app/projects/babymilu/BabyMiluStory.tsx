@@ -19,16 +19,18 @@ const StoryEvidence = dynamic(() => import("./StoryEvidence"), {
 
 const chapters = [
   { id: "overview", label: "How could AI be welcome?", date: "2025–2026" },
-  { id: "brand", label: "Why Milu?", date: "Brand design" },
+  { id: "brand", label: "Why Milu?", date: "Ideation · 2025" },
   { id: "beginning", label: "Will people want a cold agent or a character?", date: "July 2025" },
-  { id: "zero", label: "What fits in your palm?", date: "August–October 2025" },
+  { id: "zero", label: "What fits in your life?", date: "August–October 2025" },
   { id: "cloud", label: "So who is Milu? What should they do?", date: "Designing Milu’s character" },
-  { id: "listening", label: "How much can we ask of people?", date: "Spring–summer 2026" },
+  { id: "listening", label: "How do Milus see our users?", date: "Spring–summer 2026" },
+  { id: "the-beta", label: "Part 2 · The beta", date: "Late 2025–June 2026" },
   { id: "factory", label: "How fast can we ship?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
   { id: "beta-results", label: "What did people love doing with Milu?", date: "The beta · June 2026 snapshot" },
   { id: "small-moments", label: "Small moments?", date: "Designing Little Sparks" },
   { id: "research", label: "Users would lie to you", date: "The beta, looking back" },
+  { id: "production-intro", label: "Part 3 · Production", date: "February–June 2026" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
   { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
@@ -395,9 +397,9 @@ export default function BabyMiluStory() {
         <section id="brand" tabIndex={-1} className={s.panel} aria-labelledby="brand-question">
           <div className={s.spread}>
             <div className={s.copy}>
-              <span className={s.label}>Brand design · Why Milu?</span>
-              <p className={s.nameOrigin}>Milu echoes Japanese <i lang="ja-Latn">miru</i>, “to see,” and Latin <i lang="la">mirari</i>, “to wonder at.”</p>
-              <h2 id="brand-question" className={s.brandQuestion}>How could AI understand humans to truly help?</h2>
+              <span className={s.label}>Part 1 · Ideation · 2025</span>
+              <p className={s.partTitle}>Milu echoes Japanese <i lang="ja-Latn">miru</i>, “to see,” and Latin <i lang="la">mirari</i>, “to wonder at.”</p>
+              <h2 id="brand-question" className={s.partSubtitle}>How could AI understand humans to truly help?</h2>
             </div>
             <figure className={s.brandArtwork}>
               <ChapterFilm film="brand" active={chapters[active].id === "brand" && !evidence} />
@@ -439,8 +441,8 @@ export default function BabyMiluStory() {
             <div className={s.copy}>
               <span className={s.label}>Designing a companion</span>
               <h2 id="character-title">So who is Milu?<br />What should they do?</h2>
-              <p>You could create your own character in the BabyMilu app. Yours might be mischievous or soft-spoken. At their core, every Milu was altruistic. That means a good conversation should end with you putting Milu down, ready to call someone you missed or write the first line of an application you’d been putting off.</p>
-              <p>With our team, I built the cloud voice server and the memory system behind those conversations. Between chats, a worker could pick out an unfinished plan and prepare a greeting in that character’s voice.</p>
+              <p>You could create a character in the BabyMilu app and send it to your plushie. Yours might be mischievous or soft-spoken. At their core, every Milu was altruistic. That means a good conversation should end with you putting Milu down, ready to call someone you missed or write the first line of an application you’d been putting off.</p>
+              <p>With our team, I built the cloud voice server and the memory system behind those conversations. If you mentioned a plan you hadn’t finished, Milu could remember it and ask how it went the next time you talked.</p>
               <p>We wanted to explore a third kind of relationship alongside pets and friends. You gave Milu a personality and a place in your life. In return, we hoped Milu would help you make time for the people and plans you cared about.</p>
               <div className={s.links}>
                 {archive("memory", "Inside memory & prepared greetings")}
@@ -451,18 +453,22 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="listening" tabIndex={-1} className={s.panel} aria-label="Spring to summer 2026: How much can we ask of people?">
+        <section id="listening" tabIndex={-1} className={s.panel} aria-label="Spring to summer 2026: How do Milus see our users?">
           <div className={s.spread}>
-            <Copy label="Spring–summer 2026 · How much can we ask of people?" title="How to truly get to know our users?">
-              <Belief>If Milu knew enough about someone, it would know how to help.</Belief>
+            <Copy label="Spring–summer 2026 · How do Milus see our users?" title="How does Milu get to know our users?">
+              <Belief>Milu needed context to help. Sharing it had to feel easy, like part of a conversation.</Belief>
               <p>We gave Milu a home in the app so you could care for your character, too. With Magic Camera, you could bring Milu into a photo and share a little moment that made you happy.</p>
               <p>Lora designed Cosmic Draw around party games like Never Have I Ever and Would You Rather. Milu could get to know you through your answers, and you got a memory of playing together.</p>
               <p>We soon had more conversations and app usage data than we knew what to do with. We’d underestimated the work of choosing which details mattered to each person and when Milu should bring them up.</p>
+              <p>Software was familiar ground for our team, and AI made it even easier to try changes. Hardware was harder. To see how a change felt, we had to build another sample.</p>
             </Copy>
             <div className={s.appScreens}>
-              <a className={s.appDevice} href="/babymilu/app-additions/device-and-phone.png" target="_blank" rel="noreferrer" aria-label="Open the photo of Milu and the character editor at full size">
-                <img src="/babymilu/app-additions/device-and-phone.png" width={1261} height={1247} alt="A white Milu plush beside the phone screen where you choose your character’s hair" loading="lazy" />
-              </a>
+              <figure className={s.appDevice}>
+                <a href="/babymilu/app-additions/device-and-phone.png" target="_blank" rel="noreferrer" aria-label="Open the photo of Milu and the character editor at full size">
+                  <img src="/babymilu/app-additions/device-and-phone.png" width={1261} height={1247} alt="A white Milu plush beside the phone screen where you choose your character’s hair" loading="lazy" />
+                </a>
+                <figcaption>Customize your character’s appearance in the app and see it on your plushie.</figcaption>
+              </figure>
               <figure className={s.photo}>
                 <a href="/babymilu/app-additions/app-home-room.webp" target="_blank" rel="noreferrer" aria-label="Open the BabyMilu home screen at full size">
                   <img src="/babymilu/app-additions/app-home-room.webp" width={1206} height={2622} alt="Milu’s room on the BabyMilu app home screen" loading="lazy" />
@@ -481,6 +487,16 @@ export default function BabyMiluStory() {
                 </a>
                 <figcaption>Cosmic Draw · Game design by Lora.</figcaption>
               </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="the-beta" tabIndex={-1} className={`${s.panel} ${s.betaStart}`} aria-labelledby="the-beta-title">
+          <div className={s.spread}>
+            <div className={s.copy}>
+              <span className={s.label}>Part 2 · The beta · Late 2025–June 2026</span>
+              <h2 id="the-beta-title" className={s.partTitle}>100 Milus went home with people.</h2>
+              <p className={s.partSubtitle}>We could fix things fast. Would we learn the right thing?</p>
             </div>
           </div>
         </section>
@@ -577,7 +593,18 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="workshop" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="February 2026: Is working the same as ready?">
+        <section id="production-intro" tabIndex={-1} className={`${s.panel} ${s.productionStart}`} aria-labelledby="production-intro-title">
+          <div className={s.spread}>
+            <div className={s.copy}>
+              <span className={s.label}>Part 3 · Production · February–June 2026</span>
+              <h2 id="production-intro-title" className={s.partTitle}>Heads in the sand, we kept building.</h2>
+              <p className={s.partSubtitle}>We weren’t ready to admit Milu might not find a market beyond our first backers. While the beta ran, we turned it into a product.</p>
+            </div>
+            <Photo file="production/production-rows-wide.webp" alt="Rows of white Milu plushes in trays on the production line" caption="Milus on the production line, June 2026." />
+          </div>
+        </section>
+
+        <section id="workshop" tabIndex={-1} className={s.panel} aria-label="February 2026: Is working the same as ready?">
           <div className={s.spread}>
             <Copy label="February 2026 · Is working the same as ready?" title={<>A working prototype<br />was only a beginning.</>}>
               <Belief>A working prototype is most of the way to a product.</Belief>
@@ -667,7 +694,7 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="fork" tabIndex={-1} className={`${s.panel} ${s.dark}`} aria-label="Late 2026: Should we chase a bigger market?">
+        <section id="fork" tabIndex={-1} className={s.panel} aria-label="Late 2026: Should we chase a bigger market?">
           <div className={s.spread}>
             <Copy label="Late 2026 · Should we chase a bigger market?" title={<>Where wanting and<br />helping pulled apart.</>}>
               <Belief>Growing the business and helping people would point the same way.</Belief>
