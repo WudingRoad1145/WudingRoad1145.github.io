@@ -619,9 +619,10 @@ export default function BabyMiluStory() {
               <div>
                 <video controls playsInline preload="none" aria-label="Circuit board moving through the production line" poster="/babymilu/production/board-line.jpg" src="/babymilu/production/board-line.mp4" />
                 <video controls playsInline preload="none" aria-label="A magnified view of components on a circuit board" poster="/babymilu/production/board-inspection.jpg" src="/babymilu/production/board-inspection.mp4" />
+                <video controls playsInline preload="none" aria-label="Milu parts on the assembly line" poster="/babymilu/production/line-stage.jpg" src="/babymilu/production/line-stage.mp4" />
                 <img src="/babymilu/production/production-rows-wide.webp" alt="Rows of finished white Milus arranged in trays" loading="lazy" />
               </div>
-              <figcaption>From the circuit board line to a close-up inspection, then trays of finished Milus.</figcaption>
+              <figcaption>Circuit board production, close-up inspection, parts on the assembly line, and trays of finished Milus.</figcaption>
             </figure>
           </div>
         </section>
