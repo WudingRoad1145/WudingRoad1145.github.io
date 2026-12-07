@@ -691,6 +691,7 @@ export default function BabyMiluStory() {
                   <figcaption><a href={`https://www.tiktok.com/@${creator}/video/${id}`} target="_blank" rel="noreferrer">@{creator}</a></figcaption>
                 </figure>
               ))}
+              <small className={s.creatorFootnote}>Some of our favorite BabyMilu videos from the creators we worked with.</small>
             </div>
           </div>
         </section>
