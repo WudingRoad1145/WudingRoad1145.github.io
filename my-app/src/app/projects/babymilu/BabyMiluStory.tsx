@@ -23,6 +23,7 @@ const chapters = [
   { id: "beginning", label: "Will people want a cold agent or a character?", date: "July 2025" },
   { id: "zero", label: "What fits in your palm?", date: "August–October 2025" },
   { id: "cloud", label: "So who is Milu? What should they do?", date: "Designing Milu’s character" },
+  { id: "listening", label: "How much can we ask of people?", date: "Spring–summer 2026" },
   { id: "factory", label: "How fast can we ship?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
   { id: "beta-results", label: "What did people love doing with Milu?", date: "The beta · June 2026 snapshot" },
@@ -31,7 +32,6 @@ const chapters = [
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
   { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
-  { id: "listening", label: "How much can we ask of people?", date: "Spring–summer 2026" },
   { id: "evaluation", label: "How did we judge better?", date: "The evaluation project" },
   { id: "demand", label: "Will they pay?", date: "December 2025–August 2026" },
   { id: "fork", label: "Should we chase a bigger market?", date: "Late 2026" },
@@ -452,11 +452,42 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
+        <section id="listening" tabIndex={-1} className={s.panel} aria-label="Spring to summer 2026: How much can we ask of people?">
+          <div className={s.spread}>
+            <Copy label="Spring–summer 2026 · How much can we ask of people?" title={<>More context.<br />Better help?</>}>
+              <Belief>If Milu knew enough about someone, it would know how to help.</Belief>
+              <p>People still set reminders on their phones. With Magic Camera they could add Milu to a photo, and Cosmic Draw gave them a little surprise each day. We hoped these glimpses of someone’s life would help us understand what they needed.</p>
+              <p>But we accumulated an insane amount of conversation data that led nowhere. Remembering more ≠ knowing when or how to help.</p>
+              <Reflection>Now I’d start with one thing someone wants help doing, then ask what Milu could remember that would change how it helps.</Reflection>
+            </Copy>
+            <div className={s.appScreens}>
+              <figure className={s.photo}>
+                <a href="/babymilu/app-additions/app-home-room.webp" target="_blank" rel="noreferrer" aria-label="Open the BabyMilu home screen at full size">
+                  <img src="/babymilu/app-additions/app-home-room.webp" width={1206} height={2622} alt="Milu’s room on the BabyMilu app home screen" loading="lazy" />
+                </a>
+                <figcaption>Milu’s room in the app, July 2026.</figcaption>
+              </figure>
+              <figure className={s.photo}>
+                <a href="/babymilu/magic-camera.webp" target="_blank" rel="noreferrer" aria-label="Open the Magic Camera screenshot at full size">
+                  <img src="/babymilu/magic-camera.webp" alt="A Magic Camera post: a character steps into a photo beside a BabyMilu plush in a knitted sweater" loading="lazy" />
+                </a>
+                <figcaption>Magic Camera · App design by Tammy Chen.</figcaption>
+              </figure>
+              <figure className={s.photo}>
+                <a href="/babymilu/app-additions/cosmic-draw.webp" target="_blank" rel="noreferrer" aria-label="Open the Cosmic Draw screenshot at full size">
+                  <img src="/babymilu/app-additions/cosmic-draw.webp" width={1206} height={2622} alt="Cosmic Draw’s purple capsule machine, shown mid-draw in the app" loading="lazy" />
+                </a>
+                <figcaption>Cosmic Draw, July 2026 · The daily draw.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
         <section id="factory" tabIndex={-1} className={s.panel} aria-label="October to November 2025: How fast can we ship?">
           <div className={`${s.spread} ${s.factorySpread}`}>
             <Copy label="October–November 2025 · How fast can we ship?" title="Our first sample had a very big butt.">
               <Belief>We thought success meant selling 10,000+ Milus. To raise our next round, we needed them in people’s hands fast.</Belief>
-              <p>Our community voted out the first design, so we hired our plush partner to make a new sample. After a 14-hour flight, I held him and nearly fainted. His butt was HUGE! I’d missed that in the drawing. That night in my hotel room, I fitted the new parts and tried doll clothes to even out his proportions.</p>
+              <p>Our community voted out the first design, so we hired our plush partner to make a new sample. After a 14-hour flight, I held him and nearly fainted. His butt was HUGE! It had been hard to get his proportions right while our plush partner and I were working remotely. That night in my hotel room, I fitted the new parts and tried doll clothes to even out his proportions.</p>
               <p>The crew could show me a fix the next day. Quality and compliance checks on a full run took real wall-clock time. I couldn’t afford a shipment that didn’t match the sample, so we decided to build all 100 beta units by hand. Yes, it was brutal.</p>
               <Reflection>Next time I’d assemble a sample alongside the crew and check every part on the bill of materials before signing off on a production run.</Reflection>
             </Copy>
@@ -584,37 +615,6 @@ export default function BabyMiluStory() {
             <div className={s.photoPair}>
               <Photo file="production/production-rows-wide.webp" alt="White BabyMilu plush units lined up in black trays across a long production table" caption="From the production archive · One becomes many." />
               <Photo file="box.webp" alt="A finished BabyMilu in retail packaging labeled BM-DVT-001" caption="June 28, 2026 · A finished unit in its box." />
-            </div>
-          </div>
-        </section>
-
-        <section id="listening" tabIndex={-1} className={s.panel} aria-label="Spring to summer 2026: How much can we ask of people?">
-          <div className={s.spread}>
-            <Copy label="Spring–summer 2026 · How much can we ask of people?" title={<>More context.<br />Better help?</>}>
-              <Belief>If Milu knew enough about someone, it would know how to help.</Belief>
-              <p>People still set reminders on their phones. With Magic Camera they could add Milu to a photo, and Cosmic Draw gave them a little surprise each day. We hoped these glimpses of someone’s life would help us understand what they needed.</p>
-              <p>But we accumulated an insane amount of conversation data that led nowhere. Remembering more ≠ knowing when or how to help.</p>
-              <Reflection>Now I’d start with one thing someone wants help doing, then ask what Milu could remember that would change how it helps.</Reflection>
-            </Copy>
-            <div className={s.appScreens}>
-              <figure className={s.photo}>
-                <a href="/babymilu/app-additions/app-home-room.webp" target="_blank" rel="noreferrer" aria-label="Open the BabyMilu home screen at full size">
-                  <img src="/babymilu/app-additions/app-home-room.webp" width={1206} height={2622} alt="Milu’s room on the BabyMilu app home screen" loading="lazy" />
-                </a>
-                <figcaption>Milu’s room in the app, July 2026.</figcaption>
-              </figure>
-              <figure className={s.photo}>
-                <a href="/babymilu/magic-camera.webp" target="_blank" rel="noreferrer" aria-label="Open the Magic Camera screenshot at full size">
-                  <img src="/babymilu/magic-camera.webp" alt="A Magic Camera post: a character steps into a photo beside a BabyMilu plush in a knitted sweater" loading="lazy" />
-                </a>
-                <figcaption>Magic Camera · App design by Tammy Chen.</figcaption>
-              </figure>
-              <figure className={s.photo}>
-                <a href="/babymilu/app-additions/cosmic-draw.webp" target="_blank" rel="noreferrer" aria-label="Open the Cosmic Draw screenshot at full size">
-                  <img src="/babymilu/app-additions/cosmic-draw.webp" width={1206} height={2622} alt="Cosmic Draw’s purple capsule machine, shown mid-draw in the app" loading="lazy" />
-                </a>
-                <figcaption>Cosmic Draw, July 2026 · The daily draw.</figcaption>
-              </figure>
             </div>
           </div>
         </section>
