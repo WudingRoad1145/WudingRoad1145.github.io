@@ -18,26 +18,26 @@ const StoryEvidence = dynamic(() => import("./StoryEvidence"), {
 });
 
 const chapters = [
-  { id: "overview", label: "How could AI be welcome?", date: "2025–2026" },
-  { id: "brand", label: "Why Milu?", date: "Ideation · 2025" },
-  { id: "beginning", label: "Will people want a cold agent or a character?", date: "July 2025" },
-  { id: "zero", label: "What fits in your life?", date: "August–October 2025" },
-  { id: "cloud", label: "So who is Milu? What should they do?", date: "Designing Milu’s character" },
-  { id: "listening", label: "How do Milus see our users?", date: "Spring–summer 2026" },
-  { id: "the-beta", label: "Part 2 · The beta", date: "Late 2025–June 2026" },
-  { id: "factory", label: "How fast can we ship?", date: "October–November 2025" },
-  { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
-  { id: "beta-results", label: "What did people love doing with Milu?", date: "The beta · June 2026 snapshot" },
-  { id: "small-moments", label: "Small moments?", date: "Designing Little Sparks" },
-  { id: "research", label: "Users would lie to you", date: "The beta, looking back" },
-  { id: "production-intro", label: "Part 3 · Production", date: "February–June 2026" },
-  { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
-  { id: "cad", label: "Too cute for an adult product?", date: "April–May 2026" },
-  { id: "production", label: "Can one become many?", date: "June 2026" },
-  { id: "growth", label: "Part 4 · Growth", date: "Spring–fall 2026" },
-  { id: "demand", label: "How big is this market?", date: "December 2025–August 2026" },
-  { id: "fork", label: "Should we chase a bigger market?", date: "Late 2026" },
-  { id: "ending", label: "Looking back", date: "November 2026 / looking forward" },
+  { id: "overview", label: "How could AI be welcome?" },
+  { id: "brand", label: "Ideation", opensPart: 1 },
+  { id: "beginning", label: "Will people want a cold agent or a character?" },
+  { id: "zero", label: "What fits in your life?" },
+  { id: "cloud", label: "So who is Milu? What should they do?" },
+  { id: "listening", label: "How do Milus see our users?" },
+  { id: "the-beta", label: "The beta", opensPart: 2 },
+  { id: "factory", label: "How fast can we ship?" },
+  { id: "beta", label: "How fast can we learn?" },
+  { id: "beta-results", label: "What did people love doing with Milu?" },
+  { id: "small-moments", label: "Small moments?" },
+  { id: "research", label: "Users would lie to you" },
+  { id: "production-intro", label: "Production", opensPart: 3 },
+  { id: "workshop", label: "Is working the same as ready?" },
+  { id: "cad", label: "Too cute for an adult product?" },
+  { id: "production", label: "Can one become many?" },
+  { id: "growth", label: "Growth", opensPart: 4 },
+  { id: "demand", label: "How big is this market?" },
+  { id: "fork", label: "Should we chase a bigger market?" },
+  { id: "ending", label: "Looking back" },
 ];
 // Map retired chapter links to related chapters in the current story.
 const aliases: Record<string, string> = { forward: "ending", "app-world": "listening", shipping: "demand", community: "beta-results", evaluation: "growth" };
@@ -108,6 +108,7 @@ function Reflection({ children }: { children: ReactNode }) {
 
 export default function BabyMiluStory() {
   const [active, setActive] = useState(0);
+  const currentPart = chapters.slice(0, active + 1).reverse().find(chapter => chapter.opensPart);
   const [reading, setReading] = useState(false);
   const [evidence, setEvidence] = useState<StoryDialog | null>(null);
   const theater = useRef<HTMLElement>(null);
@@ -751,10 +752,17 @@ export default function BabyMiluStory() {
       <nav className={s.navigation} aria-label="Story chapters">
         <div ref={chapterStrip} className={s.chapterStrip}>
           {chapters.map((chapter, index) => <button key={chapter.id} aria-current={active === index ? "step" : undefined}
-            aria-controls={chapter.id} onClick={() => go(index)}>{chapter.label}</button>)}
+            className={chapter.opensPart ? s.partOpener : undefined} aria-controls={chapter.id} onClick={() => go(index)}>
+            {chapter.opensPart ? <>Part {chapter.opensPart} · <i>{chapter.label}</i></> : chapter.label}
+          </button>)}
         </div>
         <div className={s.transport}>
-          <span className={s.progress} role="status" aria-live="polite" aria-atomic="true">{String(active + 1).padStart(2, "0")} / {chapters.length} <span>{chapters[active].date}</span></span>
+          <span className={s.progress} role="status" aria-live="polite" aria-atomic="true">
+            {String(active + 1).padStart(2, "0")} / {chapters.length}
+            <span className={s.progressContext}><span className={s.separator}> · </span>
+              {currentPart ? `Part ${currentPart.opensPart} · ${currentPart.label}` : "2025–2026"}
+            </span>
+          </span>
           <span className={s.hint}>{reading ? "Swipe sideways or use Previous / Next" : "Scroll down to continue · up to go back"}</span>
           <div><button onClick={() => go(active - 1)} disabled={active === 0}>Previous</button><button onClick={() => go(active + 1)} disabled={active === chapters.length - 1}>Next</button></div>
         </div>

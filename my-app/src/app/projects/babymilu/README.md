@@ -116,6 +116,8 @@ The opening invitation returns to Milu’s name: an echo of Japanese *miru* (見
 
 Every chapter occupies the same full-width frame between the story masthead and the bottom navigation. Short spreads are vertically centered. Longer spreads start at the top and scroll within the chapter. The tab strip scrolls horizontally with its native scrollbar hidden. On phones, or whenever a spread outgrows the frame, vertical gestures read the chapter and horizontal swipes, arrow keys, tabs, and Previous/Next change chapters. Each chapter opens at the top. A ResizeObserver accounts for changes to the site header, fonts, media, and the space available for reading. Print renders every chapter in document order.
 
+The chapter tabs share the site’s cream background. Labels sit 16 px apart, with 32 px before each part opener. The part name uses the story’s italic serif, and the active chapter has a plum underline. The footer pairs the chapter count with the current part, placing the part on a second line on small phones.
+
 Earlier checks of the twelve-chapter layout covered wheel navigation, momentum, horizontal swipes, End-key navigation, and focus restoration after closing an archive.
 
 `StoryEvidence.tsx` preserves the prototype films, material board, beta workbench, factory details, CAD viewer, launch-website history, full community album (including the shrine), and credits in on-demand dialogs. Closing an archive restores its opener’s focus and keeps the reader’s chapter. The community’s photo viewer remains nested inside the album; closing a photo leaves the album open. Website-film skip navigation stays inside its archive, while the legacy `#website-versions` link opens that archive.
