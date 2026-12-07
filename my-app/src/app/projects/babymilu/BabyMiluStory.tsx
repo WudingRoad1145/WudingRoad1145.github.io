@@ -43,41 +43,12 @@ const chapters = [
 // Map retired chapter links to related chapters in the current story.
 const aliases: Record<string, string> = { forward: "ending", "app-world": "listening", shipping: "demand", community: "beta-results", evaluation: "growth" };
 
-// Retrospective questions, not six independently controlled experiments.
-const hypotheses = [
-  { question: "Do people want an AI companion?", chapter: "research", status: "Mixed", note: "Attachment was real; a recurring need remained unclear." },
-  { question: "Does a physical body matter?", chapter: "zero", status: "Not isolated", note: "We never separated the body’s value from the rest." },
-  { question: "Do anime characters make people want AI more?", chapter: "beginning", status: "Partly supported", note: "Character preference ≠ a need for ongoing companionship." },
-  { question: "Does proactivity matter?", chapter: "beta", status: "Not isolated", note: "Useful reminders didn’t settle the broader question." },
-  { question: "Can it become a daily habit?", chapter: "beta-results", status: "Mixed", note: "Milu joined daily routines. Conversations seemed to happen about twice a week." },
-  { question: "Will people pay $100–200+?", chapter: "demand", status: "Early buyers: yes", note: "$129 had buyers. Wider demand and $200+ remained unresolved." },
-];
-
 const mistakes = [
   { title: "We bundled too many bets.", body: "Six questions, one product. We couldn’t always tell what made it work. Next time: isolate the riskiest assumption and decide what evidence would change our mind.", chapter: "beta" },
   { title: "We hadn’t established demand beyond our first believers.", body: "Next time I’d offer Milu to people who had never heard of us before deciding how many more to make.", chapter: "demand" },
   { title: "We collected context before intent.", body: "More conversation data didn’t tell us how to help. Next time: start with one thing someone wants to do; keep memory that changes the help.", chapter: "listening" },
   { title: "We scaled the container too early.", body: "Manufacturing commitments narrowed our choices before we found the recurring value. Next time: establish that value before making it expensive to change.", chapter: "production" },
 ];
-
-function Scorecard({ reviewed = false, onChapter }: { reviewed?: boolean; onChapter: (id: string) => void }) {
-  return <section className={s.scorecard} data-reviewed={reviewed} aria-label={reviewed ? "Six questions, revisited" : "Six questions we bundled together"}>
-    <span className={s.scorecardLabel}>{reviewed ? "Six questions, revisited" : "Six questions, one product"}</span>
-    <ol>
-      {hypotheses.map((item, index) => <li key={item.question}>
-        <button className={s.scorecardQuestion} onClick={() => onChapter(item.chapter)}>
-          <span className={s.questionNumber} aria-hidden="true">0{index + 1}</span>
-          <span>{item.question}</span>
-          {!reviewed && <span aria-hidden="true">↗</span>}
-        </button>
-        {reviewed && <>
-          <span className={s.scorecardStatus} data-unresolved={item.status === "Not isolated" || item.status === "Unresolved"}>{item.status}</span>
-          <p className={s.scorecardNote}>{item.note}</p>
-        </>}
-      </li>)}
-    </ol>
-  </section>;
-}
 
 /** What the beta broke first (Yan's account). */
 const failures = [
@@ -740,7 +711,7 @@ export default function BabyMiluStory() {
               <Belief>Growing the business and helping people would point the same way.</Belief>
               <p>We hadn’t found enough demand for our original design. We tried an app-only version; the daily draw had shown how games could bring people back.</p>
               <p>The direction we saw led toward AI entertainment and more time in the product. We chose to stop rather than keep building toward that.</p>
-              <p>Next time, I’d account for inference cost from day one. It shapes which behaviors we can afford to encourage.</p>
+              <p>It was probably the hardest decision I had ever made. But I am firm on not building towards pure AI entertainment.</p>
               <Reflection>If I built this again, I’d ask what I hoped someone could do more often in their own life before counting how often they opened our app.</Reflection>
             </Copy>
             <div className={s.fork}>
@@ -765,8 +736,7 @@ export default function BabyMiluStory() {
         </section>
 
         <section id="ending" tabIndex={-1} className={s.panel} aria-labelledby="closing-question">
-          <div className={s.spread}>
-            <Scorecard reviewed onChapter={goToQuestion} />
+          <div className={`${s.spread} ${s.researchSpread}`}>
             <div className={s.reflection}>
               <span className={s.label}>November 2026 · Looking back</span>
               <p>Lora and I wound down in November 2026. We shipped the promised hardware and are gradually open-sourcing the work. Thank you to everyone who helped make Milu real.</p>
