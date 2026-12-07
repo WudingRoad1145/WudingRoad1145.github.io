@@ -4,7 +4,7 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 ## December 6 · The name and the closing question
 
-“See and wonder with us” opens `#brand`, the second of 20 chapters. It opens Part 1, Ideation. The beta begins at `#the-beta` and production at `#production-intro`. The name story sits beside the original lavender launch animation in `public/babymilu/cinema/landing.mp4`. The film loops silently while the chapter is visible. Visitors can pause it or play it from the still poster when they prefer reduced motion. The last chapter closes on the question from the projects card. Both use `miluClosingQuestion` in `src/data/projects.ts`.
+“See and wonder with us” opens `#brand`, the second of 20 chapters. It opens Part 1, Ideation. The beta begins at `#the-beta` production at `#production-intro`, and growth at `#growth`. The name story sits beside the original lavender launch animation in `public/babymilu/cinema/landing.mp4`. The film loops silently while the chapter is visible. Visitors can pause it or play it from the still poster when they prefer reduced motion. The last chapter closes on the question from the projects card. Both use `miluClosingQuestion` in `src/data/projects.ts`.
 
 Pink marginal notes describe what Yan would try today. The engineering pace in the beta chapter is Yan’s recollection. Concept Debut gives the timed sellout, and the context chapter explains what the conversation data failed to tell the team. Beta results holds the June figures and their limits. The character chapter holds the memory and voice-server drawers.
 

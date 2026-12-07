@@ -34,13 +34,13 @@ const chapters = [
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
   { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
-  { id: "evaluation", label: "How did we judge better?", date: "The evaluation project" },
+  { id: "growth", label: "Part 4 · Growth", date: "Spring–fall 2026" },
   { id: "demand", label: "Will they pay?", date: "December 2025–August 2026" },
   { id: "fork", label: "Should we chase a bigger market?", date: "Late 2026" },
   { id: "ending", label: "What do we owe them?", date: "November 2026 / looking forward" },
 ];
 // Map retired chapter links to related chapters in the current story.
-const aliases: Record<string, string> = { forward: "ending", "app-world": "listening", shipping: "demand", community: "beta-results" };
+const aliases: Record<string, string> = { forward: "ending", "app-world": "listening", shipping: "demand", community: "beta-results", evaluation: "growth" };
 
 // Retrospective questions, not six independently controlled experiments.
 const hypotheses = [
@@ -495,8 +495,22 @@ export default function BabyMiluStory() {
           <div className={s.spread}>
             <div className={s.copy}>
               <span className={s.label}>Part 2 · The beta · Late 2025–June 2026</span>
-              <h2 id="the-beta-title" className={s.partTitle}>100 Milus went home with people.</h2>
+              <h2 id="the-beta-title" className={s.partTitle}>100 Milus went home with real paid users.</h2>
               <p className={s.partSubtitle}>We could fix things fast. Would we learn the right thing?</p>
+            </div>
+            <div className={s.shippingPhotos}>
+              <figure className={s.photo}>
+                <a href="/babymilu/beta-shipping/img-7341.webp" target="_blank" rel="noreferrer" aria-label="Open the orange duffel photograph at full size">
+                  <img src="/babymilu/beta-shipping/img-7341.webp" width={1350} height={1800} alt="Yan carrying a large orange duffel bag in a hallway, taking a selfie" loading="lazy" />
+                </a>
+                <figcaption>My orange duffel. Ten devices per trip.</figcaption>
+              </figure>
+              <figure className={s.photo}>
+                <a href="/babymilu/beta-shipping/img-7344.webp" target="_blank" rel="noreferrer" aria-label="Open the USPS drop-off photograph at full size">
+                  <img src="/babymilu/beta-shipping/img-7344.webp" width={1350} height={1800} alt="BabyMilu boxes stacked beside the USPS prepaid-package drop-off sign" loading="lazy" />
+                </a>
+                <figcaption>August 3, 2026 · A batch at USPS.</figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -649,48 +663,24 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="evaluation" tabIndex={-1} className={s.panel} aria-label="The evaluation project: How did we judge better?">
+        <section id="growth" tabIndex={-1} className={`${s.panel} ${s.growthStart}`} aria-labelledby="growth-title">
           <div className={s.spread}>
-            <Copy label="The evaluation project · Design led largely by Lora" title={<>A better score.<br />A better companion?</>}>
-              <p>Lora led much of our evaluation design. Reviewers annotated conversations before seeing model or peer judgments; prompt variants faced the same conversation turns.</p>
-              <p>In one documented run, the combined score improved while the assistant-tone score got worse. The active judge still needed calibration against human labels.</p>
-              <Reflection>I’d read the replies where the scores disagreed and ask people to judge them before trusting the average.</Reflection>
-              {archive("evaluation", "Inside the evaluation work")}
-            </Copy>
-            <figure className={s.evalSketch}>
-              <span className={s.label}>One prompt comparison · Lower scores were better</span>
-              <div className={s.evalResults}>
-                <div><span>Combined score</span><strong>Improved</strong><p>Style gains pulled the average down.</p></div>
-                <div><span>Assistant-tone score</span><strong>Worsened</strong><p>The targeted behavior moved the other way.</p></div>
-              </div>
-              <p className={s.evalTakeaway}>Better average ≠ better on every behavior.</p>
-              <figcaption>A result from the evaluation log, not a measured gain in user experience.</figcaption>
-            </figure>
+            <div className={s.copy}>
+              <span className={s.label}>Part 4 · Growth · Spring–fall 2026</span>
+              <h2 id="growth-title" className={s.partTitle}>Now Milu had to earn its place in someone’s day.</h2>
+              <p className={s.partSubtitle}>Would people keep coming back, and would more people come?</p>
+            </div>
           </div>
         </section>
 
         <section id="demand" tabIndex={-1} className={s.panel} aria-label="December 2025 to August 2026: Will they pay?">
-          <div className={s.spread}>
+          <div className={`${s.spread} ${s.researchSpread}`}>
             <Copy label="December 2025–August 2026 · Will they pay?" title={<>People paid.<br />Could demand grow?</>}>
               <Belief>Early enthusiasm would become repeatable demand.</Belief>
               <p>People preordered 238 Milus across three batches. In a separate vending experiment, we recorded 40 orders averaging $32.11.</p>
               <p>At Anime NYC, by my count, about 5,000 passed our booth; fewer than ten seriously considered buying. That didn’t isolate price, audience, or the offer. We still shipped what we’d promised—ten at a time, in my orange duffel.</p>
               <Reflection>Now I’d try the $129 offer with people who had never heard of Milu before deciding how many more to make.</Reflection>
             </Copy>
-            <div className={s.shippingPhotos}>
-              <figure className={s.photo}>
-                <a href="/babymilu/beta-shipping/img-7341.webp" target="_blank" rel="noreferrer" aria-label="Open the orange duffel photograph at full size">
-                  <img src="/babymilu/beta-shipping/img-7341.webp" width={1350} height={1800} alt="Yan carrying a large orange duffel bag in a hallway, taking a selfie" loading="lazy" />
-                </a>
-                <figcaption>My orange duffel. Ten devices per trip.</figcaption>
-              </figure>
-              <figure className={s.photo}>
-                <a href="/babymilu/beta-shipping/img-7344.webp" target="_blank" rel="noreferrer" aria-label="Open the USPS drop-off photograph at full size">
-                  <img src="/babymilu/beta-shipping/img-7344.webp" width={1350} height={1800} alt="BabyMilu boxes stacked beside the USPS prepaid-package drop-off sign" loading="lazy" />
-                </a>
-                <figcaption>August 3, 2026 · A batch at USPS.</figcaption>
-              </figure>
-            </div>
           </div>
         </section>
 

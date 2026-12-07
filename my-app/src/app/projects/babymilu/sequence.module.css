@@ -271,6 +271,7 @@
 
 .betaStart, .betaStart ~ .panel { background-color: #f6f1ec; }
 .panel.productionStart, .productionStart ~ .panel { background-color: #eff2ed; }
+.panel.growthStart, .growthStart ~ .panel { background-color: #f2eff4; }
 .page .appDevice img { margin-inline: auto; }
 .appDevice figcaption { text-align: center; }
 
