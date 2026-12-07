@@ -69,7 +69,7 @@ Yan approved a second editorial pass grounded in her BabyMilu learning notes. Th
 - The character chapter distinguishes preference and attraction from recurring need. Daily frequency must fit a use case; the daily-companion examples are reflections rather than a population statistic. Community devotion remains meaningful without serving as proof of a route to broader demand.
 - Research puts responsibility on our questions and interpretation. The full notes distinguish observed beta problems and changes from what Yan would do next: reserve time to interpret data, begin with a clear intent, and retain memory that changes how the product helps. The unsupported universal “No. 1 reason people stop using most devices” battery claim is removed.
 - The hardware and production story connects manufacturing commitments to the cost of unresolved product questions. Inference cost is a lesson to account for earlier, not a newly asserted cause of the wind-down.
-- The ending retains the distinction between making something people want and helping them become who they want to be. “The path I’d test next” follows: help with one thing → earn the right to help with another → learn through shared experience → become personal. This is a revised working hypothesis, not a proven formula.
+- The ending follows Yan’s reflection on what people want with “What’s Next?” and her wish to build something that amplifies humans.
 
 Both scorecards link to the relevant chapter. A jump transfers focus to that chapter so keyboard reading continues there; the beta-to-research link uses the same behavior. Existing fragment aliases and fourteen-chapter navigation are preserved.
 

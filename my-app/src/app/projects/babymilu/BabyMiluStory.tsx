@@ -714,7 +714,7 @@ export default function BabyMiluStory() {
               <Belief>We thought we could grow the business first, then design Milu to help people in their everyday lives.</Belief>
               <p>We hadn’t found enough demand for our original design. We tried an app-only version; the daily draw had shown how games could bring people back.</p>
               <p>Our marketing had already told people what to expect. They came for entertainment, and growing meant giving them more reasons to stay in the app. We’d set ourselves up to run a business we didn’t want, so we stopped.</p>
-              <p>It was probably the hardest decision I had ever made. But I am firm on not building towards pure AI entertainment.</p>
+              <p>It was probably the hardest decision I’ve ever made. But I still won’t build toward pure AI entertainment.</p>
               <Reflection>If I built this again, I’d ask what I hoped someone could do more often in their own life before counting how often they opened our app.</Reflection>
             </Copy>
             <div className={s.fork}>
@@ -744,13 +744,8 @@ export default function BabyMiluStory() {
               <span id="ending-label" className={s.label}>November 2026 · Looking back</span>
               <p>Lora and I wound down in November 2026. We shipped the promised hardware and are gradually open-sourcing the work. Thank you to everyone who helped make Milu real.</p>
               <blockquote className={s.lesson}><p>Making something people want is not the same as making something that helps them become who they want to be.</p></blockquote>
-              <span className={s.pathLabel}>The path I’d test next</span>
-              <ol className={s.personalPath} aria-label="The path I’d test next toward personal AI">
-                <li>Help with one thing</li>
-                <li>Earn the right to help with another</li>
-                <li>Learn through shared experience</li>
-                <li>Become personal</li>
-              </ol>
+              <h2>What’s Next?</h2>
+              <p>Tbh, I don’t know. But I could hear the sound from the bottom of my heart clearer now than ever — I want to build something that amplifies humans.</p>
               <div className={s.links}>{archive("summary", "What I’d do differently")}</div>
             </div>
           </div>
