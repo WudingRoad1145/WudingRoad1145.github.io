@@ -239,7 +239,24 @@ function EvidenceContent({ kind }: { kind: EvidenceKind }) {
         </div>
       </>;
     case "cad":
-      return <CadViewer id="cad-evidence" />;
+      return <>
+        <CadViewer id="cad-evidence" />
+        <div className={d.productionPhotos}>
+          {[
+            ["annotated-shell", "An annotated sketch of the core and its attachment points"],
+            ["hanging-sketch", "A notebook drawing of Milu suspended from a ring"],
+            ["cover-detail", "The loop opening in the top cover"],
+            ["anchor", "A close-up of the lower attachment in CAD"],
+          ].map(([file, alt]) => (
+            <figure key={file}>
+              <a href={`/babymilu/cad/${file}.webp`} target="_blank" rel="noreferrer">
+                <img src={`/babymilu/cad/${file}.webp`} alt={alt} loading="lazy" />
+              </a>
+              <figcaption>{alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </>;
     case "website":
       return <>
         <div className={d.marketing}><CinemaOpening onSkip={skipWebsite} /></div>

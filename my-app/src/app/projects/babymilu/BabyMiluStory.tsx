@@ -33,7 +33,7 @@ const chapters = [
   { id: "research", label: "Users would lie to you", date: "The beta, looking back" },
   { id: "production-intro", label: "Part 3 · Production", date: "February–June 2026" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
-  { id: "cad", label: "Can BabyMilus make it to the States?", date: "April–May 2026" },
+  { id: "cad", label: "Too cute for an adult product?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
   { id: "growth", label: "Part 4 · Growth", date: "Spring–fall 2026" },
   { id: "demand", label: "Will they pay?", date: "December 2025–August 2026" },
@@ -651,17 +651,27 @@ export default function BabyMiluStory() {
 
         <section id="cad" tabIndex={-1} className={s.panel} aria-label="April to May 2026: The compliance challenge">
           <div className={s.spread}>
-            <Copy label="April–May 2026 · The compliance challenge" title={<>The little<br />carrying loop.</>}>
-              <Belief>The soft body and the hard core could be designed separately.</Belief>
-              <p>Pick Milu up by its hanger: the fabric lifts, but the electronic core has weight.</p>
-              <p>I worked through mounting approaches with mechanical and factory collaborators. The loop had to carry the load, protect the core, and be sewn into the body while keeping the face usable.</p>
-              <Reflection>Next time I’d bring the plush maker and the structural engineer together over the same piece much earlier.</Reflection>
-              {archive("cad", "Turn the top cover and loop around in 3D")}
+            <Copy label="April–May 2026 · The compliance challenge" title="“Your BabyMilus are too cute.”">
+              <p>We were ready to ship when our lawyer warned us that U.S. customs might treat Milu as a children’s toy. We’d designed it for adults. How? “Your BabyMilus are too cute. Kids would want them.”</p>
+              <p>Magnets held the electronic core inside the plush so you could change its outfit. To meet the ASTM toy safety requirements for magnets, we decided to replace them. Sewing a loop onto the plush alone would lift the fabric and leave the heavy core behind.</p>
+              <p>I nearly broke down. We were so close. Over two weeks at the factory, the engineers and I tried three designs. An inner frame with a mortise-and-tenon joint locked the plush to the core, but changing the mold cost too much. Hook-and-loop tape was just too ugly. For the third version, we made a mold for a soft silicone loop that came through the core’s top cover and the plush, securing them together.</p>
+              <p>At one point I was on my knees in a subway station, sketching to save time.</p>
+              {archive("cad", "See the design sketches and turn the loop in 3D")}
             </Copy>
-            <div className={s.photoPair}>
-              <Photo file="hanger-test.webp" alt="A printed carrying-loop mounting trial with screw posts" caption="April discussion · A printed mounting trial." />
-              <Photo file="cad/top-cover-loop.webp" alt="CAD render of the top cover and carrying loop" caption="May 2026 · An iteration from our CAD files." />
-            </div>
+            <figure className={`${s.workshopPhotos} ${s.cadPhotos}`}>
+              <div>
+                {[
+                  ["station", "The Milu core in my hand and my notebook open on the subway platform"],
+                  ["joint-sketch", "A dimensioned pen sketch of the joint in cross section"],
+                  ["core-loop", "CAD view of the electronic core with the loop rising through its top cover"],
+                ].map(([file, alt]) => (
+                  <a key={file} href={`/babymilu/cad/${file}.webp`} target="_blank" rel="noreferrer">
+                    <img src={`/babymilu/cad/${file}.webp`} alt={alt} loading="lazy" />
+                  </a>
+                ))}
+              </div>
+              <figcaption>My notebook on the platform, a joint sketched by hand, and the loop on the core.</figcaption>
+            </figure>
           </div>
         </section>
 

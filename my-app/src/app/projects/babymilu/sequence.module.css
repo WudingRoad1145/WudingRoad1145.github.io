@@ -304,6 +304,7 @@
 .workshopPhotos a { display: block; min-height: 0; cursor: zoom-in; }
 .workshopPhotos a:first-child { grid-row: span 2; }
 .workshopPhotos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cadPhotos a:not(:first-child) img { object-fit: contain; background: #eeece8; }
 .workshopPhotos figcaption { margin-top: 12px; color: var(--milu-muted); font-size: 14px; line-height: 1.5; }
 @media (max-width: 760px) {
   .workshopPhotos > div { height: min(68vw, 390px); }
