@@ -413,7 +413,7 @@ export default function BabyMiluStory() {
               <p>A friend stuck with a habit when I reminded him because he didn’t want to let me down. I wondered if he’d feel that pull from a favorite character, too.</p>
               <p>Lora designed Milu’s animated face, and I put my GoPro inside a Kuromi plush to bring it to life. We took it to Japantown to interview strangers, then filmed our character alarms and conversations. {archive("tiktok", "Watch us cringe our way to our first backers on TikTok")}</p>
               <p>People loved the idea that the character they cared about might care about them, too. I figured waking up to Gojo’s voice beat BEEP BEEP BEEP and three seconds of wondering whether to evacuate. That December, our first limited-edition batch of 100 Milus sold out on preorder in 21 minutes.</p>
-              <Reflection>Today I’d ask a fan to walk me through yesterday. If they could pick one moment for Gojo to interrupt, when would it be? I’d try the reminder then and ask how it went.</Reflection>
+              <p>Yes, they do.</p>
             </Copy>
             <Photo file="prototype.webp" alt="A dismantled Kuromi plush with a GoPro fitted into its face" caption="I took apart a poor Kuromi I bought in Chinatown. The idea went viral on TikTok before I’d written a single line of code." />
           </div>
