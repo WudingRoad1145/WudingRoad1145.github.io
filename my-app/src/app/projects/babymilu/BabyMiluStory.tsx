@@ -657,13 +657,17 @@ export default function BabyMiluStory() {
               <p>Magnets held the electronic core inside the plush so you could change its outfit. To meet the ASTM toy safety requirements for magnets, we decided to replace them. Sewing a loop onto the plush alone would lift the fabric and leave the heavy core behind.</p>
               <p>I nearly broke down. We were so close. Over two weeks at the factory, the engineers and I tried three designs. An inner frame with a mortise-and-tenon joint locked the plush to the core, but changing the mold cost too much. Hook-and-loop tape was just too ugly. For the third version, we made a mold for a soft silicone loop that came through the core’s top cover and the plush, securing them together.</p>
               <p>At one point I was on my knees in a subway station, sketching to save time.</p>
-              {archive("cad", "See the design sketches and turn the loop in 3D")}
+              {archive("cad", "Turn the loop in 3D")}
             </Copy>
-            <figure className={`${s.workshopPhotos} ${s.cadPhotos}`}>
+            <figure className={s.cadPhotos}>
               <div>
                 {[
                   ["station", "The Milu core in my hand and my notebook open on the subway platform"],
                   ["joint-sketch", "A dimensioned pen sketch of the joint in cross section"],
+                  ["annotated-shell", "An annotated sketch of the core and its attachment points"],
+                  ["hanging-sketch", "A notebook drawing of Milu suspended from a ring"],
+                  ["cover-detail", "The loop opening in the top cover"],
+                  ["anchor", "A close-up of the lower attachment in CAD"],
                   ["core-loop", "CAD view of the electronic core with the loop rising through its top cover"],
                 ].map(([file, alt]) => (
                   <a key={file} href={`/babymilu/cad/${file}.webp`} target="_blank" rel="noreferrer">
@@ -671,7 +675,7 @@ export default function BabyMiluStory() {
                   </a>
                 ))}
               </div>
-              <figcaption>My notebook on the platform, a joint sketched by hand, and the loop on the core.</figcaption>
+              <figcaption>From my notebook on the subway platform to the carrying loop in CAD.</figcaption>
             </figure>
           </div>
         </section>
