@@ -439,7 +439,7 @@ export default function BabyMiluStory() {
             <div className={s.copy}>
               <span className={s.label}>Designing a companion</span>
               <h2 id="character-title">So who is Milu?<br />What should they do?</h2>
-              <p>You could create your own character in the BabyMilu app. Yours might be mischievous or soft-spoken, but every Milu had a generous streak. I wanted a good conversation to end with you putting Milu down, ready to call someone you missed or write the first line of an application you’d been putting off.</p>
+              <p>You could create your own character in the BabyMilu app. Yours might be mischievous or soft-spoken. At their core, every Milu was altruistic. That means a good conversation should end with you putting Milu down, ready to call someone you missed or write the first line of an application you’d been putting off.</p>
               <p>With our team, I built the cloud voice server and the memory system behind those conversations. Between chats, a worker could pick out an unfinished plan and prepare a greeting in that character’s voice.</p>
               <p>We wanted to explore a third kind of relationship alongside pets and friends. You gave Milu a personality and a place in your life. In return, we hoped Milu would help you make time for the people and plans you cared about.</p>
               <div className={s.links}>
@@ -570,6 +570,7 @@ export default function BabyMiluStory() {
               <p>Our beta users loved Milu, and they cared about us. One user told us at every check-in how much she enjoyed hanging out with her Milu. When we looked at the log, her device hadn’t recorded an interaction in a month.</p>
               <p><i>The Mom Test</i> had taught me to ask about the last time she’d used Milu. But she knew me as one of its founders. She made herself part of this project. I was asking her to tell the person who helped build Milu that she’d stopped using it.</p>
               <p>Once I’d seen the dates, asking “When was the last time?” felt like a trap. I couldn’t bring myself to put her on the spot, so I never learned what that month had been like for her. Some of our best supporters were the hardest people for me to interview.</p>
+              <p>Back then, we weren’t ready to be disappointed. Like ostriches, we buried our heads in the work rather than admit that Milu might not find a market beyond our first backers. So we kept building.</p>
               <Reflection>Next time I’d give people room to disappoint us. They could reply anonymously or talk to someone outside the founding team.</Reflection>
               {archive("research", "My research notes · What I’d do next time")}
             </Copy>

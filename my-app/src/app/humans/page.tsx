@@ -38,6 +38,7 @@ export default function HumansPage() {
         <li>Jared Maccain</li>
         <li>Ming Yao</li>
         <li>Shun Wang</li>
+        <li>Nan Jiang</li>
       </ul>
     </main>
   );
