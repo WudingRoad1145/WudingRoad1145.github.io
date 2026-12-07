@@ -4,7 +4,7 @@ Route: `/projects/babymilu`. This is a portfolio mockup for local review, built 
 
 ## December 6 · The name and the closing question
 
-“See and wonder with us” opens `#brand`, the second of 18 chapters. The name story sits beside the original lavender launch animation in `public/babymilu/cinema/landing.mp4`. The film loops silently while the chapter is visible. Visitors can pause it or play it from the still poster when they prefer reduced motion. The last chapter closes on the question from the projects card. Both use `miluClosingQuestion` in `src/data/projects.ts`.
+“See and wonder with us” opens `#brand`, the second of 20 chapters. It opens Part 1, Ideation. The beta begins at `#the-beta` production at `#production-intro`, and growth at `#growth`. The name story sits beside the original lavender launch animation in `public/babymilu/cinema/landing.mp4`. The film loops silently while the chapter is visible. Visitors can pause it or play it from the still poster when they prefer reduced motion. The last chapter closes on the question from the projects card. Both use `miluClosingQuestion` in `src/data/projects.ts`.
 
 Pink marginal notes describe what Yan would try today. The engineering pace in the beta chapter is Yan’s recollection. Concept Debut gives the timed sellout, and the context chapter explains what the conversation data failed to tell the team. Beta results holds the June figures and their limits. The character chapter holds the memory and voice-server drawers.
 
@@ -98,7 +98,7 @@ Validation: TypeScript and the isolated production build pass (image-optimizatio
 
 ## December 4: ten at a time
 
-The `#shipping` chapter adds Yan’s two original USPS delivery photographs and her recollection of carrying ten beta devices per trip in an orange duffel, back and forth from the attic. It follows June production: both photographs were captured August 3, 2026, so they are not presented as evidence of the late-2025/early-2026 beta assembly period. Six cartons are visible at USPS; ten devices per trip is Yan’s account, not a count inferred from the photograph.
+The beta opener pairs two smaller dispatch photographs with five photos from users. The USPS caption omits the capture date. The community album includes all fifteen photographs in this set. The production opener pairs the finished rows with two on-demand clips of the circuit board line and inspection monitor.
 
 The two full-frame WebP images sit side by side on desktop and stack at their original portrait ratio on mobile. Desktop media heights retain the chronology’s viewport cap. Each photo links to its larger version. Desktop and mobile checks cover loaded images, full framing, no horizontal overflow, and chapter navigation in both directions. The new chapter participates in the existing buttons, keyboard and scroll navigation; the chapter count is derived from the chapter list. See [source details](../../../../public/babymilu/beta-shipping/README.md).
 

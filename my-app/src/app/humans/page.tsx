@@ -25,6 +25,7 @@ export default function HumansPage() {
         <li>Lora Xie</li>
         <li>Pikuei Tu</li>
         <li>Qitian Hu</li>
+        <li>Nan Jiang</li>
         <li>Sandy Wang</li>
         <li>Jerry Jiang</li>
         <li>Angie Xie</li>
