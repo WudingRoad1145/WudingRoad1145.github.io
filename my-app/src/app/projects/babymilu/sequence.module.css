@@ -327,3 +327,15 @@
 @media (max-width: 760px) {
   .page .boxCutout { height: 220px; }
 }
+
+@media (min-width: 761px) {
+  .growthSpread { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+.growthVideos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.growthVideos figure { min-width: 0; margin: 0; }
+.growthVideos figure > div { width: 100%; aspect-ratio: 9 / 16; background: #252125; }
+.growthVideos iframe { display: block; width: 100%; height: 100%; border: 0; }
+.growthVideos figcaption { margin-top: 6px; font-size: 13px; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .growthVideos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+}

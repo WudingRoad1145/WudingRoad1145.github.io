@@ -699,11 +699,27 @@ export default function BabyMiluStory() {
         </section>
 
         <section id="growth" tabIndex={-1} className={`${s.panel} ${s.growthStart}`} aria-labelledby="growth-title">
-          <div className={s.spread}>
+          <div className={`${s.spread} ${s.growthSpread}`}>
             <div className={s.copy}>
               <span className={s.label}>Part 4 · Growth · Spring–fall 2026</span>
               <h2 id="growth-title" className={s.partTitle}>Now Milu had to earn its place in someone’s day.</h2>
               <p className={s.partSubtitle}>Would people keep coming back, and would more people come?</p>
+            </div>
+            <div className={s.growthVideos}>
+              {[
+                ["blossomilu", "7636107966671899918"],
+                ["cecille.16", "7628456701749939470"],
+                ["celeste_mymilu", "7613923731815042335"],
+                ["trinketcore", "7614990995159010573"],
+              ].map(([creator, id]) => (
+                <figure key={id}>
+                  <div>{chapters[active].id === "growth" && !evidence && (
+                    <iframe src={`https://www.tiktok.com/player/v1/${id}?autoplay=0&controls=1&description=0&rel=0`}
+                      title={`BabyMilu on TikTok by @${creator}`} allowFullScreen />
+                  )}</div>
+                  <figcaption><a href={`https://www.tiktok.com/@${creator}/video/${id}`} target="_blank" rel="noreferrer">@{creator}</a></figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
@@ -713,7 +729,6 @@ export default function BabyMiluStory() {
             <Copy label="December 2025–August 2026 · Will they pay?" title={<>People paid.<br />Could demand grow?</>}>
               <Belief>Early enthusiasm would become repeatable demand.</Belief>
               <p>People preordered 238 Milus across three batches. In a separate vending experiment, we recorded 40 orders averaging $32.11.</p>
-              <p>At Anime NYC, by my count, about 5,000 passed our booth; fewer than ten seriously considered buying. That didn’t isolate price, audience, or the offer. We still shipped what we’d promised—ten at a time, in my orange duffel.</p>
               <Reflection>Now I’d try the $129 offer with people who had never heard of Milu before deciding how many more to make.</Reflection>
             </Copy>
           </div>
