@@ -321,3 +321,9 @@
 @media (max-width: 760px) {
   .workshopPhotos > div { height: min(68vw, 390px); }
 }
+
+.photoPair.boxSequence { grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1fr); gap: clamp(5px, .7vw, 12px); align-items: start; }
+.boxCutout { display: block; width: 100%; height: min(42vh, 430px); object-fit: contain; }
+@media (max-width: 760px) {
+  .boxCutout { height: 220px; }
+}

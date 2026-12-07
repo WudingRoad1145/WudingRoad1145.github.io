@@ -658,7 +658,7 @@ export default function BabyMiluStory() {
           <div className={s.spread}>
             <Copy label="April–May 2026 · The compliance challenge" title="“Your BabyMilus are too cute.”">
               <p>We were ready to ship when our lawyer warned us that U.S. customs might treat Milu as a children’s toy. We’d designed it for adults. How? “Your BabyMilus are too cute. Kids would want them.”</p>
-              <p>Magnets held the electronic core inside the plush so you could change its outfit. To meet the ASTM toy safety requirements for magnets, we decided to replace them. Sewing a loop onto the plush alone would lift the fabric and leave the heavy core behind.</p>
+              <p>Magnets held the electronic core inside the plush so you could change its outfit. To meet the ASTM toy safety requirements for magnets, we had to replace them. Sewing a loop onto the plush alone would lift the fabric and leave the heavy core behind.</p>
               <p>I nearly broke down. We were so close. Over two weeks at the factory, the engineers and I tried three designs. An inner frame with a mortise-and-tenon joint locked the plush to the core, but changing the mold cost too much. Hook-and-loop tape was just too ugly. For the third version, we made a mold for a soft silicone loop that came through the core’s top cover and the plush, securing them together.</p>
               <p>At one point I was on my knees in a subway station, sketching to save time.</p>
               {archive("cad", "Turn the loop in 3D")}
@@ -693,8 +693,9 @@ export default function BabyMiluStory() {
               <Reflection>I’d test what people came back for before ordering hundreds of bodies. Every design change cost more after that order.</Reflection>
               <div className={s.links}>{archive("production", "More photographs & films from production")}{archive("credits", "Meet the people who made it possible")}</div>
             </Copy>
-            <div className={s.photoPair}>
+            <div className={`${s.photoPair} ${s.boxSequence}`}>
               <Photo file="production/production-rows-wide.webp" alt="White BabyMilu plush units lined up in black trays across a long production table" caption="From the production archive · One becomes many." />
+              <img className={s.boxCutout} src="/babymilu/production/milu-cutout.webp" alt="A finished gray BabyMilu plush with a sleepy face" loading="lazy" />
               <Photo file="box.webp" alt="A finished BabyMilu in retail packaging labeled BM-DVT-001" caption="June 28, 2026 · A finished unit in its box." />
             </div>
           </div>
