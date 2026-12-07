@@ -692,7 +692,7 @@ export default function BabyMiluStory() {
             </Copy>
             <div className={`${s.photoPair} ${s.boxSequence}`}>
               <Photo file="production/production-rows-wide.webp" alt="White BabyMilu plush units lined up in black trays across a long production table" caption="From the production archive · One becomes many." />
-              <img className={s.boxCutout} src="/babymilu/production/milu-cutout.webp" alt="BabyMilu seated inside its open white presentation box" loading="lazy" />
+              <img className={s.boxCutout} src="/babymilu/production/open-box.webp" alt="BabyMilu seated inside its open white presentation box" loading="lazy" />
               <Photo file="box.webp" alt="A finished BabyMilu in retail packaging labeled BM-DVT-001" caption="June 28, 2026 · A finished unit in its box." />
             </div>
           </div>
