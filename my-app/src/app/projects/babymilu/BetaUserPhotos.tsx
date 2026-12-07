@@ -1,3 +1,4 @@
+import BetaSnapshots from "./BetaSnapshots";
 import s from "./BetaUserPhotos.module.css";
 
 const album = "/babymilu/beta-album";
@@ -22,6 +23,7 @@ const posts = [
 
 export default function BetaUserPhotos() {
   return <div className={s.gallery}>
+    <BetaSnapshots />
     <a className={s.montage} href={montage} target="_blank" rel="noreferrer"
       aria-label="Open the full-size community collage in a new tab">
       <img src={montage} width={1530} height={1362}

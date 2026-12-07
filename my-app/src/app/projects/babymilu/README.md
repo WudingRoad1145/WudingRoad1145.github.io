@@ -98,7 +98,7 @@ Validation: TypeScript and the isolated production build pass (image-optimizatio
 
 ## December 4: ten at a time
 
-The `#shipping` chapter adds Yan’s two original USPS delivery photographs and her recollection of carrying ten beta devices per trip in an orange duffel, back and forth from the attic. It follows June production: both photographs were captured August 3, 2026, so they are not presented as evidence of the late-2025/early-2026 beta assembly period. Six cartons are visible at USPS; ten devices per trip is Yan’s account, not a count inferred from the photograph.
+The beta opener pairs two smaller dispatch photographs with five photos from users. The USPS caption omits the capture date. The community album includes all fifteen photographs in this set. The production opener pairs the finished rows with two on-demand clips of the circuit board line and inspection monitor.
 
 The two full-frame WebP images sit side by side on desktop and stack at their original portrait ratio on mobile. Desktop media heights retain the chronology’s viewport cap. Each photo links to its larger version. Desktop and mobile checks cover loaded images, full framing, no horizontal overflow, and chapter navigation in both directions. The new chapter participates in the existing buttons, keyboard and scroll navigation; the chapter count is derived from the chapter list. See [source details](../../../../public/babymilu/beta-shipping/README.md).
 

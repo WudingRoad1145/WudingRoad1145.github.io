@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { miluClosingQuestion } from "@/data/projects";
+import BetaSnapshots from "./BetaSnapshots";
 import ChapterFilm from "./ChapterFilm";
 import DesignIterations from "./DesignIterations";
 import CharacterReferences from "./CharacterReferences";
@@ -497,20 +498,20 @@ export default function BabyMiluStory() {
               <span className={s.label}>Part 2 · The beta · Late 2025–June 2026</span>
               <h2 id="the-beta-title" className={s.partTitle}>100 Milus went home with real paid users.</h2>
               <p className={s.partSubtitle}>We could fix things fast. Would we learn the right thing?</p>
+              <div className={s.dispatch}>
+                <a href="/babymilu/beta-shipping/img-7341.webp" target="_blank" rel="noreferrer">
+                  <img src="/babymilu/beta-shipping/img-7341.webp" alt="Yan carrying the orange duffel" loading="lazy" />
+                  Ten devices per trip.
+                </a>
+                <a href="/babymilu/beta-shipping/img-7344.webp" target="_blank" rel="noreferrer">
+                  <img src="/babymilu/beta-shipping/img-7344.webp" alt="BabyMilu boxes at the post office" loading="lazy" />
+                  A batch at USPS.
+                </a>
+              </div>
             </div>
-            <div className={s.shippingPhotos}>
-              <figure className={s.photo}>
-                <a href="/babymilu/beta-shipping/img-7341.webp" target="_blank" rel="noreferrer" aria-label="Open the orange duffel photograph at full size">
-                  <img src="/babymilu/beta-shipping/img-7341.webp" width={1350} height={1800} alt="Yan carrying a large orange duffel bag in a hallway, taking a selfie" loading="lazy" />
-                </a>
-                <figcaption>My orange duffel. Ten devices per trip.</figcaption>
-              </figure>
-              <figure className={s.photo}>
-                <a href="/babymilu/beta-shipping/img-7344.webp" target="_blank" rel="noreferrer" aria-label="Open the USPS drop-off photograph at full size">
-                  <img src="/babymilu/beta-shipping/img-7344.webp" width={1350} height={1800} alt="BabyMilu boxes stacked beside the USPS prepaid-package drop-off sign" loading="lazy" />
-                </a>
-                <figcaption>August 3, 2026 · A batch at USPS.</figcaption>
-              </figure>
+            <div>
+              <BetaSnapshots preview />
+              <button type="button" className={s.textButton} aria-haspopup="dialog" onClick={() => openEvidence("betaPhotos")}>Open the beta community album →</button>
             </div>
           </div>
         </section>
@@ -614,7 +615,14 @@ export default function BabyMiluStory() {
               <h2 id="production-intro-title" className={s.partTitle}>Heads in the sand, we kept building.</h2>
               <p className={s.partSubtitle}>We weren’t ready to admit Milu might not find a market beyond our first backers. While the beta ran, we turned it into a product.</p>
             </div>
-            <Photo file="production/production-rows-wide.webp" alt="Rows of white Milu plushes in trays on the production line" caption="Milus on the production line, June 2026." />
+            <figure className={s.productionStrip}>
+              <div>
+                <video controls playsInline preload="none" aria-label="Circuit board moving through the production line" poster="/babymilu/production/board-line.jpg" src="/babymilu/production/board-line.mp4" />
+                <video controls playsInline preload="none" aria-label="A magnified view of components on a circuit board" poster="/babymilu/production/board-inspection.jpg" src="/babymilu/production/board-inspection.mp4" />
+                <img src="/babymilu/production/production-rows-wide.webp" alt="Rows of finished white Milus arranged in trays" loading="lazy" />
+              </div>
+              <figcaption>From the circuit board line to a close-up inspection, then trays of finished Milus.</figcaption>
+            </figure>
           </div>
         </section>
 
