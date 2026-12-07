@@ -748,7 +748,7 @@ export default function BabyMiluStory() {
                 <li>Learn through shared experience</li>
                 <li>Become personal</li>
               </ol>
-              <div className={s.links}>{archive("summary", "What I’d do differently")}<Link href="/projects">Back to the collection of questions</Link></div>
+              <div className={s.links}>{archive("summary", "What I’d do differently")}</div>
             </div>
           </div>
         </section>
