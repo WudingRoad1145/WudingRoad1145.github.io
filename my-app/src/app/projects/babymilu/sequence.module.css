@@ -245,6 +245,7 @@
   .progress { line-height: 1.35; }
   .progressContext { display: block; }
   .separator { display: none; }
+  .page .transport button { padding-inline: 10px; }
 }
 @media (max-width: 700px) { .theater { height: calc(100dvh - var(--story-top, 76px)); } }
 @media print {
