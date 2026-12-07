@@ -33,7 +33,7 @@ const chapters = [
   { id: "research", label: "Users would lie to you", date: "The beta, looking back" },
   { id: "production-intro", label: "Part 3 · Production", date: "February–June 2026" },
   { id: "workshop", label: "Is working the same as ready?", date: "February 2026" },
-  { id: "cad", label: "Can soft and hard be designed apart?", date: "April–May 2026" },
+  { id: "cad", label: "Can BabyMilus make it to the States?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
   { id: "growth", label: "Part 4 · Growth", date: "Spring–fall 2026" },
   { id: "demand", label: "Will they pay?", date: "December 2025–August 2026" },
@@ -630,10 +630,8 @@ export default function BabyMiluStory() {
           <div className={s.spread}>
             <Copy label="February 2026 · Is working the same as ready?" title={<>A working prototype<br />was only a beginning.</>}>
               <Belief>A working prototype is most of the way to a product.</Belief>
-              <p>In Dongguan, I ate and slept in the workshop, and saw how laborious the work is for the people who make our things.</p>
-              <p>How tight should each screw be? How far could Milu fall? How many presses could a button take and still feel crisp? And though we never sold to children, Milu was too cute for kids to ignore, so it had to pass children’s safety tests.</p>
-              <Reflection>I’d put an early unit in the hands of everyone who might pick it up, including the people who never ordered one.</Reflection>
-              {archive("factory", "The details we still had to tune")}
+              <p>In Dongguan, I ate and slept in the factories and saw how laborious the work is for the people who make our things.</p>
+              <p>The factory engineers and I kept coming back to the same question. Could we ship on time and still make a Milu I’d stand behind? Hardware is hard.</p>
             </Copy>
             <figure className={s.workshopPhotos}>
               <div>
@@ -652,9 +650,9 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="cad" tabIndex={-1} className={s.panel} aria-label="April to May 2026: Can soft and hard be designed apart?">
+        <section id="cad" tabIndex={-1} className={s.panel} aria-label="April to May 2026: The compliance challenge">
           <div className={s.spread}>
-            <Copy label="April–May 2026 · Can soft and hard be designed apart?" title={<>The little<br />carrying loop.</>}>
+            <Copy label="April–May 2026 · The compliance challenge" title={<>The little<br />carrying loop.</>}>
               <Belief>The soft body and the hard core could be designed separately.</Belief>
               <p>Pick Milu up by its hanger: the fabric lifts, but the electronic core has weight.</p>
               <p>I worked through mounting approaches with mechanical and factory collaborators. The loop had to carry the load, protect the core, and be sewn into the body while keeping the face usable.</p>
