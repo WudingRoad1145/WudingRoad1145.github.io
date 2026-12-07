@@ -36,7 +36,7 @@ const chapters = [
   { id: "cad", label: "Too cute for an adult product?", date: "April–May 2026" },
   { id: "production", label: "Can one become many?", date: "June 2026" },
   { id: "growth", label: "Part 4 · Growth", date: "Spring–fall 2026" },
-  { id: "demand", label: "Will they pay?", date: "December 2025–August 2026" },
+  { id: "demand", label: "How big is this market?", date: "December 2025–August 2026" },
   { id: "fork", label: "Should we chase a bigger market?", date: "Late 2026" },
   { id: "ending", label: "What do we owe them?", date: "November 2026 / looking forward" },
 ];
@@ -696,9 +696,9 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="demand" tabIndex={-1} className={s.panel} aria-label="December 2025 to August 2026: Will they pay?">
+        <section id="demand" tabIndex={-1} className={s.panel} aria-label="December 2025 to August 2026: How big is this market?">
           <div className={`${s.spread} ${s.researchSpread}`}>
-            <Copy label="December 2025–August 2026 · Will they pay?" title={<>People paid.<br />Could demand grow?</>}>
+            <Copy label="December 2025–August 2026 · How big is this market?" title={<>People paid.<br />Could demand grow?</>}>
               <Belief>We thought that as we got better at marketing Milu, the orders would keep coming.</Belief>
               <p>Our own posts got people interested in Milu. Working with creators who knew their audiences gave us hope we could reach more people. Across three batches, people preordered 238 Milus.</p>
               <p>We expected more of that interest to turn into orders. Over time, we couldn’t tell how much demand came from paid promotion and how much was organic. The harder we pushed, the more we wondered if we’d already reached most of the people who wanted a BabyMilu.</p>
