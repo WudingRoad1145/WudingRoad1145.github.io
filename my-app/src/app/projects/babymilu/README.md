@@ -2,11 +2,15 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
-## December 6 · The name and the closing question
+## Chapter navigation and the Growth sequence
 
-“See and wonder with us” opens `#brand`, the second of 20 chapters. It opens Part 1, Ideation. The beta begins at `#the-beta` production at `#production-intro`, and growth at `#growth`. The name story sits beside the original lavender launch animation in `public/babymilu/cinema/landing.mp4`. The film loops silently while the chapter is visible. Visitors can pause it or play it from the still poster when they prefer reduced motion. The last chapter closes on the question from the projects card. Both use `miluClosingQuestion` in `src/data/projects.ts`.
+The projects card uses the story’s opening question. Visitors arriving from the homepage can return to their spot using “← Back to home” beside “All questions” in the story masthead.
 
-Pink marginal notes describe what Yan would try today. The engineering pace in the beta chapter is Yan’s recollection. Concept Debut gives the timed sellout, and the context chapter explains what the conversation data failed to tell the team. Beta results holds the June figures and their limits. The character chapter holds the memory and voice-server drawers.
+The arrow beside the opening photo leads to `#brand`, the second of 20 chapters. It fades gently twice and stays still for readers who prefer reduced motion. The beta begins at `#the-beta`, production at `#production-intro`, and growth at `#growth`. After the Growth divider, `#demand` asks how big the hardware market was. “What if it’s just an App?” (`#listening`) follows the shift to software, daily returns for Cosmic Draw, and the growing use of the app for entertainment. In `#fork`, the founders describe why they stopped. The retrospective links its bundled product bets to the beta results.
+
+The name story sits beside the original lavender launch animation in `public/babymilu/cinema/landing.mp4`. The film loops silently while the chapter is visible. Visitors can pause it or play it from the still poster when they prefer reduced motion.
+
+Pink marginal notes include Yan’s account of assembling samples on the factory floor and what she would measure in a future beta. The interview percentage and quotation in Concept Debut come from Yan’s account of the people the team interviewed. Beta results describes investors’ questions about daily active users and explains why the team paid attention to day-30 return. The character chapter holds the memory and voice-server drawers.
 
 ## December 5 follow-up: Milu’s industrial design and beta results
 
@@ -65,7 +69,7 @@ Yan approved a second editorial pass grounded in her BabyMilu learning notes. Th
 - The character chapter distinguishes preference and attraction from recurring need. Daily frequency must fit a use case; the daily-companion examples are reflections rather than a population statistic. Community devotion remains meaningful without serving as proof of a route to broader demand.
 - Research puts responsibility on our questions and interpretation. The full notes distinguish observed beta problems and changes from what Yan would do next: reserve time to interpret data, begin with a clear intent, and retain memory that changes how the product helps. The unsupported universal “No. 1 reason people stop using most devices” battery claim is removed.
 - The hardware and production story connects manufacturing commitments to the cost of unresolved product questions. Inference cost is a lesson to account for earlier, not a newly asserted cause of the wind-down.
-- The ending retains the distinction between making something people want and helping them become who they want to be. “The path I’d test next” follows: help with one thing → earn the right to help with another → learn through shared experience → become personal. This is a revised working hypothesis, not a proven formula.
+- The ending follows Yan’s reflection on what people want with “What’s Next?” and her wish to build something that amplifies humans.
 
 Both scorecards link to the relevant chapter. A jump transfers focus to that chapter so keyboard reading continues there; the beta-to-research link uses the same behavior. Existing fragment aliases and fourteen-chapter navigation are preserved.
 
@@ -110,7 +114,7 @@ Yan’s December 3 follow-up adds two remembered product beliefs. The invitation
 
 The opening retains “How could AI become a welcome part of someone’s day?” The ending asks only the project’s closing question, “What do we owe people who welcome our AI into their lives?” Yan’s follow-up supplies the reason for winding down in November 2026: the limited market for the self-care companion they wanted to build, and a deliberate choice not to pivot into attention-consuming AI entertainment. It retains the fulfilled hardware promises and describes gradual open-sourcing as work in progress. Her gratitude and distinction between making what people want and helping them become who they want to be form the closing reflection. The broader abundance question appears only on the projects index. Lora and Yan’s shared product work remains credited throughout.
 
-The opening invitation returns to Milu’s name: an echo of Japanese *miru* (見る, “to see”) and Latin *mirari* (“to wonder at”), rather than a literal translation of Milu. “See and wonder with us” opens the first chronological chapter. Dictionary references remain in the name-story provenance below.
+The opening invitation returns to Milu’s name: an echo of Japanese *miru* (見る, “to see”) and Latin *mirari* (“to wonder at”), rather than a literal translation of Milu. Dictionary references remain in the name-story provenance below.
 
 `BabyMiluStory.tsx` and `sequence.module.css` provide native horizontal scroll snapping, previous/next and chapter buttons, arrow/Home/End keyboard navigation, chapter fragments, and reduced-motion support. When the chapters fit the window, downward wheel scrolling advances right and upward scrolling goes back immediately, anywhere over the story stage. Chapters have no internal vertical scrollbar. A gesture lock prevents momentum from skipping multiple chapters; dominant-axis detection accumulates normalized pixel, line, or page deltas so a small diagonal trackpad wobble does not disable vertical navigation. Horizontal and Shift-wheel gestures, browser zoom, and archive scrolling retain their normal behavior. There is no timed advancement. Main-story films load after explicit Play and pause when the reader changes chapters or opens an archive.
 

@@ -1,9 +1,7 @@
-export const miluClosingQuestion = "What do we owe people who welcome our AI into their lives?";
-
 export const projects = [
   {
     slug: "babymilu",
-    title: miluClosingQuestion,
+    title: "How could AI become a welcome part of someone’s day?",
     subtitle: "BabyMilu",
     description:
       "I started with a GoPro inside a plush. Our team hand-built 100 Milus and learned from the people who took them home.",
