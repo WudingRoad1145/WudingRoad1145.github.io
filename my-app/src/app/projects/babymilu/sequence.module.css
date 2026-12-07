@@ -1,8 +1,9 @@
 .page { --milu-muted: #675f64; --milu-border: #dcd4d8; }
 .theater { height: calc(100dvh - var(--story-top, 95px)); min-height: 0; display: grid; grid-template-rows: 44px minmax(0, 1fr) auto; }
-.masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 4.5%; border-block: 1px solid var(--milu-border); font-size: 14px; }
+.masthead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 0 4.5%; border-block: 1px solid var(--milu-border); font-size: 14px; }
+.mastheadLinks { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
 .masthead a { text-decoration: none; }
-.masthead button { padding: 6px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
+.masthead button { justify-self: end; white-space: nowrap; padding: 6px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
 .muted { color: var(--milu-muted); margin-left: 8px; }
 .sequence { display: flex; min-width: 0; min-height: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .sequence::-webkit-scrollbar, .panel::-webkit-scrollbar, .chapterStrip::-webkit-scrollbar { display: none; }
@@ -172,8 +173,8 @@
 .overview .copy { max-width: 650px; }
 @media (min-width: 761px) {
   .sparksSketch { width: min(100%, 64.8vh, 717px); justify-self: center; }
-  .factorySpread, .resultsSpread { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 3vw, 48px); }
-  .factorySpread .copy, .resultsSpread .copy { max-width: 710px; }
+  .factorySpread, .resultsSpread, .cadSpread { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 3vw, 48px); }
+  .factorySpread .copy, .resultsSpread .copy, .cadSpread .copy { max-width: 710px; }
   .conceptSpread { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); }
   .conceptSpread .copy { max-width: 760px; }
 }
@@ -242,6 +243,8 @@
   .page .dialogHeader h2 { font-size: 19px; }
 }
 @media (max-width: 420px) {
+  .masthead:has(.homeLink) { display: flex; justify-content: space-between; padding-inline: 12px; }
+  .masthead:has(.homeLink) .storyName { display: none; }
   .progress { line-height: 1.35; }
   .progressContext { display: block; }
   .separator { display: none; }

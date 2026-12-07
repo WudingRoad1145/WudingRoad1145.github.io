@@ -83,7 +83,6 @@ export default function SiteChrome({
         {[
           "/projects",
           "/projects/big-woman",
-          "/projects/babymilu",
           "/humans",
           "/adventures",
         ].includes(path) && (
