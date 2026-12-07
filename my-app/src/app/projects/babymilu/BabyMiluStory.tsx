@@ -318,6 +318,10 @@ export default function BabyMiluStory() {
     // A film started in one chapter must not keep speaking from offscreen.
     viewport.current?.querySelectorAll("video").forEach(video => {
       if (evidence || video.closest("section")?.id !== chapters[active].id) video.pause();
+      else if (chapters[active].id === "production-intro") {
+        video.muted = true;
+        void video.play().catch(() => { /* Native controls allow manual playback if autoplay is blocked. */ });
+      }
     });
     const strip = chapterStrip.current;
     const selected = strip?.children[active] as HTMLElement | undefined;
@@ -617,10 +621,10 @@ export default function BabyMiluStory() {
             </div>
             <figure className={s.productionStrip}>
               <div>
-                <video controls playsInline preload="none" aria-label="Circuit board moving through the production line" poster="/babymilu/production/board-line.jpg" src="/babymilu/production/board-line.mp4" />
-                <video controls playsInline preload="none" aria-label="A magnified view of components on a circuit board" poster="/babymilu/production/board-inspection.jpg" src="/babymilu/production/board-inspection.mp4" />
-                <video controls playsInline preload="none" aria-label="Milu parts on the assembly line" poster="/babymilu/production/line-stage.jpg" src="/babymilu/production/line-stage.mp4" />
-                <img src="/babymilu/production/production-rows-wide.webp" alt="Rows of finished white Milus arranged in trays" loading="lazy" />
+                <video muted controls playsInline preload="none" aria-label="Circuit board moving through the production line" poster="/babymilu/production/board-line.jpg" src="/babymilu/production/board-line.mp4" />
+                <video muted controls playsInline preload="none" aria-label="A magnified view of components on a circuit board" poster="/babymilu/production/board-inspection.jpg" src="/babymilu/production/board-inspection.mp4" />
+                <video muted controls playsInline preload="none" aria-label="Milu parts on the assembly line" poster="/babymilu/production/line-stage.jpg" src="/babymilu/production/line-stage.mp4" />
+                <video muted controls playsInline preload="none" aria-label="Rows of finished Milus on the production line" poster="/babymilu/production/production-rows-wide.webp" src="/babymilu/production/finished-milus.mp4" />
               </div>
               <figcaption>Circuit board production, close-up inspection, parts on the assembly line, and trays of finished Milus.</figcaption>
             </figure>
