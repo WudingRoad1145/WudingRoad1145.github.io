@@ -23,7 +23,7 @@ const chapters = [
   { id: "beginning", label: "Will people want a cold agent or a character?", date: "July 2025" },
   { id: "zero", label: "What fits in your palm?", date: "August–October 2025" },
   { id: "cloud", label: "So who is Milu? What should they do?", date: "Designing Milu’s character" },
-  { id: "factory", label: "Can we rush the factory?", date: "October–November 2025" },
+  { id: "factory", label: "How fast can we ship?", date: "October–November 2025" },
   { id: "beta", label: "How fast can we learn?", date: "Late 2025–early 2026" },
   { id: "beta-results", label: "What did people love doing with Milu?", date: "The beta · June 2026 snapshot" },
   { id: "small-moments", label: "Small moments?", date: "Designing Little Sparks" },
@@ -451,9 +451,9 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="factory" tabIndex={-1} className={s.panel} aria-label="October to November 2025: Can we rush the factory?">
+        <section id="factory" tabIndex={-1} className={s.panel} aria-label="October to November 2025: How fast can we ship?">
           <div className={`${s.spread} ${s.factorySpread}`}>
-            <Copy label="October–November 2025 · Can we rush the factory?" title="Our first sample had a very big butt.">
+            <Copy label="October–November 2025 · How fast can we ship?" title="Our first sample had a very big butt.">
               <Belief>We thought success meant selling 10,000+ Milus. To raise our next round, we needed them in people’s hands fast.</Belief>
               <p>Our community voted out the first design, so we hired our plush partner to make a new sample. After a 14-hour flight, I held him and nearly fainted. His butt was HUGE! I’d missed that in the drawing. That night in my hotel room, I fitted the new parts and tried doll clothes to even out his proportions.</p>
               <p>The crew could show me a fix the next day. Quality and compliance checks on a full run took real wall-clock time. I couldn’t afford a shipment that didn’t match the sample, so we decided to build all 100 beta units by hand. Yes, it was brutal.</p>
