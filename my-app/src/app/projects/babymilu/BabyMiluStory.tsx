@@ -713,10 +713,10 @@ export default function BabyMiluStory() {
                 ["trinketcore", "7614990995159010573"],
               ].map(([creator, id]) => (
                 <figure key={id}>
-                  <div>{chapters[active].id === "growth" && !evidence && (
-                    <iframe src={`https://www.tiktok.com/player/v1/${id}?autoplay=0&controls=1&description=0&rel=0`}
-                      title={`BabyMilu on TikTok by @${creator}`} allowFullScreen />
-                  )}</div>
+                  <video controls playsInline preload="none"
+                    aria-label={`BabyMilu video by @${creator}`}
+                    poster={`/babymilu/growth/${id}.jpg`}
+                    src={`/babymilu/growth/${id}.mp4`} />
                   <figcaption><a href={`https://www.tiktok.com/@${creator}/video/${id}`} target="_blank" rel="noreferrer">@{creator}</a></figcaption>
                 </figure>
               ))}
