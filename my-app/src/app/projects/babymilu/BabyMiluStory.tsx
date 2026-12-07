@@ -635,7 +635,20 @@ export default function BabyMiluStory() {
               <Reflection>I’d put an early unit in the hands of everyone who might pick it up, including the people who never ordered one.</Reflection>
               {archive("factory", "The details we still had to tune")}
             </Copy>
-            <Photo file="build/shell-closeup.jpg" alt="A white enclosure showing the speaker grille, buttons, and USB-C port" caption="An earlier shell, November 8, 2025 · Speaker grille, buttons, and USB-C." />
+            <figure className={s.workshopPhotos}>
+              <div>
+                {[
+                  ["workshop-assembly.webp", "Two people fitting white shell parts together at the workbench"],
+                  ["workshop-shells.webp", "Shell halves on foam blocks beside a red tray of internal parts"],
+                  ["shell-closeup.jpg", "The assembled shell with its speaker grille, buttons, and USB-C port"],
+                ].map(([file, alt]) => (
+                  <a key={file} href={`/babymilu/build/${file}`} target="_blank" rel="noreferrer">
+                    <img src={`/babymilu/build/${file}`} alt={alt} loading="lazy" />
+                  </a>
+                ))}
+              </div>
+              <figcaption>At the workbench, November 2025. The shell in pieces and fitted together.</figcaption>
+            </figure>
           </div>
         </section>
 
