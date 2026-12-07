@@ -686,16 +686,13 @@ export default function BabyMiluStory() {
 
         <section id="production" tabIndex={-1} className={s.panel} aria-label="June 2026: Can one become many?">
           <div className={s.spread}>
-            <Copy label="June 2026 · Can one become many?" title={<>A product<br />in a box.</>}>
-              <Belief>We could scale the body while still discovering the value inside it.</Belief>
+            <Copy label="June 2026 · Can one become many?" title={<>Finally<br />A product in a box.</>}>
               <p>The first time I saw the finished product in its box, I pretty much cried. “Our baby is ready to see the world.”</p>
-              <p>Looking back, we scaled the container too early. Manufacturing, inventory, certification, and price locked in before we had found the recurring experience.</p>
-              <Reflection>I’d test what people came back for before ordering hundreds of bodies. Every design change cost more after that order.</Reflection>
-              <div className={s.links}>{archive("production", "More photographs & films from production")}{archive("credits", "Meet the people who made it possible")}</div>
+              <p>The pride I felt at that moment was real, but looking back, we scaled the container too early. Manufacturing, inventory, certification, and price locked in before we had found the recurring experience.</p>
             </Copy>
             <div className={`${s.photoPair} ${s.boxSequence}`}>
               <Photo file="production/production-rows-wide.webp" alt="White BabyMilu plush units lined up in black trays across a long production table" caption="From the production archive · One becomes many." />
-              <img className={s.boxCutout} src="/babymilu/production/milu-cutout.webp" alt="A finished gray BabyMilu plush with a sleepy face" loading="lazy" />
+              <img className={s.boxCutout} src="/babymilu/production/milu-cutout.webp" alt="BabyMilu seated inside its open white presentation box" loading="lazy" />
               <Photo file="box.webp" alt="A finished BabyMilu in retail packaging labeled BM-DVT-001" caption="June 28, 2026 · A finished unit in its box." />
             </div>
           </div>
