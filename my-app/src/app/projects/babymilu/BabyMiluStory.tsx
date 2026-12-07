@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { miluClosingQuestion } from "@/data/projects";
 import BetaSnapshots from "./BetaSnapshots";
 import ChapterFilm from "./ChapterFilm";
 import DesignIterations from "./DesignIterations";
@@ -38,7 +37,7 @@ const chapters = [
   { id: "growth", label: "Part 4 · Growth", date: "Spring–fall 2026" },
   { id: "demand", label: "How big is this market?", date: "December 2025–August 2026" },
   { id: "fork", label: "Should we chase a bigger market?", date: "Late 2026" },
-  { id: "ending", label: "What do we owe them?", date: "November 2026 / looking forward" },
+  { id: "ending", label: "Looking back", date: "November 2026 / looking forward" },
 ];
 // Map retired chapter links to related chapters in the current story.
 const aliases: Record<string, string> = { forward: "ending", "app-world": "listening", shipping: "demand", community: "beta-results", evaluation: "growth" };
@@ -736,10 +735,10 @@ export default function BabyMiluStory() {
           </div>
         </section>
 
-        <section id="ending" tabIndex={-1} className={s.panel} aria-labelledby="closing-question">
+        <section id="ending" tabIndex={-1} className={s.panel} aria-labelledby="ending-label">
           <div className={`${s.spread} ${s.researchSpread}`}>
             <div className={s.reflection}>
-              <span className={s.label}>November 2026 · Looking back</span>
+              <span id="ending-label" className={s.label}>November 2026 · Looking back</span>
               <p>Lora and I wound down in November 2026. We shipped the promised hardware and are gradually open-sourcing the work. Thank you to everyone who helped make Milu real.</p>
               <blockquote className={s.lesson}><p>Making something people want is not the same as making something that helps them become who they want to be.</p></blockquote>
               <span className={s.pathLabel}>The path I’d test next</span>
@@ -749,7 +748,6 @@ export default function BabyMiluStory() {
                 <li>Learn through shared experience</li>
                 <li>Become personal</li>
               </ol>
-              <h2 id="closing-question" className={s.closingQuestion}>{miluClosingQuestion}</h2>
               <div className={s.links}>{archive("summary", "What I’d do differently")}<Link href="/projects">Back to the collection of questions</Link></div>
             </div>
           </div>
