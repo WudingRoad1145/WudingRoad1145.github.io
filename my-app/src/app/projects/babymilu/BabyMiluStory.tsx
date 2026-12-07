@@ -443,7 +443,6 @@ export default function BabyMiluStory() {
               <p>With our team, I built the cloud voice server and the memory system behind those conversations. Between chats, a worker could pick out an unfinished plan and prepare a greeting in that character’s voice.</p>
               <p>We wanted to explore a third kind of relationship alongside pets and friends. You gave Milu a personality and a place in your life. In return, we hoped Milu would help you make time for the people and plans you cared about.</p>
               <div className={s.links}>
-                <button className={s.textButton} onClick={() => goToQuestion("listening")}>See the BabyMilu app →</button>
                 {archive("memory", "Inside memory & prepared greetings")}
                 {archive("cloud", "Inside the cloud server")}
               </div>
@@ -454,13 +453,16 @@ export default function BabyMiluStory() {
 
         <section id="listening" tabIndex={-1} className={s.panel} aria-label="Spring to summer 2026: How much can we ask of people?">
           <div className={s.spread}>
-            <Copy label="Spring–summer 2026 · How much can we ask of people?" title={<>More context.<br />Better help?</>}>
+            <Copy label="Spring–summer 2026 · How much can we ask of people?" title="How to truly get to know our users?">
               <Belief>If Milu knew enough about someone, it would know how to help.</Belief>
-              <p>People still set reminders on their phones. With Magic Camera they could add Milu to a photo, and Cosmic Draw gave them a little surprise each day. We hoped these glimpses of someone’s life would help us understand what they needed.</p>
-              <p>But we accumulated an insane amount of conversation data that led nowhere. Remembering more ≠ knowing when or how to help.</p>
-              <Reflection>Now I’d start with one thing someone wants help doing, then ask what Milu could remember that would change how it helps.</Reflection>
+              <p>We gave Milu a home in the app so you could care for your character, too. With Magic Camera, you could bring Milu into a photo and share a little moment that made you happy.</p>
+              <p>Lora designed Cosmic Draw around party games like Never Have I Ever and Would You Rather. Milu could get to know you through your answers, and you got a memory of playing together.</p>
+              <p>We soon had more conversations and app usage data than we knew what to do with. We’d underestimated the work of choosing which details mattered to each person and when Milu should bring them up.</p>
             </Copy>
             <div className={s.appScreens}>
+              <a className={s.appDevice} href="/babymilu/app-additions/device-and-phone.webp" target="_blank" rel="noreferrer" aria-label="Open the photo of Milu and the character editor at full size">
+                <img src="/babymilu/app-additions/device-and-phone.webp" width={900} height={844} alt="A white Milu plush beside the phone screen where you choose your character’s hair" loading="lazy" />
+              </a>
               <figure className={s.photo}>
                 <a href="/babymilu/app-additions/app-home-room.webp" target="_blank" rel="noreferrer" aria-label="Open the BabyMilu home screen at full size">
                   <img src="/babymilu/app-additions/app-home-room.webp" width={1206} height={2622} alt="Milu’s room on the BabyMilu app home screen" loading="lazy" />
@@ -477,7 +479,7 @@ export default function BabyMiluStory() {
                 <a href="/babymilu/app-additions/cosmic-draw.webp" target="_blank" rel="noreferrer" aria-label="Open the Cosmic Draw screenshot at full size">
                   <img src="/babymilu/app-additions/cosmic-draw.webp" width={1206} height={2622} alt="Cosmic Draw’s purple capsule machine, shown mid-draw in the app" loading="lazy" />
                 </a>
-                <figcaption>Cosmic Draw, July 2026 · The daily draw.</figcaption>
+                <figcaption>Cosmic Draw · Game design by Lora.</figcaption>
               </figure>
             </div>
           </div>

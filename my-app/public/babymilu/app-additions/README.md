@@ -1,5 +1,7 @@
 # Later app additions
 
+`device-and-phone.webp` is a transparent cutout from Yan’s December 6 photograph of the plush beside the character editor. The mask follows the original objects so the screen shows the photographed interface.
+
 Yan supplied both screenshots on December 4, 2026 and described the home system and Cosmic Draw as later additions to BabyMilu.
 
 | Website asset | Original | Embedded capture time (no timezone) |

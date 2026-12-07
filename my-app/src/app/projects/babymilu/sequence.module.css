@@ -84,7 +84,9 @@
 .appScreens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .appScreens a { display: block; }
 .appScreens a:focus-visible { outline: 2px solid #9e456c; outline-offset: 4px; }
-.page .appScreens img { display: block; height: min(48vh, 520px); max-height: none; background: transparent; }
+.page .appScreens img { display: block; height: min(26vh, 280px); max-height: none; background: transparent; }
+.appDevice { grid-column: 1 / -1; justify-self: center; }
+.page .appDevice img { width: auto; max-width: 100%; height: min(25vh, 260px); object-fit: contain; }
 .reflection { border-left: 1px solid var(--milu-border); padding-left: clamp(24px, 4vw, 56px); }
 .lesson { margin: 24px 0; }
 .page .reflection .lesson p { font-family: MiluSerif, Georgia, serif; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.25; letter-spacing: -.025em; }
