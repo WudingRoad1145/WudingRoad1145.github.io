@@ -460,8 +460,8 @@ export default function BabyMiluStory() {
               <p>We soon had more conversations and app usage data than we knew what to do with. We’d underestimated the work of choosing which details mattered to each person and when Milu should bring them up.</p>
             </Copy>
             <div className={s.appScreens}>
-              <a className={s.appDevice} href="/babymilu/app-additions/device-and-phone.webp" target="_blank" rel="noreferrer" aria-label="Open the photo of Milu and the character editor at full size">
-                <img src="/babymilu/app-additions/device-and-phone.webp" width={900} height={844} alt="A white Milu plush beside the phone screen where you choose your character’s hair" loading="lazy" />
+              <a className={s.appDevice} href="/babymilu/app-additions/device-and-phone.png" target="_blank" rel="noreferrer" aria-label="Open the photo of Milu and the character editor at full size">
+                <img src="/babymilu/app-additions/device-and-phone.png" width={1261} height={1247} alt="A white Milu plush beside the phone screen where you choose your character’s hair" loading="lazy" />
               </a>
               <figure className={s.photo}>
                 <a href="/babymilu/app-additions/app-home-room.webp" target="_blank" rel="noreferrer" aria-label="Open the BabyMilu home screen at full size">
