@@ -1,11 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import styles from "./BetaAssemblyFilm.module.css";
+import styles from "./ChapterFilm.module.css";
 
-const film = "/babymilu/build/beta-assembly-timelapse";
+const films = {
+  brand: {
+    path: "/babymilu/cinema/landing",
+    name: "launch animation",
+    description: "Milu in a white plush suit against a lilac background with the BabyMilu wordmark",
+    height: 720,
+  },
+  assembly: {
+    path: "/babymilu/build/beta-assembly-timelapse",
+    name: "assembly film",
+    description: "Yan assembling beta Milus at a worktable covered in plushes and electronics",
+    height: 1280,
+  },
+};
 
-export default function BetaAssemblyFilm({ active }: { active: boolean }) {
+export default function ChapterFilm({ film, active }: { film: keyof typeof films; active: boolean }) {
+  const { path, name, description, height } = films[film];
   const filmRef = useRef<HTMLVideoElement>(null);
   const playback = useRef<"auto" | "play" | "pause">("auto");
   const [playing, setPlaying] = useState(false);
@@ -55,15 +69,15 @@ export default function BetaAssemblyFilm({ active }: { active: boolean }) {
   }
 
   return (
-    <div className={styles.film}>
-      <video ref={filmRef} src={`${film}.mp4`} poster={`${film}.jpg`}
-        width={720} height={1280} muted playsInline loop preload="none"
-        aria-label="Yan assembling beta Milus at a worktable covered in plushes and electronics"
+    <div className={`${styles.film} ${styles[film]}`}>
+      <video ref={filmRef} src={`${path}.mp4`} poster={`${path}.jpg`}
+        width={720} height={height} muted playsInline loop preload="none"
+        aria-label={description}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
-        <a href={`${film}.mp4`}>Watch the beta assembly film</a>
+        <a href={`${path}.mp4`}>Watch the {name}</a>
       </video>
       <button type="button" className={styles.toggle} data-playing={playing}
-        aria-label={playing ? "Pause assembly film" : "Play assembly film"} onClick={togglePlayback}>
+        aria-label={`${playing ? "Pause" : "Play"} ${name}`} onClick={togglePlayback}>
         <span aria-hidden="true">{playing ? "Ⅱ" : "▷"}</span>
       </button>
     </div>

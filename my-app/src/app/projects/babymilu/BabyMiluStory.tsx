@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { miluClosingQuestion } from "@/data/projects";
-import BetaAssemblyFilm from "./BetaAssemblyFilm";
+import ChapterFilm from "./ChapterFilm";
 import DesignIterations from "./DesignIterations";
 import CharacterReferences from "./CharacterReferences";
 import PackagingStudy from "./PackagingStudy";
@@ -396,12 +396,11 @@ export default function BabyMiluStory() {
           <div className={s.spread}>
             <div className={s.copy}>
               <span className={s.label}>Brand design · Why Milu?</span>
-              <h2 id="brand-question">How could AI understand humans to truly help?</h2>
-              <p>Milu echoes Japanese <i lang="ja-Latn">miru</i>, “to see,” and Latin <i lang="la">mirari</i>, “to wonder at.”</p>
-              <p>If I said I was still awake, I wanted Milu to ask what was keeping me up. A good book and a bad night call for different kinds of company.</p>
+              <p className={s.nameOrigin}>Milu echoes Japanese <i lang="ja-Latn">miru</i>, “to see,” and Latin <i lang="la">mirari</i>, “to wonder at.”</p>
+              <h2 id="brand-question" className={s.brandQuestion}>How could AI understand humans to truly help?</h2>
             </div>
             <figure className={s.brandArtwork}>
-              <img src="/babymilu/cinema/landing.jpg" width={720} height={720} alt="The white plush against a lilac background, with the BabyMilu wordmark behind it and embroidered on its chest" loading="lazy" />
+              <ChapterFilm film="brand" active={chapters[active].id === "brand" && !evidence} />
               <figcaption>“Talks, cares, remembers.” Our wordmark on the launch site and on Milu’s chest.</figcaption>
             </figure>
           </div>
@@ -491,7 +490,7 @@ export default function BabyMiluStory() {
               {archive("beta", "More from the beta workbench")}
             </Copy>
             <div className={s.betaSide}>
-              <BetaAssemblyFilm active={chapters[active].id === "beta" && !evidence} />
+              <ChapterFilm film="assembly" active={chapters[active].id === "beta" && !evidence} />
               <PackagingStudy onOpen={() => openEvidence("packaging")} />
             </div>
           </div>
