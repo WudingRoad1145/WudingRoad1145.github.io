@@ -1,7 +1,9 @@
+export const miluClosingQuestion = "What do we owe people who welcome our AI into their lives?";
+
 export const projects = [
   {
     slug: "babymilu",
-    title: "What do we owe people who welcome our AI into their lives?",
+    title: miluClosingQuestion,
     subtitle: "BabyMilu",
     description:
       "I started with a GoPro inside a plush. Our team hand-built 100 Milus and learned from the people who took them home.",

@@ -2,6 +2,12 @@
 
 Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
+## December 6 · The name and the closing question
+
+“See and wonder with us” opens `#brand`, the second of 18 chapters. The name story sits beside the original lavender launch animation in `public/babymilu/cinema/landing.mp4`. The film loops silently while the chapter is visible. Visitors can pause it or play it from the still poster when they prefer reduced motion. The last chapter closes on the question from the projects card. Both use `miluClosingQuestion` in `src/data/projects.ts`.
+
+Pink marginal notes describe what Yan would try today. The engineering pace in the beta chapter is Yan’s recollection. Concept Debut gives the timed sellout, and the context chapter explains what the conversation data failed to tell the team. Beta results holds the June figures and their limits. The character chapter holds the memory and voice-server drawers.
+
 ## December 5 follow-up: Milu’s industrial design and beta results
 
 The browser tab is titled **Milu**. The opening heading asks “How could AI become a welcome part of someone’s day?” The opening invites readers into the story. The short retrospective is accessible from the ending. Chapters pair the original assumption with observations and first-person reflections.
@@ -14,7 +20,7 @@ Six cosmetic packaging references from Yan’s beauty-store photos appear beside
 
 The `#beta` chapter opens with the battery and missed-alarm failures. The assembly film sits to the left of the unfolded nightstand home. The closed box overlaps the room, with Tammy Chen’s and Carnia’s design sheets layered in front. “View packaging” opens the four images individually at a larger size.
 
-The retired `#community` link opens `#beta-results`. In the 17-chapter story, production leads directly into listening.
+The retired `#community` link opens `#beta-results`. Production leads directly into listening.
 
 The `#beta-results` chapter pairs the experiences of 100 paid beta users with Yan’s original community montage. Selecting the montage opens it at a larger size alongside all 14 original source images from the seed-deck slide. Multi-photo posts retain their full panels. The chapter reflects on how the choice of exact-day retention shaped design decisions. “The numbers & their limits” gives the June figures, definitions, denominators, and caveats. The memo does not specify how it treated failed devices.
 
@@ -69,7 +75,7 @@ Validation: TypeScript and the isolated production build pass. All fourteen natu
 
 Yan asked for a work log that shows growth and leaves readers lessons, with every chapter revisiting a hypothesis. Branch `claude/babymilu-hypotheses`, based on `main` at e8f0b02.
 
-- **Chapter tabs are questions** ("Will people want a cold agent or a character?", "Can we rush the factory?", "Will they pay?"...). Old links still work: `#app-world` opens "How much can we ask of people?", `#shipping` opens "Will they pay?", and `#forward` opens the ending.
+- **Chapter tabs are questions** ("Will people want a cold agent or a character?", "How fast can we ship?", "Will they pay?"...). Old links still work: `#app-world` opens "How much can we ask of people?", `#shipping` opens "Will they pay?", and `#forward` opens the ending.
 - **Each chapter tests a belief.** `Belief` shows what we believed, with a status (Held up / Partly right / Proved wrong; wrong beliefs are struck through), and `Lesson` closes the chapter with "What I learned". "One into many" is a milestone and has a lesson but no belief.
 - **Beliefs from Yan (December 5):** characters over bland agents held to the end; Labubu-sized, carry-everywhere bonding through frequency (陪伴经济); manufacturing runs on wall-clock time, so the beta was hand-made; iteration speed was the beta's one bet, and it crowded out the question of what people use Milu for; asking people to log their day was too taxing, so Magic Camera and Cosmic Draw made it a game, and the daily draw drove very high app DAU; the bigger market pointed toward gamification and AI entertainment, so BabyMilu stopped and stays a physical companion.
 - **Beliefs drafted for chapters Yan has not reviewed yet:** "a working prototype is most of the way to a product", "soft and hard could be designed separately", "affection and attention would turn into demand", "growing the business and helping people would point the same way", and the nightstand note on the carry-everywhere belief (from Yan's "nightstand discovery").
@@ -373,7 +379,7 @@ The original daily-life sequence and documentary chapters remain. The factory ch
 The supporter thank-you names Gopal, Evan, Lizz, Joy, Miffy, Jiayue, Aaron, Anwei, Charlotte, David, and Elaina as supplied by Yan
 The display name follows the homepage’s family-name-first order consistently
 
-## Opening name story
+## Name story sources
 
 The opening introduces “Milu — To see, to wonder”, followed by the question of how AI could understand everyday consumers and help in everyday life. It describes an echo between Japanese *miru* (to see) and Latin *mirari* (to wonder at), not a claim that Milu literally means “to see” in both languages. References: [Japanese dictionary](https://www.romajidesu.com/dictionary/meaning-of-%E8%A6%8B%E3%82%8B.html) and [Lewis & Short via Logeion](https://logeion.org/miror).
 
