@@ -215,33 +215,22 @@ export default function BabyMiluStory() {
     const fit = () => {
       const top = main.getBoundingClientRect().top + window.scrollY;
       main.style.setProperty("--story-top", `${top}px`);
-      const chrome = main.firstElementChild!.getBoundingClientRect().height
-        + main.lastElementChild!.getBoundingClientRect().height;
-      const available = window.innerHeight - top - chrome;
-      // Never shrink or clip prose to force a slide to fit. Small/zoomed windows
-      // use one document scrollbar, with the current chapter's natural height.
+      // Reserve vertical gestures for reading whenever a chapter needs to scroll.
+      const available = el.clientHeight;
       const needsReading = window.innerWidth <= 760
         || spreads.some(spread => spread.getBoundingClientRect().height > available + 1);
       readingRef.current = needsReading;
       setReading(needsReading);
-      el.style.setProperty("--chapter-height", `${Math.ceil(spreads[activeRef.current].getBoundingClientRect().height)}px`);
     };
     fit();
     const observer = new ResizeObserver(fit);
-    [...spreads, main.firstElementChild!, main.lastElementChild!, ...Array.from(document.querySelectorAll(".site-header, .home-return"))].forEach(el => observer.observe(el));
+    [el, ...spreads, ...Array.from(document.querySelectorAll(".site-header, .home-return"))].forEach(node => observer.observe(node));
     window.addEventListener("resize", fit);
     return () => { observer.disconnect(); window.removeEventListener("resize", fit); };
   }, []);
 
   useEffect(() => {
-    const el = viewport.current;
-    const spread = el?.children[active]?.firstElementChild;
-    if (!el || !spread) return;
-    el.style.setProperty("--chapter-height", `${Math.ceil(spread.getBoundingClientRect().height)}px`);
-    if (readingRef.current) {
-      // A new chapter starts at its beginning, not the previous chapter's bottom.
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-    }
+    viewport.current?.children[active]?.scrollTo({ top: 0, behavior: "instant" });
   }, [active]);
 
   useEffect(() => {
@@ -266,8 +255,7 @@ export default function BabyMiluStory() {
     fromHash();
     let previousWidth = el.clientWidth;
     const resize = new ResizeObserver(() => {
-      // Reading mode changes height per chapter. Only a width change needs
-      // horizontal realignment; a height change must not cancel navigation.
+      // Only a width change moves the chapter's horizontal snap position.
       if (el.clientWidth === previousWidth) return;
       previousWidth = el.clientWidth;
       el.scrollTo({ left: activeRef.current * el.clientWidth, behavior: "instant" as ScrollBehavior });
@@ -339,10 +327,11 @@ export default function BabyMiluStory() {
     const destination = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: chapters.length - 1 }[event.key];
     if (destination === undefined) return;
     event.preventDefault();
-    go(destination);
+    const chapter = chapters[destination];
+    if (chapter) goToQuestion(chapter.id);
   };
 
-  return <div className={`${base.page} ${s.page} ${reading ? s.reading : ""}`}>
+  return <div className={`${base.page} ${s.page}`}>
     <main ref={theater} className={s.theater} aria-label={`BabyMilu, a story in ${chapters.length} chapters`}>
       <div className={s.masthead}>
         <Link href="/projects">All questions</Link>
@@ -351,7 +340,12 @@ export default function BabyMiluStory() {
       </div>
 
       <div ref={viewport} className={s.sequence} onScroll={onScroll} onKeyDown={onKeys}
-        tabIndex={0} role="region" aria-label={reading ? "BabyMilu story. Swipe sideways or use left and right arrow keys to move between chapters. Scroll the page to read." : "BabyMilu story. Scroll down or up, or use left and right arrow keys, to move between chapters."}>
+        onFocus={event => {
+          if (event.target === event.currentTarget) {
+            (event.currentTarget.children[active] as HTMLElement).focus({ preventScroll: true });
+          }
+        }}
+        tabIndex={0} role="region" aria-label={reading ? "BabyMilu story. Scroll within a chapter to read. Swipe sideways or use left and right arrow keys to change chapters." : "BabyMilu story. Scroll down or up, or use left and right arrow keys, to move between chapters."}>
         <section id="overview" tabIndex={-1} className={`${s.panel} ${s.overview}`} aria-labelledby="opening-question">
           <div className={s.spread}>
             <div className={s.copy}>
