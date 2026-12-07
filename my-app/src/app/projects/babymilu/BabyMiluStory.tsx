@@ -454,13 +454,13 @@ export default function BabyMiluStory() {
         </section>
 
         <section id="listening" tabIndex={-1} className={s.panel} aria-label="Spring to summer 2026: How do Milus see our users?">
-          <div className={s.spread}>
+          <div className={`${s.spread} ${s.appSpread}`}>
             <Copy label="Spring–summer 2026 · How do Milus see our users?" title="How does Milu get to know our users?">
               <Belief>Milu needed context to help. Sharing it had to feel easy, like part of a conversation.</Belief>
               <p>We gave Milu a home in the app so you could care for your character, too. With Magic Camera, you could bring Milu into a photo and share a little moment that made you happy.</p>
               <p>Lora designed Cosmic Draw around party games like Never Have I Ever and Would You Rather. Milu could get to know you through your answers, and you got a memory of playing together.</p>
               <p>We soon had more conversations and app usage data than we knew what to do with. We’d underestimated the work of choosing which details mattered to each person and when Milu should bring them up.</p>
-              <p>Software was familiar ground for our team, and AI made it even easier to try changes. Hardware was harder. To see how a change felt, we had to build another sample.</p>
+              <p>We knew how to tweak software, and AI made it faster. Hardware was harder. Every change meant another sample.</p>
             </Copy>
             <div className={s.appScreens}>
               <figure className={s.appDevice}>
