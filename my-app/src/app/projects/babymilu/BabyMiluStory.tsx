@@ -631,7 +631,7 @@ export default function BabyMiluStory() {
             <Copy label="February 2026 · Is working the same as ready?" title={<>A working prototype<br />was only a beginning.</>}>
               <Belief>A working prototype is most of the way to a product.</Belief>
               <p>In Dongguan, I ate and slept in the factories and saw how laborious the work is for the people who make our things.</p>
-              <p>The factory engineers and I kept coming back to the same question. Could we ship on time and still make a Milu I’d stand behind? Hardware is hard.</p>
+              <p>As the shipping deadline got closer, I kept negotiating with the local factory engineers over what we could fix in time and what I was willing to sign off on. Hardware is hard.</p>
             </Copy>
             <figure className={s.workshopPhotos}>
               <div>
