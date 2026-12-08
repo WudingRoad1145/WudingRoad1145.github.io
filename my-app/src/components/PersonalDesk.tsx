@@ -1,5 +1,4 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +7,6 @@ import Movable from "./Movable";
 import NamePronunciation from "./NamePronunciation";
 import DeskInvitation from "./DeskInvitation";
 export default function PersonalDesk() {
-  const router = useRouter();
   const deskBounds = useRef<HTMLDivElement>(null);
   const [reset, setReset] = useState(0);
   const [foundInvitation, setFoundInvitation] = useState(false);
@@ -87,7 +85,7 @@ export default function PersonalDesk() {
           initialZIndex={3}
           staticOnMobile
           boundsRef={deskBounds}
-          onOpen={() => router.push("/work/bridge")}
+          href="/work/bridge"
         >
           <Image
             src="/bridge/logo.jpg"
@@ -110,7 +108,7 @@ export default function PersonalDesk() {
           y={10}
           angle={-12}
           className="desk-milu"
-          onOpen={() => router.push("/work/babymilu")}
+          href="/work/babymilu"
         >
           <img
             src="/babymilu/original-plush.png"
@@ -125,7 +123,7 @@ export default function PersonalDesk() {
           y={8}
           angle={9}
           className="desk-photo"
-          onOpen={() => router.push("/work/robotics")}
+          href="/work/robotics"
         >
           <Image
             src="/robotics/real-arm.png"
@@ -146,7 +144,7 @@ export default function PersonalDesk() {
           y={46}
           angle={-9}
           className="desk-letter"
-          onOpen={() => router.push("/work/wiser")}
+          href="/work/wiser"
         >
           <img
             src="/images/notes/note1.jpg"
@@ -161,7 +159,7 @@ export default function PersonalDesk() {
           y={52}
           angle={6}
           className="desk-sticker desk-runner"
-          onOpen={() => router.push("/work/big-woman")}
+          href="/work/big-woman"
           onExplore={uncoverInvitation}
         >
           <RunnerCutout />

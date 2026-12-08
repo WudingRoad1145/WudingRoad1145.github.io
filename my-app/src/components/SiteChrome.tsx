@@ -101,7 +101,7 @@ export default function SiteChrome({
           </div>
           <div>
             <span className="small-label">Leave a little hello</span>
-            <span className="footer-contact">yanffyy at gmail dot com</span>
+            <a className="footer-contact" href="mailto:yanffyy@gmail.com">yanffyy@gmail.com</a>
           </div>
           <a href="#page-content" className="back-to-top">
             Back to top

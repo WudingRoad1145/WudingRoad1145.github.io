@@ -467,8 +467,10 @@ p {
 }
 .site-footer .footer-contact {
   display: block;
+  width: fit-content;
   margin-top: 9px;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .site-footer > a {
   color: var(--muted);
@@ -1068,7 +1070,7 @@ p {
   height: auto;
   user-select: none;
 }
-.movable:has(> button:focus-visible) {
+.movable:has(> :focus-visible) {
   outline: 2px dashed #964734;
   outline-offset: 7px;
 }
@@ -2337,7 +2339,7 @@ p {
   text-align: inherit;
   cursor: grab;
   touch-action: pan-y pinch-zoom;
-  -webkit-touch-callout: none;
+  text-decoration: none;
 }
 .movable > .movable-handle {
   display: none;

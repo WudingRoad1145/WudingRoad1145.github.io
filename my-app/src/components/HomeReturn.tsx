@@ -13,11 +13,12 @@ import {
   type ReactNode,
 } from "react";
 
-type ScrollSpot = { url: string; y: number; section?: string; offset?: number };
+type ScrollSpot = { url: string; y: number; section?: string; offset?: number; entryKey?: string };
 // The Work index can itself have a homepage return point.
 type ReturnSpot = ScrollSpot & { homeOrigin?: ScrollSpot };
 const spotKey = "portfolioHomeSpot";
 const originKey = "portfolioHomeOrigin";
+const backKey = "portfolioCanGoBack";
 const ReturnContext = createContext<{
   origin: ReturnSpot | null;
   restore: (spot: ReturnSpot) => void;
@@ -25,6 +26,14 @@ const ReturnContext = createContext<{
 
 function spotPath(spot: ScrollSpot | null) {
   return spot?.url.split(/[?#]/, 1)[0];
+}
+
+// Entry keys distinguish two visits to the same URL, including fragment visits.
+function browserNavigation() {
+  type Entry = { key: string; index: number };
+  return (window as Window & {
+    navigation?: { currentEntry: Entry | null; entries: () => Entry[] };
+  }).navigation;
 }
 
 /** Keep return points on history entries, so direct visits and other tabs stay independent. */
@@ -47,6 +56,7 @@ export function HomeReturnProvider({ children }: { children: ReactNode }) {
         .reverse()
         .find((element) => element.getBoundingClientRect().top <= 1);
       const spot: ReturnSpot = {
+        entryKey: browserNavigation()?.currentEntry?.key,
         url:
           window.location.pathname +
           window.location.search +
@@ -92,10 +102,11 @@ export function HomeReturnProvider({ children }: { children: ReactNode }) {
       }
     }
     const spot: ReturnSpot | null = returning ?? (existingEntry ? window.history.state?.[spotKey] ?? null : null);
+    const canGoBack = existingEntry ? window.history.state?.[backKey] === true : !!nextOrigin && !returning;
     departure.current = spot;
     setOrigin(nextOrigin);
     window.history.replaceState(
-      { ...window.history.state, [spotKey]: spot, [originKey]: nextOrigin },
+      { ...window.history.state, [spotKey]: spot, [originKey]: nextOrigin, [backKey]: canGoBack },
       "",
     );
     if (!spot) return;
@@ -139,8 +150,19 @@ export function HomeReturnProvider({ children }: { children: ReactNode }) {
       value={{
         origin,
         restore: (spot) => {
+          const navigation = browserNavigation();
+          const entry = spot.entryKey && navigation?.entries().find(({ key }) => key === spot.entryKey);
+          if (entry && navigation?.currentEntry && entry.index < navigation.currentEntry.index) {
+            window.history.go(entry.index - navigation.currentEntry.index);
+            return;
+          }
+          // Older browsers can still traverse a known, immediate Home or Work entry.
+          if (!navigation && spot === origin && window.history.state?.[backKey] && window.history.length > 1) {
+            router.back();
+            return;
+          }
           pendingReturn.current = spot;
-          router.push(spot.url, { scroll: false });
+          router.replace(spot.url, { scroll: false });
         },
       }}
     >
@@ -191,6 +213,6 @@ export function ReturnLink({
   if (spotPath(origin) === "/") return <HomeLink className={className}>← Back to home</HomeLink>;
   if (onlyFromHome) return null;
   return (
-    <ReturnAnchor href="/work" className={className} spot={origin}>← Back to work</ReturnAnchor>
+    <ReturnAnchor href="/work" replace className={className} spot={origin}>← Back to work</ReturnAnchor>
   );
 }

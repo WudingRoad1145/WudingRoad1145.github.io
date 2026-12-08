@@ -149,22 +149,27 @@
 .fork em { display: block; font-style: normal; font-size: 14px; color: var(--milu-muted); margin: 3px 0 12px; }
 .fork em:last-child { margin-bottom: 0; }
 .openingVisual {
-  --photo-size: min(54vh, 560px);
+  --photo-size: min(54vh - 28px, 560px);
+  justify-self: center;
+  width: min(100%, calc(var(--photo-size) + 56px));
+}
+.openingNext {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 44px;
   gap: 12px;
   align-items: center;
-  justify-self: center;
-  width: min(100%, calc(var(--photo-size) + 56px));
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
 }
 .openingVisual img { width: 100%; height: auto; }
+.productLink { display: inline-block; margin-top: 6px; font-size: 14px; line-height: 22px; color: var(--milu-muted); text-decoration: underline; text-underline-offset: 3px; }
 .swipeArrow {
   display: grid;
   place-items: center;
   height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
   color: var(--milu-muted);
 }
 .swipeArrow span {
@@ -185,10 +190,10 @@
   transform: rotate(45deg);
   transform-origin: right top;
 }
-.swipeArrow:is(:hover, :focus-visible) { color: var(--milu-ink); }
+.openingNext:is(:hover, :focus-visible) .swipeArrow { color: var(--milu-ink); }
 @keyframes swipeHint { 50% { opacity: .45; } }
 @media (prefers-reduced-motion: no-preference) {
-  .swipeArrow:not(:hover, :focus-visible) span { animation: swipeHint 2.4s ease-in-out 2; }
+  .openingNext:not(:hover, :focus-visible) .swipeArrow span { animation: swipeHint 2.4s ease-in-out 2; }
 }
 .scorecardLabel { display: block; font-size: 12px; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; color: var(--milu-muted); margin-bottom: 10px; }
 .scorecard ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--milu-border); }

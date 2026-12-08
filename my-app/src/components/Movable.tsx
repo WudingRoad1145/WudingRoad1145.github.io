@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import {
   useRef,
   useId,
@@ -8,6 +9,7 @@ import {
   type ReactNode,
   type RefObject,
   type CSSProperties,
+  type MouseEvent,
 } from "react";
 let highest = 20;
 /** Pointer and keyboard movement share the same bounds. A drag never follows a link. */
@@ -18,6 +20,7 @@ export default function Movable({
   y,
   angle = 0,
   className = "",
+  href,
   onOpen,
   onExplore,
   staticOnMobile = false,
@@ -31,14 +34,13 @@ export default function Movable({
   y: number;
   angle?: number;
   className?: string;
-  onOpen: () => void;
   onExplore?: () => void;
   staticOnMobile?: boolean;
   boundsRef?: RefObject<HTMLElement>;
   /** Reposition an existing object without remounting its focused controls. */
   placementKey?: number;
   initialZIndex?: number;
-}) {
+} & ({ href: string; onOpen?: never } | { href?: never; onOpen: () => void })) {
   const ref = useRef<HTMLDivElement>(null);
   const helpId = useId();
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -127,6 +129,16 @@ export default function Movable({
     observer.observe(parent);
     return () => observer.disconnect();
   }, [boundsRef, clamp, mobileDragDisabled]);
+  const openProps = {
+    className: "movable-open",
+    "aria-label": label,
+    "aria-describedby": helpId,
+    onClick: (event: MouseEvent<HTMLElement>) => {
+      if (suppressClick.current) event.preventDefault();
+      else onOpen?.();
+      suppressClick.current = false;
+    },
+  };
   return (
     <div
       ref={ref}
@@ -141,16 +153,16 @@ export default function Movable({
       }
       onFocus={() => setZ(++highest)}
       onPointerDown={(event) => {
-        if (event.button !== 0 || mobileDragDisabled) return;
-        const button = (event.target as HTMLElement).closest("button");
+        suppressClick.current = false;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || mobileDragDisabled) return;
+        const control = (event.target as HTMLElement).closest("a, button");
         // A swipe on the object belongs to the page; only its handle owns touch dragging.
         if (
           event.pointerType === "touch" &&
-          !button?.hasAttribute("data-drag-handle")
+          !control?.hasAttribute("data-drag-handle")
         )
           return;
-        button?.setPointerCapture(event.pointerId);
-        suppressClick.current = false;
+        control?.setPointerCapture(event.pointerId);
         drag.current = {
           x: event.clientX,
           y: event.clientY,
@@ -192,21 +204,11 @@ export default function Movable({
           suppressClick.current = false;
       }}
     >
-      <button
-        type="button"
-        className="movable-open"
-        aria-label={label}
-        aria-describedby={helpId}
-        onPointerDown={(event) => {
-          if (event.pointerType === "touch") suppressClick.current = false;
-        }}
-        onClick={() => {
-          if (!suppressClick.current) onOpen();
-          suppressClick.current = false;
-        }}
-      >
-        {children}
-      </button>
+      {href !== undefined ? (
+        <Link href={href} draggable={false} {...openProps}>{children}</Link>
+      ) : (
+        <button type="button" {...openProps}>{children}</button>
+      )}
       <button
         type="button"
         className="movable-handle"

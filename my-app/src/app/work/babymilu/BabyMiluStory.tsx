@@ -358,13 +358,12 @@ export default function BabyMiluStory() {
               <span className={s.status}>Cofounder & CTO · Wound down November 2026</span>
             </div>
             <div className={s.openingVisual}>
-              <a href="https://babymilu.com/" aria-label="Visit BabyMilu.com">
-                <img src="/babymilu/hero.webp" width={1600} height={1600} alt="Two finished BabyMilu plush companions, one white and one blue" />
-              </a>
-              <button type="button" className={s.swipeArrow} aria-label="Continue to Part 1, Ideation"
+              <button type="button" className={s.openingNext} aria-label="Continue to Part 1, Ideation"
                 aria-controls="brand" onClick={() => goToQuestion("brand")}>
-                <span aria-hidden="true" />
+                <img src="/babymilu/hero.webp" width={1600} height={1600} alt="Two finished BabyMilu plush companions, one white and one blue" />
+                <span className={s.swipeArrow} aria-hidden="true"><span /></span>
               </button>
+              <a className={s.productLink} href="https://babymilu.com/">Visit BabyMilu <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </section>
