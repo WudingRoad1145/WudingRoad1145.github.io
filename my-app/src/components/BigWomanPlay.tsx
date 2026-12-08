@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { ReturnLink } from "@/components/HomeReturn";
 import RepairVideo from "./RepairVideo";
 import MiluManual from "./MiluManual";
 import styles from "./BigWomanPlay.module.css";
@@ -32,9 +32,7 @@ export default function BigWomanPlay() {
   return (
     <main className="big-woman-play">
       <header className={`big-opening ${styles.opening}`}>
-        <Link href="/projects" className="text-link">
-          A personal pursuit
-        </Link>
+        <ReturnLink className="text-link" />
         <p className="handwritten">a lifelong work in progress.</p>
         <span ref={measure} className={styles.measure} aria-hidden="true">
           WOMAN

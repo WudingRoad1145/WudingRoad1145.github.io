@@ -1,6 +1,6 @@
 # Bridge 桥
 
-The project route is `/projects/bridge`, linked from the selected projects on `/projects`.
+The project route is `/work/bridge`, linked from the selected projects on `/work`.
 
 ## Content and provenance
 

@@ -2,12 +2,12 @@
 
 import { HomeLink, ReturnLink } from "./HomeReturn";
 import Link from "next/link";
-import roboticsStyles from "@/app/projects/robotics/robotics.module.css";
+import roboticsStyles from "@/app/work/robotics/robotics.module.css";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
-  ["/projects", "Work"],
+  ["/work", "Work"],
   ["/adventures", "Courage"],
   ["/humans", "Humans"],
 ];
@@ -22,14 +22,14 @@ export default function SiteChrome({
   useEffect(() => {
     setOpen(false);
   }, [path]);
-  const milu = path === "/projects/babymilu";
+  const milu = path === "/work/babymilu";
   const home = path === "/";
   return (
     <div
       className={
         home
           ? "home-canvas"
-          : path === "/projects/robotics"
+          : path === "/work/robotics"
             ? roboticsStyles.shell
             : undefined
       }
@@ -69,7 +69,7 @@ export default function SiteChrome({
               href={href}
               aria-current={
                 path === href ||
-                (href === "/projects" && path.startsWith("/projects/"))
+                (href === "/work" && path.startsWith("/work/"))
                   ? "page"
                   : undefined
               }
@@ -81,8 +81,7 @@ export default function SiteChrome({
       </header>
       <div id="page-content" tabIndex={-1}>
         {[
-          "/projects",
-          "/projects/big-woman",
+          "/work",
           "/humans",
           "/adventures",
         ].includes(path) && (

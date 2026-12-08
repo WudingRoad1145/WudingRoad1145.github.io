@@ -1,10 +1,10 @@
 # BabyMilu portfolio preview
 
-Route: `/projects/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
+Route: `/work/babymilu`. This is a portfolio mockup for local review, built on November 22, 2026. The page combines a first-person project narrative, selected archival photographs, and interactive illustrations of the product idea.
 
 ## Chapter navigation and the Growth sequence
 
-The projects card uses the story’s opening question. Visitors arriving from the homepage can return to their spot using “← Back to home” beside “All questions” in the story masthead.
+The Work card uses the story’s opening question. The story masthead shows “← Back to home” for homepage arrivals and “← Back to work” for Work or direct arrivals.
 
 The arrow beside the opening photo leads to `#brand`, the second of 20 chapters. It fades gently twice and stays still for readers who prefer reduced motion. The beta begins at `#the-beta`, production at `#production-intro`, and growth at `#growth`. After the Growth divider, `#demand` asks how big the hardware market was. “What if it’s just an App?” (`#listening`) follows the shift to software, daily returns for Cosmic Draw, and the growing use of the app for entertainment. In `#fork`, the founders describe why they stopped. The retrospective links its bundled product bets to the beta results.
 
@@ -140,7 +140,7 @@ Reflection follow-up validation: TypeScript and the production build pass. Brows
 
 The projects index groups “A collection of questions” with Yan’s childhood “question baby” story in one column, balanced against the abundance reflection in a second column labeled exactly “Question lingering in my head somewhere.” Both columns use consistent body-text sizing, and stack below 820px. The introduction still ends with `:)`; the approved prose is unchanged. The latest question remains distinct from the origin of the earlier work. Seven visible projects use the approved question titles, including their detail-page headings and metadata (BabyMilu’s approved title appears in metadata and its closing question). Rabbit r1 and Because it is there remain hidden; Big Woman and 无用之用 retain their names.
 
-Working branch: `codex/seamless-babymilu-scrolling` (follow-up to merged PR #10). Local review: `http://127.0.0.1:3014/projects` and `/projects/babymilu`.
+Working branch: `codex/seamless-babymilu-scrolling` (follow-up to merged PR #10). Local review: `http://127.0.0.1:3014/work` and `/work/babymilu`.
 
 Earlier gesture validation (superseded by the no-nested-scroll behavior above): the isolated Next.js production build passes with Node 20.19.4, including lint and type checking (image-optimization and Browserslist freshness warnings only). Follow-up browser review at 1280×720 and 390×844 checks the compact projects opening, name invitation, down/up wheel navigation, archive isolation, and End-key navigation. A large downward gesture on the overflowing mobile synopsis reaches its bottom without changing chapters; the next gesture advances exactly one chapter. The desktop invitation fits within its panel, and neither route has horizontal body overflow. Handler assertions also cover momentum, native horizontal gestures, modifiers, reduced motion, and endpoints. Earlier review covered archive opener-focus restoration, nested photo Escape, lazy video playback and archive-triggered pause, CAD loading/unmounting, website skip focus, and legacy archive links. No browser errors were observed.
 
@@ -192,7 +192,7 @@ Added Yan’s three supplied films beside the hand-built beta story. The 17-seco
 
 Validation: TypeScript and the isolated production build pass (image-optimization warnings only). Browser checks confirmed each new film decodes and plays, no beta video sources exist before activation, and closing the gallery removes its players. Mobile layout has no horizontal overflow.
 
-Current branch: `codex/babymilu-manufacturing-story`. Local preview: `http://127.0.0.1:3014/projects/babymilu`.
+Current branch: `codex/babymilu-manufacturing-story`. Local preview: `http://127.0.0.1:3014/work/babymilu`.
 
 The original “How could AI become a welcome part of someone’s day?” title and full introduction were restored at Yan’s request, including the shipping paragraph, handwritten wish, and name note. The tighter chapters below remain unchanged. The length measurements below were recorded before restoring that longer introduction.
 
@@ -304,7 +304,7 @@ npm ci
 npm run dev -- --port 3012
 ```
 
-Open `http://localhost:3012/projects/babymilu`. The page uses local assets and does not require BabyMilu service credentials.
+Open `http://localhost:3012/work/babymilu`. The page uses local assets and does not require BabyMilu service credentials.
 
 For validation:
 

@@ -87,7 +87,7 @@ export default function PersonalDesk() {
           initialZIndex={3}
           staticOnMobile
           boundsRef={deskBounds}
-          onOpen={() => router.push("/projects/bridge")}
+          onOpen={() => router.push("/work/bridge")}
         >
           <Image
             src="/bridge/logo.jpg"
@@ -110,7 +110,7 @@ export default function PersonalDesk() {
           y={10}
           angle={-12}
           className="desk-milu"
-          onOpen={() => router.push("/projects/babymilu")}
+          onOpen={() => router.push("/work/babymilu")}
         >
           <img
             src="/babymilu/original-plush.png"
@@ -125,7 +125,7 @@ export default function PersonalDesk() {
           y={8}
           angle={9}
           className="desk-photo"
-          onOpen={() => router.push("/projects/robotics")}
+          onOpen={() => router.push("/work/robotics")}
         >
           <Image
             src="/robotics/real-arm.png"
@@ -146,7 +146,7 @@ export default function PersonalDesk() {
           y={46}
           angle={-9}
           className="desk-letter"
-          onOpen={() => router.push("/projects/wiser")}
+          onOpen={() => router.push("/work/wiser")}
         >
           <img
             src="/images/notes/note1.jpg"
@@ -161,7 +161,7 @@ export default function PersonalDesk() {
           y={52}
           angle={6}
           className="desk-sticker desk-runner"
-          onOpen={() => router.push("/projects/big-woman")}
+          onOpen={() => router.push("/work/big-woman")}
           onExplore={uncoverInvitation}
         >
           <RunnerCutout />
@@ -176,7 +176,7 @@ export default function PersonalDesk() {
       </div>
       <Link
         className="desk-bridge-mobile"
-        href="/projects/bridge"
+        href="/work/bridge"
         aria-label="Open Bridge, my 2016 community project"
       >
         <Image

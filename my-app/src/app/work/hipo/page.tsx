@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { ReturnLink } from "@/components/HomeReturn";
 import Image from "next/image";
 
 export const metadata = {
@@ -9,9 +10,7 @@ export const metadata = {
 export default function ProjectPage() {
   return (
     <main className="essay-page">
-      <Link href="/projects" className="essay-back">
-        Selected work
-      </Link>
+      <ReturnLink className="essay-back" />
       {/* Content Grid */}
       <div className="essay-content">
         {/* Title Section */}

@@ -18,7 +18,7 @@ export default function ProjectsPage() {
               Eventually, I found questions my parents, teachers, and textbooks
               couldn’t answer for me. So I started building things to explore them :)
             </p>
-            <Link className={s.miluIntroLink} href="/projects/babymilu">Start with BabyMilu <span aria-hidden="true">→</span></Link>
+            <Link className={s.miluIntroLink} href="/work/babymilu">Start with BabyMilu <span aria-hidden="true">→</span></Link>
           </div>
           <section className={s.current} aria-labelledby="current-question">
             <span className="small-label">Question lingering in my head somewhere</span>
@@ -47,11 +47,11 @@ export default function ProjectsPage() {
       </div>
       <section className="other-work">
         <h2>A few personal pursuits</h2>
-        <Link href="/projects/big-woman">
+        <Link href="/work/big-woman">
           <span>BIG WOMAN</span>
           <span>Strength, beauty & becoming</span>
         </Link>
-        <Link href="/projects/miscellaneous">
+        <Link href="/work/miscellaneous">
           <span>无用之用</span>
           <span>Art & other experiments</span>
         </Link>
@@ -59,7 +59,7 @@ export default function ProjectsPage() {
       <section className="other-work" aria-labelledby="archive-title">
         <h2 id="archive-title">Archive</h2>
         {archivedProjects.map((project) => (
-          <Link key={project.slug} href={`/projects/${project.slug}`}>
+          <Link key={project.slug} href={`/work/${project.slug}`}>
             <span>{project.title}</span>
             <span>
               {project.category} · {project.subtitle}

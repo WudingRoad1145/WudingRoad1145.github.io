@@ -228,7 +228,7 @@ export default function RoborockRescue() {
               </button>
             ))}
           </div>
-          <Link className={s.bigWoman} href="/projects/big-woman">
+          <Link className={s.bigWoman} href="/work/big-woman">
             <svg viewBox="0 0 100 85" fill="none" aria-hidden="true">
               <path d="M9 5 C83 0 82 51 42 49 C6 48 36 22 49 42 C64 65 40 70 76 74 M64 61 L79 75 L61 81" />
             </svg>

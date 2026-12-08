@@ -14,7 +14,7 @@ export default function BridgePage() {
     <main className={s.page}>
       <header className={s.opening}>
         <div className={s.openingTop}>
-          <ReturnLink>← Back to Work</ReturnLink>
+          <ReturnLink />
           <span>2016 · Freshman year of high school</span>
         </div>
         <div className={s.hero}>
@@ -331,9 +331,7 @@ export default function BridgePage() {
             你尝试过没有智能手机生活吗？ · Our project film, 2017 ↗
           </a>
         </div>
-        <ReturnLink className={s.back}>
-          Back to the things I’m making ↗
-        </ReturnLink>
+        <ReturnLink className={s.back} />
       </section>
     </main>
   );
