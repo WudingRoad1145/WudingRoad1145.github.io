@@ -13,33 +13,50 @@ import {
   type ReactNode,
 } from "react";
 
-type HomeSpot = { url: string; y: number; section?: string; offset?: number };
-const homeKey = "portfolioHomeSpot";
+type ScrollSpot = { url: string; y: number; section?: string; offset?: number; entryKey?: string };
+// The Work index can itself have a homepage return point.
+type ReturnSpot = ScrollSpot & { homeOrigin?: ScrollSpot };
+const spotKey = "portfolioHomeSpot";
 const originKey = "portfolioHomeOrigin";
+const backKey = "portfolioCanGoBack";
 const ReturnContext = createContext<{
-  origin: HomeSpot | null;
-  restore: (spot: HomeSpot) => void;
+  origin: ReturnSpot | null;
+  restore: (spot: ReturnSpot) => void;
 }>({ origin: null, restore: () => {} });
+
+function spotPath(spot: ScrollSpot | null) {
+  return spot?.url.split(/[?#]/, 1)[0];
+}
+
+// Entry keys distinguish two visits to the same URL, including fragment visits.
+function browserNavigation() {
+  type Entry = { key: string; index: number };
+  return (window as Window & {
+    navigation?: { currentEntry: Entry | null; entries: () => Entry[] };
+  }).navigation;
+}
 
 /** Keep return points on history entries, so direct visits and other tabs stay independent. */
 export function HomeReturnProvider({ children }: { children: ReactNode }) {
   const path = usePathname();
   const router = useRouter();
   const previousPath = useRef<string | null>(null);
-  const homeSpot = useRef<HomeSpot | null>(null);
-  const pendingReturn = useRef<HomeSpot | null>(null);
+  const departure = useRef<ReturnSpot | null>(null);
+  const pendingReturn = useRef<ReturnSpot | null>(null);
   const popped = useRef(false);
-  const [origin, setOrigin] = useState<HomeSpot | null>(null);
+  const [origin, setOrigin] = useState<ReturnSpot | null>(null);
 
   useEffect(() => {
     const remember = () => {
-      if (window.location.pathname !== "/") return;
+      const pathname = window.location.pathname;
+      if (pathname !== "/" && pathname !== "/work") return;
       const section = Array.from(
         document.querySelectorAll<HTMLElement>("main section[id]"),
       )
         .reverse()
         .find((element) => element.getBoundingClientRect().top <= 1);
-      const spot: HomeSpot = {
+      const spot: ReturnSpot = {
+        entryKey: browserNavigation()?.currentEntry?.key,
         url:
           window.location.pathname +
           window.location.search +
@@ -47,10 +64,11 @@ export function HomeReturnProvider({ children }: { children: ReactNode }) {
         y: window.scrollY,
         section: section?.id,
         offset: section ? -section.getBoundingClientRect().top : undefined,
+        homeOrigin: pathname === "/work" ? window.history.state?.[originKey] ?? undefined : undefined,
       };
-      homeSpot.current = spot;
+      departure.current = spot;
       window.history.replaceState(
-        { ...window.history.state, [homeKey]: spot },
+        { ...window.history.state, [spotKey]: spot },
         "",
       );
     };
@@ -72,35 +90,26 @@ export function HomeReturnProvider({ children }: { children: ReactNode }) {
     previousPath.current = path;
     const isHistoryVisit = popped.current;
     popped.current = false;
-    if (path !== "/") {
-      const fromHome: HomeSpot | null =
-        previous === null || previous === path || isHistoryVisit
-          ? (window.history.state?.[originKey] ?? null)
-          : previous === "/"
-            ? homeSpot.current
-            : null;
-      window.history.replaceState(
-        {
-          ...window.history.state,
-          [homeKey]: null,
-          [originKey]: fromHome,
-        },
-        "",
-      );
-      setOrigin(fromHome);
-      return;
-    }
-
-    const spot: HomeSpot | null =
-      pendingReturn.current ?? window.history.state?.[homeKey] ?? null;
+    const existingEntry = previous === null || previous === path || isHistoryVisit;
+    const returning = spotPath(pendingReturn.current) === path ? pendingReturn.current : null;
     pendingReturn.current = null;
-    setOrigin(null);
+    let nextOrigin: ReturnSpot | null = null;
+    if (path !== "/") {
+      if (returning) nextOrigin = returning.homeOrigin ?? null;
+      else if (existingEntry) nextOrigin = window.history.state?.[originKey] ?? null;
+      else if (previous === "/" || (previous === "/work" && path.startsWith("/work/"))) {
+        nextOrigin = departure.current;
+      }
+    }
+    const spot: ReturnSpot | null = returning ?? (existingEntry ? window.history.state?.[spotKey] ?? null : null);
+    const canGoBack = existingEntry ? window.history.state?.[backKey] === true : !!nextOrigin && !returning;
+    departure.current = spot;
+    setOrigin(nextOrigin);
     window.history.replaceState(
-      { ...window.history.state, [homeKey]: spot, [originKey]: null },
+      { ...window.history.state, [spotKey]: spot, [originKey]: nextOrigin, [backKey]: canGoBack },
       "",
     );
     if (!spot) return;
-    homeSpot.current = spot;
     // Next scrolls after committing a route. Restore after that, and accommodate
     // late image/font layout without fighting any new scrolling by the visitor.
     let stopped = false;
@@ -141,8 +150,19 @@ export function HomeReturnProvider({ children }: { children: ReactNode }) {
       value={{
         origin,
         restore: (spot) => {
+          const navigation = browserNavigation();
+          const entry = spot.entryKey && navigation?.entries().find(({ key }) => key === spot.entryKey);
+          if (entry && navigation?.currentEntry && entry.index < navigation.currentEntry.index) {
+            window.history.go(entry.index - navigation.currentEntry.index);
+            return;
+          }
+          // Older browsers can still traverse a known, immediate Home or Work entry.
+          if (!navigation && spot === origin && window.history.state?.[backKey] && window.history.length > 1) {
+            router.back();
+            return;
+          }
           pendingReturn.current = spot;
-          router.push(spot.url, { scroll: false });
+          router.replace(spot.url, { scroll: false });
         },
       }}
     >
@@ -151,16 +171,16 @@ export function HomeReturnProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function HomeLink(props: Omit<ComponentProps<typeof Link>, "href">) {
-  const { origin, restore } = useContext(ReturnContext);
+function ReturnAnchor({ spot, ...props }: ComponentProps<typeof Link> & { spot?: ReturnSpot | null }) {
+  const { restore } = useContext(ReturnContext);
   return (
     <Link
       {...props}
-      href={origin?.url ?? "/"}
+      href={spot?.url ?? props.href}
       onClick={(event) => {
         props.onClick?.(event);
         if (
-          !origin ||
+          !spot ||
           event.defaultPrevented ||
           event.button !== 0 ||
           event.metaKey ||
@@ -171,27 +191,28 @@ export function HomeLink(props: Omit<ComponentProps<typeof Link>, "href">) {
         )
           return;
         event.preventDefault();
-        restore(origin);
+        restore(spot);
       }}
     />
   );
 }
 
+export function HomeLink(props: Omit<ComponentProps<typeof Link>, "href">) {
+  const { origin } = useContext(ReturnContext);
+  return <ReturnAnchor {...props} href="/" spot={spotPath(origin) === "/" ? origin : origin?.homeOrigin} />;
+}
+
 export function ReturnLink({
-  children,
   className,
   onlyFromHome = false,
 }: {
-  children?: ReactNode;
   className?: string;
   onlyFromHome?: boolean;
 }) {
   const { origin } = useContext(ReturnContext);
-  if (origin) return <HomeLink className={className}>← Back to home</HomeLink>;
+  if (spotPath(origin) === "/") return <HomeLink className={className}>← Back to home</HomeLink>;
   if (onlyFromHome) return null;
   return (
-    <Link href="/projects" className={className}>
-      {children ?? "← Back to work"}
-    </Link>
+    <ReturnAnchor href="/work" replace className={className} spot={origin}>← Back to work</ReturnAnchor>
   );
 }

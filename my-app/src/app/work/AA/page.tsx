@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { ReturnLink } from "@/components/HomeReturn";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -26,9 +27,7 @@ export default function WalletPage() {
 
   return (
     <main className="essay-page">
-      <Link href="/projects" className="essay-back">
-        Selected work
-      </Link>
+      <ReturnLink className="essay-back" />
       {/* Content Grid */}
       <div className="essay-content">
         {/* Title Section */}

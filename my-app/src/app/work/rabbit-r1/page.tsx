@@ -1,11 +1,9 @@
-import Link from "next/link";
+import { ReturnLink } from "@/components/HomeReturn";
 import Image from "next/image";
 export default function RabbitPage() {
   return (
     <main className="essay-page">
-      <Link href="/projects" className="essay-back">
-        Selected work
-      </Link>
+      <ReturnLink className="essay-back" />
       <div className="essay-content">
         <h1>rabbit r1</h1>
         <p className="essay-dek">A different way to meet a computer</p>

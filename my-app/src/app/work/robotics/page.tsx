@@ -10,7 +10,7 @@ export const metadata = {
 export default function RoboticsPage() {
   return (
     <main className={styles.page}>
-      <ReturnLink className={styles.back}>← Back to work</ReturnLink>
+      <ReturnLink className={styles.back} />
       <header className={styles.opening}>
         <div>
           <p className={styles.context}>Robotics, in progress</p>

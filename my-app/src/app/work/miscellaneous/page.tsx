@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { ReturnLink } from "@/components/HomeReturn";
 import ArtGallery from "./ArtGallery";
 import s from "./art.module.css";
 
@@ -11,9 +11,7 @@ export const metadata = {
 export default function ArtPage() {
   return (
     <main className={s.page}>
-      <Link href="/projects" className={s.back}>
-        ← Work
-      </Link>
+      <ReturnLink className={s.back} />
       <header className={s.opening}>
         <div>
           <span className={s.eyebrow}>
@@ -48,7 +46,7 @@ export default function ArtPage() {
       <ArtGallery />
       <footer className={s.end}>
         <span className={s.handwritten}>still curious.</span>
-        <Link href="/projects">back to the things I’m making ↗</Link>
+        <ReturnLink />
       </footer>
     </main>
   );

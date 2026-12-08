@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { ReturnLink } from "@/components/HomeReturn";
 import BetaSnapshots from "./BetaSnapshots";
 import ChapterFilm from "./ChapterFilm";
@@ -336,11 +335,8 @@ export default function BabyMiluStory() {
   return <div className={`${base.page} ${s.page}`}>
     <main ref={theater} className={s.theater} aria-label={`BabyMilu, a story in ${chapters.length} chapters`}>
       <div className={s.masthead}>
-        <div className={s.mastheadLinks}>
-          <ReturnLink onlyFromHome className={s.homeLink} />
-          <Link href="/projects">All questions</Link>
-        </div>
-        <span className={s.storyName}>BabyMilu <span className={s.muted}>/ 2025–2026</span></span>
+        <ReturnLink className={s.backLink} />
+        <span>BabyMilu <span className={s.muted}>/ 2025–2026</span></span>
         <button onClick={() => openEvidence("credits")}>Made together</button>
       </div>
 
@@ -362,13 +358,12 @@ export default function BabyMiluStory() {
               <span className={s.status}>Cofounder & CTO · Wound down November 2026</span>
             </div>
             <div className={s.openingVisual}>
-              <a href="https://babymilu.com/" aria-label="Visit BabyMilu.com">
-                <img src="/babymilu/hero.webp" width={1600} height={1600} alt="Two finished BabyMilu plush companions, one white and one blue" />
-              </a>
-              <button type="button" className={s.swipeArrow} aria-label="Continue to Part 1, Ideation"
+              <button type="button" className={s.openingNext} aria-label="Continue to Part 1, Ideation"
                 aria-controls="brand" onClick={() => goToQuestion("brand")}>
-                <span aria-hidden="true" />
+                <img src="/babymilu/hero.webp" width={1600} height={1600} alt="Two finished BabyMilu plush companions, one white and one blue" />
+                <span className={s.swipeArrow} aria-hidden="true"><span /></span>
               </button>
+              <a className={s.productLink} href="https://babymilu.com/">Visit BabyMilu <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </section>

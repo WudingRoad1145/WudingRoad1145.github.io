@@ -12,7 +12,7 @@ export default function ProjectCard({
   if (project.slug === "babymilu")
     return (
       <Link
-        href={`/projects/${project.slug}`}
+        href={`/work/${project.slug}`}
         className="project-card project-milu"
         aria-labelledby="milu-feature-link milu-feature-question"
       >
@@ -47,13 +47,13 @@ export default function ProjectCard({
           <WorkbenchFilm />
           <Link
             className="workbench-film-link"
-            href={`/projects/${project.slug}`}
+            href={`/work/${project.slug}`}
             aria-label="Explore my robotics story"
           >
             <span className="project-open">{invitation}</span>
           </Link>
         </div>
-        <Link className="project-story" href={`/projects/${project.slug}`}>
+        <Link className="project-story" href={`/work/${project.slug}`}>
           <div className="project-caption">
             <h3>{project.title}</h3>
             <span>{project.category}</span>
@@ -64,7 +64,7 @@ export default function ProjectCard({
     );
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={`/work/${project.slug}`}
       className={`project-card project-${project.tone}`}
     >
       <div className="project-image">

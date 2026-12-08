@@ -35,7 +35,7 @@ All alternate images, including 15 digital studies for 2017208, are available in
 
 ## Interaction contract
 
-The artwork page is `/projects/miscellaneous`
+The artwork page is `/work/miscellaneous`
 The gallery and modal share the selected alternate view for each artwork
 The native modal supports Escape, returns focus to its opener, and locks body scrolling only while open
 Left and right arrows change views of the current artwork

@@ -1,11 +1,10 @@
 import Link from "next/link";
+import { ReturnLink } from "@/components/HomeReturn";
 import Image from "next/image";
 export default function MountainPage() {
   return (
     <main className="essay-page">
-      <Link href="/projects" className="essay-back">
-        Personal pursuits
-      </Link>
+      <ReturnLink className="essay-back" />
       <div className="essay-content">
         <h1>Because it is there</h1>
         <p className="essay-dek">A personal story from the mountains</p>

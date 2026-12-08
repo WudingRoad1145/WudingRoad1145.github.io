@@ -8,7 +8,7 @@ export const metadata = {
 export default function WiserPage() {
   return (
     <main className="essay-page wiser-page">
-      <ReturnLink className="essay-back">Selected work</ReturnLink>
+      <ReturnLink className="essay-back" />
       {/* Content Grid */}
       <div className="essay-content">
         {/* Title Section */}

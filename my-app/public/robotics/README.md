@@ -58,7 +58,7 @@ Yan explicitly identified RoboHarm as inspiration. The page credits the paper an
 
 The robotics route uses a flat `#242424` background, `#E5E5DE` text, `#B7B7AF` secondary text, and `#424242` rules. The 880px reading column contains an introduction with all four of Asimov’s laws visible below the title (Zeroth through Third), two vertical experiment entries, one small five-image strip, and formal references. Observations and methods use native disclosures. The photos retain natural colors, open in a native dialog, and support Escape dismissal/focus restoration. Research facts and limits are unchanged.
 
-`SiteChrome` applies the notebook shell only for `/projects/robotics`, including the existing navigation and footer. Other routes keep their existing styles. No shared global CSS changes are needed.
+`SiteChrome` applies the notebook shell only for `/work/robotics`, including the existing navigation and footer. Other routes keep their existing styles. No shared global CSS changes are needed.
 
 ### Particle arm
 
