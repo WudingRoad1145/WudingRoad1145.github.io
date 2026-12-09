@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { HomeReturnProvider } from "@/components/HomeReturn";
 import SiteChrome from "@/components/SiteChrome";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -37,6 +38,7 @@ export default function RootLayout({
         <HomeReturnProvider>
           <SiteChrome>{children}</SiteChrome>
         </HomeReturnProvider>
+        <Analytics />
       </body>
     </html>
   );
